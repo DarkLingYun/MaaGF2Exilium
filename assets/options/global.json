@@ -81,7 +81,9 @@
                 "作战开始",
                 "资源加载中",
                 "还有可部署的武装小组",
-                "can be deployed"
+                "can be deployed",
+                "Combat Start",
+                "Loading Resources"
               ],
               "next": [
                 "发现可部署人形提示-通用战斗",

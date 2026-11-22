@@ -930,7 +930,8 @@
     },
     "通用战斗任务开始": {
         "expected": [
-            "Combat Start"
+            "Combat Start",
+            "Loading Resources"
         ]
     },
     "已进入作战开始页面-通用战斗": {
@@ -941,8 +942,52 @@
             "can be deployed"
         ]
     },
-    "取消可部署人形提示-通用战斗": {
-        "expected": "Cancel"
+    "通用战斗无法补员-通用战斗": {
+        "expected": [
+            "can be deployed"
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Combat: not enough dolls deployed, and auto-fill is no longer used (deployment now uses the Refitting Room squad). Fill the First Squad in the Refitting Room, or enable \"Allow starting shorthanded\" in settings, then run again</span>"
+        }
+    },
+    "整备室编队-通用战斗": {
+        "expected": [
+            "Refitting Room"
+        ]
+    },
+    "整备室选择编队-通用战斗": {
+        "expected": [
+            "Refitting Room"
+        ]
+    },
+    "整备室无可用人形-通用战斗": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Combat: the First Squad saved in the Refitting Room has no dolls, cannot deploy. Set it up before running the task</span>"
+        }
+    },
+    "CommonCombat-ManualDeploy": {
+        "doc": "When the deploy screen has no Refitting Room dropdown, fill the empty slots by hand: re-sort the roster by combat power first (a manual withdrawal can leave the order stale), then walk the deploy cells. A cell whose button reads \"Withdraw Doll\" is occupied; a cell whose button reads \"Deploy\" is free, so pick roster portraits without the orange deployed checkmark in list order and press the button. Stages with preset dolls cannot take a duplicate doll: the button still reads \"Deploy\" but the count at the top does not rise, so move on to the next undeployed portrait until one sticks. The button follows the current selection: a portrait alone only offers the \"Click tile or drag to deploy\" hint and does not raise the count, so both the cell and the doll have to be selected. Unfilled slots do not block the run; the usual out-of-dolls prompt handles them. ROI and layout tunables live in the base node's custom_action_param and can be overridden per resource pack. The deploy screen was verified on the English client on the emulator: Simulation Exercise has no Refitting Room dropdown, so it is the real manual-deploy case.",
+        "custom_action_param": {
+            "deploy_keywords": [
+                "Deploy"
+            ],
+            "withdraw_keywords": [
+                "Withdraw Doll",
+                "Withdraw"
+            ],
+            "replace_keywords": [
+                "Replace"
+            ],
+            "hint_keywords": [
+                "Click tile"
+            ],
+            "sort_keyword": "Combat Effectiveness",
+            "sort_labels": [
+                "Combat Effectiveness",
+                "Level",
+                "Rarity"
+            ]
+        }
     },
     "任务完成-通用战斗": {
         "expected": [
@@ -972,6 +1017,15 @@
     },
     "确认缺员作战-通用战斗": {
         "expected": "^Confirm$"
+    },
+    "点击作战开始按钮-通用战斗": {
+        "template": "公用按钮组件/作战开始_en.png"
+    },
+    "继续前进-通用战斗": {
+        "expected": "Continue"
+    },
+    "退出战斗资源加载中-通用战斗": {
+        "expected": "Loading Resources"
     },
     "enterAutoSweepBattleTask": {
         "expected": "Campaign"
@@ -1119,6 +1173,79 @@
         "expected": [
             "Confirm"
         ]
+    },
+    "VersionActivityPush-ActivityPage": {
+        "expected": [
+            "^Story$",
+            "^Supply$",
+            "Story\\s*[0-9]+%",
+            "Supply\\s*[0-9]+%"
+        ]
+    },
+    "VersionActivityPush-EnterStory": {
+        "expected": "^Story$"
+    },
+    "VersionActivityPush-EnterMaterial": {
+        "expected": "^Supply$"
+    },
+    "VersionActivityPush-StoryMapIdle": {
+        "expected": [
+            "^Story Mode",
+            "^Story$"
+        ]
+    },
+    "VersionActivityPush-StoryClaim": {
+        "expected": [
+            "^Story Mode",
+            "^Story$"
+        ]
+    },
+    "VersionActivityPush-WatchDone": {
+        "expected": [
+            "^Story Mode",
+            "^Story$"
+        ]
+    },
+    "VersionActivityPush-MaterialMapIdle": {
+        "expected": "^Supply"
+    },
+    "VersionActivityPush-MaterialClaim": {
+        "expected": "^Supply"
+    },
+    "VersionActivityPush-BackToActivity": {
+        "expected": [
+            "^Story Mode",
+            "^Supply",
+            "^Story$"
+        ]
+    },
+    "VersionActivityPush-Challenge": {
+        "expected": "^Challenge$"
+    },
+    "VersionActivityPush-Watch": {
+        "expected": "^View$"
+    },
+    "VersionActivityPush-WatchStarted": {
+        "expected": [
+            "Skip",
+            "Auto"
+        ]
+    },
+    "VersionActivityPush-Locked": {
+        "expected": [
+            "Complete the preceding stage"
+        ]
+    },
+    "VersionActivityPush-StoryClaimTab": {
+        "expected": "^Story$"
+    },
+    "VersionActivityPush-ClaimLoop": {
+        "expected": [
+            "^Collection Count$"
+        ]
+    },
+    "VersionActivityPush-ClaimButton": {
+        "expected": "^Claim$"
     },
     "RecreationPoint-SelectEventsTab": {
         "expected": [
