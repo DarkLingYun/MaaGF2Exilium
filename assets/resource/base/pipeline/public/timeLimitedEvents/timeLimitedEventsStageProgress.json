@@ -1,0 +1,634 @@
+{
+    "TimeLimitedEvents-StageProgress-Config": {
+        "doc": "版本活动推图的徽标版面参数，agent 通过 get_node_data 读取 attach。本节点只做数据载体，不进任何 next。",
+        "attach": {
+            "badge_roi_offset": [
+                -20,
+                -40,
+                60,
+                64
+            ],
+            "badge_threshold": 0.8
+        }
+    },
+    "TimeLimitedEvents-StageProgress-AllStagesCleared": {
+        "doc": "关卡地图左下角的收集奖励盒显示「章节奖励已全部领取」：这个模式已全部通关、没有可推的关卡了。可领取不在这里判：主循环把领奖节点排在选关/翻页之后，推不动了自然落到领奖。",
+        "recognition": "OCR",
+        "expected": [
+            "已全部领取"
+        ],
+        "roi": [
+            0,
+            610,
+            560,
+            100
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-BackToActivity",
+            "TimeLimitedEvents-Page-Activity"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryScrollStart": {
+        "doc": "进图后滑到最左边，关卡代号的位置不再变化即到最左端。文字模式用于海面/光尘一直在动的地图；scroll_end 的 box 是 1×1 占位，post_wait_freezes 必须显式写 target 等画面停稳。",
+        "recognition": "Custom",
+        "custom_recognition": "scroll_end",
+        "custom_recognition_param": {
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ],
+            "max_scroll": 20,
+            "mode": "text"
+        },
+        "action": "Swipe",
+        "begin": [
+            200,
+            350
+        ],
+        "end": [
+            1150,
+            350
+        ],
+        "end_hold": 800,
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        }
+    },
+    "TimeLimitedEvents-StageProgress-StoryLoop": {
+        "doc": "剧情模式推图主循环。关面板排在选关前（选关不判断面板）；全部通关排在选关前（推完直接收工）；选关排在翻页前（不白滑一趟）；领奖排在最后（只在地图翻到头且没有可推的关时领）。timeout 60s：战斗结束回地图前有一段全屏无文字的过场（实测最长约 16s），默认 20s 会把任务判超时。",
+        "timeout": 60000,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-StageProgress-StoryStuck",
+            "[JumpBack]跳过动画-通用",
+            "[JumpBack]确认跳过动画-通用",
+            "[JumpBack]TimeLimitedEvents-StageProgress-CloseStagePanel",
+            "TimeLimitedEvents-StageProgress-AllStagesCleared",
+            "[JumpBack]TimeLimitedEvents-StageProgress-StorySelect",
+            "[JumpBack]TimeLimitedEvents-StageProgress-StoryScroll",
+            "TimeLimitedEvents-StageProgress-StoryClaim"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryStuck": {
+        "doc": "有推不过去的剧情关卡（战斗失败 / 点了多次仍未通关）。后续关卡被它锁着，继续推没有意义，直接终止任务并提示",
+        "recognition": "Custom",
+        "custom_recognition": "timeLimitedEvents_push",
+        "custom_recognition_param": {
+            "mode": "story",
+            "probe": "stall",
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        },
+        "action": "StopTask",
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">版本活动推图：有剧情关卡多次尝试仍未通关（可能战斗失败），后续关卡被锁，任务终止，请手动处理</span>"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-StorySelect": {
+        "doc": "选出下一个要推的剧情关卡并点开右侧面板。面板没弹出来时不在原地重试，走 on_error 停在关卡地图上结束本段。",
+        "recognition": "Custom",
+        "custom_recognition": "timeLimitedEvents_push",
+        "custom_recognition_param": {
+            "mode": "story",
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        },
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "TimeLimitedEvents-StageProgress-Challenge",
+            "TimeLimitedEvents-StageProgress-Watch",
+            "TimeLimitedEvents-StageProgress-Locked"
+        ],
+        "on_error": [
+            "TimeLimitedEvents-StageProgress-StoryMapIdle"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryScroll": {
+        "doc": "剧情地图往后翻，关卡代号的位置不再变化即到头。文字模式同 StoryScrollStart；scroll_end 的 box 是 1×1 占位，post_wait_freezes 必须显式写 target 等画面停稳。",
+        "recognition": "Custom",
+        "custom_recognition": "scroll_end",
+        "custom_recognition_param": {
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ],
+            "max_scroll": 40,
+            "mode": "text"
+        },
+        "action": "Swipe",
+        "begin": [
+            1050,
+            350
+        ],
+        "end": [
+            250,
+            350
+        ],
+        "duration": 700,
+        "end_hold": 400,
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        }
+    },
+    "TimeLimitedEvents-StageProgress-StoryClaim": {
+        "doc": "点左下角的收集奖励盒子打开领奖面板。奖励不可领时面板里没有可点的，由 ClaimLoop 的收尾节点兜住，所以本节点不自己判断「可领取」。识别点是地图标题：战斗结束回地图有一段过场，过场里点不动按钮，看不到标题就不点。",
+        "recognition": "OCR",
+        "expected": [
+            "^活动剧情$",
+            "^剧情模式$"
+        ],
+        "roi": [
+            500,
+            45,
+            300,
+            45
+        ],
+        "action": "Click",
+        "target": [
+            110,
+            630
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-StoryClaimTab",
+            "TimeLimitedEvents-StageProgress-BackToActivity"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryClaimTab": {
+        "doc": "切到收集奖励面板的「剧情」页（英雄难度页拿不到这次的进度）。识别到「剧情」页签才算面板真的打开",
+        "recognition": "OCR",
+        "expected": "^剧情$",
+        "roi": [
+            160,
+            300,
+            250,
+            90
+        ],
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-StageProgress-ClaimLoop"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialScrollStart": {
+        "doc": "进图后滑到最左边；关卡代号的位置不再变化即到最左端。文字模式用于背景一直在动的地图；scroll_end 的 box 是 1×1 占位，post_wait_freezes 必须显式写 target 等画面停稳。",
+        "recognition": "Custom",
+        "custom_recognition": "scroll_end",
+        "custom_recognition_param": {
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ],
+            "max_scroll": 10,
+            "mode": "text"
+        },
+        "action": "Swipe",
+        "begin": [
+            200,
+            350
+        ],
+        "end": [
+            1150,
+            350
+        ],
+        "duration": 700,
+        "end_hold": 400,
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        }
+    },
+    "TimeLimitedEvents-StageProgress-MaterialLoop": {
+        "doc": "物资模式推图主循环。关面板、全部通关排在选关前，领奖排在翻页之后；票券为 0 必须排在选关前，否则会去点开一场打不了的战斗。timeout 60s：战斗结束回地图前有一段全屏无文字的过场（实测最长约 16s），默认 20s 会把任务判超时。",
+        "timeout": 60000,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "[JumpBack]跳过动画-通用",
+            "[JumpBack]确认跳过动画-通用",
+            "[JumpBack]TimeLimitedEvents-StageProgress-CloseStagePanel",
+            "TimeLimitedEvents-StageProgress-AllStagesCleared",
+            "TimeLimitedEvents-StageProgress-MaterialNoTicket",
+            "TimeLimitedEvents-StageProgress-MaterialStuck",
+            "[JumpBack]TimeLimitedEvents-StageProgress-MaterialSelect",
+            "[JumpBack]TimeLimitedEvents-StageProgress-MaterialScroll",
+            "TimeLimitedEvents-StageProgress-MaterialClaim"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialNoTicket": {
+        "doc": "右上角票券数量为 0，这一轮打不了物资关，直接去领收集奖励",
+        "recognition": "OCR",
+        "expected": "^0$",
+        "roi": [
+            1120,
+            15,
+            160,
+            50
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-MaterialClaim"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialStuck": {
+        "doc": "物资关有关卡卡住（战斗失败 / 票券不足）。不终止整个任务，只结束物资推图并提示",
+        "recognition": "Custom",
+        "custom_recognition": "timeLimitedEvents_push",
+        "custom_recognition_param": {
+            "mode": "material",
+            "probe": "stall",
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        },
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">版本活动推图：有物资关卡多次尝试仍未通关（可能战斗失败或票券不足），已跳过物资推图</span>"
+        },
+        "next": [
+            "TimeLimitedEvents-StageProgress-MaterialClaim"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialSelect": {
+        "doc": "选出下一个要推的物资关卡并点开右侧面板。面板没弹出来时不在原地重试，走 on_error 停在关卡地图上结束本段。",
+        "recognition": "Custom",
+        "custom_recognition": "timeLimitedEvents_push",
+        "custom_recognition_param": {
+            "mode": "material",
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        },
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-StageProgress-Challenge",
+            "TimeLimitedEvents-StageProgress-Locked"
+        ],
+        "on_error": [
+            "TimeLimitedEvents-StageProgress-MaterialMapIdle"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialScroll": {
+        "doc": "物资地图往后翻，关卡代号的位置不再变化即到头。文字模式同 MaterialScrollStart；scroll_end 的 box 是 1×1 占位，post_wait_freezes 必须显式写 target 等画面停稳。",
+        "recognition": "Custom",
+        "custom_recognition": "scroll_end",
+        "custom_recognition_param": {
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ],
+            "max_scroll": 20,
+            "mode": "text"
+        },
+        "action": "Swipe",
+        "begin": [
+            1050,
+            350
+        ],
+        "end": [
+            250,
+            350
+        ],
+        "end_hold": 1000,
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        }
+    },
+    "TimeLimitedEvents-StageProgress-MaterialClaim": {
+        "doc": "点左下角收集奖励盒子打开领奖面板。奖励不可领时面板里没有可点的，由 ClaimLoop 的收尾节点兜住，所以本节点不自己判断「可领取」。",
+        "recognition": "OCR",
+        "expected": "^物资模式$",
+        "roi": [
+            500,
+            45,
+            300,
+            45
+        ],
+        "action": "Click",
+        "target": [
+            110,
+            630
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-ClaimLoop",
+            "TimeLimitedEvents-StageProgress-BackToActivity"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Challenge": {
+        "doc": "关卡面板上的「挑战」：战斗关，直接走通用战斗节点",
+        "recognition": "OCR",
+        "expected": "^挑战$",
+        "roi": [
+            860,
+            620,
+            420,
+            70
+        ],
+        "action": "Click",
+        "next": [
+            "通用战斗任务开始"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Watch": {
+        "doc": "关卡面板上的「观看」：纯剧情关",
+        "recognition": "OCR",
+        "expected": "^观看$",
+        "roi": [
+            860,
+            620,
+            420,
+            70
+        ],
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-StageProgress-WatchStarted"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-WatchStarted": {
+        "doc": "等剧情真的开始播：右上角出现跳过条才算。这一幕之前关卡地图还挂在屏幕上，直接进跳过循环会被误判成剧情已结束",
+        "recognition": "OCR",
+        "expected": [
+            "跳过",
+            "自动"
+        ],
+        "roi": [
+            820,
+            15,
+            460,
+            50
+        ],
+        "on_error": [
+            "TimeLimitedEvents-StageProgress-WatchLoop"
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-WatchLoop"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Locked": {
+        "doc": "关卡面板上的「需要完成前置关卡」：这一关还没解锁",
+        "recognition": "OCR",
+        "expected": [
+            "需要完成前置关卡"
+        ],
+        "roi": [
+            860,
+            620,
+            420,
+            70
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-MarkUnavailable"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MarkUnavailable": {
+        "doc": "把刚选中的关卡记成阻塞，换下一关推；等前置关卡通关后会自动解除",
+        "action": "Custom",
+        "custom_action": "timeLimitedEvents_push_skip",
+        "next": [
+            "TimeLimitedEvents-StageProgress-CloseStagePanel"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-CloseStagePanel": {
+        "doc": "关卡面板还开着就点地图空白处关掉；没开就不命中。识别区是面板底部那排按钮/提示：正常是挑战/观看/自律，锁住时是「需要完成前置关卡」或每日解锁倒计时。",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战$",
+            "^观看$",
+            "^自律$",
+            "需要完成前置关卡",
+            "小时",
+            "分"
+        ],
+        "roi": [
+            860,
+            620,
+            420,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            450,
+            560
+        ],
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                860,
+                615,
+                420,
+                90
+            ]
+        }
+    },
+    "TimeLimitedEvents-StageProgress-WatchLoop": {
+        "doc": "剧情播放中：能跳过就跳过，没有跳过按钮就点一下画面把它唤出来",
+        "next": [
+            "TimeLimitedEvents-StageProgress-WatchDone",
+            "[JumpBack]跳过动画-通用",
+            "[JumpBack]确认跳过动画-通用",
+            "[JumpBack]点击空白处关闭-通用",
+            "[JumpBack]TimeLimitedEvents-StageProgress-TapScreen"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-WatchDone": {
+        "doc": "剧情演完回到关卡地图（地图标题回到「活动剧情」）时的命中收尾。",
+        "recognition": "OCR",
+        "expected": [
+            "^活动剧情$",
+            "^剧情模式$"
+        ],
+        "roi": [
+            500,
+            45,
+            300,
+            45
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryMapIdle": {
+        "doc": "停在剧情关卡地图上（没有面板、没有剧情在播）时的命中收尾。",
+        "recognition": "OCR",
+        "expected": [
+            "^活动剧情$",
+            "^剧情模式$"
+        ],
+        "roi": [
+            500,
+            45,
+            300,
+            45
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialMapIdle": {
+        "doc": "停在物资关卡地图上（没有面板）时的命中收尾。",
+        "recognition": "OCR",
+        "expected": "^物资模式$",
+        "roi": [
+            500,
+            45,
+            300,
+            45
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-TapScreen": {
+        "doc": "点一下画面，把右上角的跳过按钮唤出来；这条链路里没有可识别的中间信号，只能等固定时长",
+        "action": "Click",
+        "target": [
+            640,
+            400
+        ],
+        "post_delay": 800
+    },
+    "TimeLimitedEvents-StageProgress-ClaimLoop": {
+        "doc": "收集奖励面板：反复领奖、关掉获得道具弹窗，全领完关面板再返回活动主页",
+        "recognition": "OCR",
+        "expected": [
+            "^收集数$"
+        ],
+        "roi": [
+            150,
+            120,
+            450,
+            140
+        ],
+        "next": [
+            "[JumpBack]点击空白处关闭-通用",
+            "[JumpBack]TimeLimitedEvents-StageProgress-ClaimButton",
+            "[JumpBack]clickCloseWindowButton",
+            "[JumpBack]TimeLimitedEvents-StageProgress-BackToActivity",
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-StageProgress-ClaimDone"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ClaimButton": {
+        "doc": "面板里的「领取」，每个档位一条，领完自然不命中",
+        "recognition": "OCR",
+        "expected": "^领取$",
+        "roi": [
+            880,
+            180,
+            400,
+            360
+        ],
+        "action": "Click",
+        "max_hit": 12,
+        "post_wait_freezes": 400
+    },
+    "TimeLimitedEvents-StageProgress-BackToActivity": {
+        "doc": "还在关卡地图（标题是活动剧情/剧情模式/物资模式）时的返回判定，点击交给公用 clickBackButton（模板匹配定位，不写死坐标）。ActivityPage 必须排在本节点前面：[JumpBack] 返回后列表从头重扫，先点返回箭头会从展开的活动主页再退一层到游戏大厅，两个识别都失败会把任务判超时。",
+        "recognition": "OCR",
+        "expected": [
+            "^活动剧情$",
+            "^剧情模式$",
+            "^物资模式$"
+        ],
+        "roi": [
+            500,
+            45,
+            300,
+            45
+        ],
+        "max_hit": 4,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "[JumpBack]clickBackButton"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Story": {
+        "doc": "剧情推图的起点（调用前已站在剧情关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。",
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-StageProgress-AllStagesCleared",
+            "[JumpBack]TimeLimitedEvents-StageProgress-StoryScrollStart",
+            "TimeLimitedEvents-StageProgress-StoryLoop"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Material": {
+        "doc": "物资推图的起点（调用前已站在物资关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。",
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-StageProgress-AllStagesCleared",
+            "[JumpBack]TimeLimitedEvents-StageProgress-MaterialScrollStart",
+            "TimeLimitedEvents-StageProgress-MaterialLoop"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryBackToLoop": {
+        "doc": "战斗结束回到剧情关卡地图时的回环判定。由「版本活动推图」选项挂到通用战斗的两个收尾节点上（确认/任务结束），直接回地图和经过加载页两条路径都能接上；只认地图标题，不影响其它战斗。",
+        "recognition": "OCR",
+        "expected": [
+            "^活动剧情$",
+            "^剧情模式$"
+        ],
+        "roi": [
+            500,
+            45,
+            300,
+            45
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-StoryLoop"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialBackToLoop": {
+        "doc": "战斗结束回到物资关卡地图时的回环判定，判定同 StoryBackToLoop。",
+        "recognition": "OCR",
+        "expected": [
+            "^物资模式$"
+        ],
+        "roi": [
+            500,
+            45,
+            300,
+            45
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-MaterialLoop"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-BattleDone": {
+        "doc": "战斗收尾的兜底：从地图/列表都认不出回到哪儿时，以命中结束，保持原来「战斗结束就收尾」的行为"
+    },
+    "TimeLimitedEvents-StageProgress-ClaimDone": {
+        "doc": "收集奖励面板的命中收尾：领完/关面板/回主页都没命中时在此结束，避免链条空转到超时"
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "TimeLimitedEvents-ThemisGame-Notice": {
+        "doc": "EN: 'Preliminary Search' on the event hub wraps ('Preliminary' / 'Search'); match the first line. Hub ROI so 'Commission Settlement' below it isn't matched.",
+        "expected": [
+            "^Preliminary$",
+            "Preliminary Search"
+        ],
+        "roi": [
+            100,
+            420,
+            360,
+            110
+        ]
+    },
+    "TimeLimitedEvents-ThemisGame-Shop": {
+        "doc": "EN: 'Tearoom'.",
+        "expected": [
+            "Tearoom"
+        ]
+    },
+    "TimeLimitedEvents-ThemisGame-Reward": {
+        "doc": "EN: task reward entry 'Commission Settlement' wraps; match either line.",
+        "expected": [
+            "Commission",
+            "Settlement"
+        ]
+    }
+}

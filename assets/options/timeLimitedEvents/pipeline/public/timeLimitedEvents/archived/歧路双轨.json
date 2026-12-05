@@ -1,0 +1,78 @@
+{
+    "TimeLimitedEvents-歧路双轨-Info": {
+        "doc": "歧路双轨 的活动信息载体：大型活动（各分篇共用一份入口配置）。attach.type 只作类型说明；attach.match 是首页左栏的识别文案（中英文都写，OCR 截断/错字交给 best_fuzzy），手动模式的用例由生成器把它复制成 TimeLimitedEvents-Pick-Click（通用 fuzzy_ocr）的 expected；自动注册表也读同一份",
+        "attach": {
+            "type": "large",
+            "match": [
+                "歧路双轨"
+            ]
+        }
+    },
+    "TimeLimitedEvents-歧路双轨-Shop": {
+        "doc": "歧路双轨 活动商店入口（人形互助站）；各分篇共用",
+        "recognition": "OCR",
+        "expected": [
+            "人形互助站"
+        ]
+    },
+    "TimeLimitedEvents-歧路双轨-上篇-Auto": {
+        "doc": "歧路双轨·上篇（美服/国际服） 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "歧路双轨·上篇（美服/国际服）",
+            "label": "$歧路双轨·上篇（美服/国际服）",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-歧路双轨-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Custom",
+                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                },
+                "TimeLimitedEvents-Chapter-Switch": {
+                    "enabled": true,
+                    "expected": [
+                        "^歧路双轨.*上篇$"
+                    ]
+                },
+                "TimeLimitedEvents-Shop-SelectType": {
+                    "enabled": true,
+                    "expected": [
+                        "^上篇$"
+                    ]
+                }
+            }
+        }
+    },
+    "TimeLimitedEvents-歧路双轨-下篇-Auto": {
+        "doc": "歧路双轨·下篇 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "歧路双轨·下篇",
+            "label": "$歧路双轨·下篇",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-歧路双轨-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Custom",
+                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                },
+                "TimeLimitedEvents-Chapter-Switch": {
+                    "enabled": true,
+                    "expected": [
+                        "^歧路双轨.*下篇$"
+                    ]
+                },
+                "TimeLimitedEvents-Shop-SelectType": {
+                    "enabled": true,
+                    "expected": [
+                        "^下篇$"
+                    ]
+                }
+            }
+        }
+    }
+}

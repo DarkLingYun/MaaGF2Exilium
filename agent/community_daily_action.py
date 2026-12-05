@@ -18,6 +18,15 @@ pipeline 节点里的 ``"custom_action": "CommunityDailyAction"`` 匹配的就�
   展示。``ToastHelper.Error`` 没有等价能力，失败信息只写日志。
 - ``secret.json`` 改按「interface.json 所在目录 / config」定位，与 README 中
   「脚本程序根目录下 config 目录」的描述一致。
+
+## 配置
+
+没有 `custom_action_param`，节点名为 `CommunityDailyAction`。账号信息来自
+`config/secret.json`（不存在时首次运行按模板生成），三个字段都必填：
+
+    account_name  账号（手机号或邮箱密文）
+    passwd        密码密文
+    source        账号类型，只能是 `mail` 或 `phone`
 """
 
 import hashlib

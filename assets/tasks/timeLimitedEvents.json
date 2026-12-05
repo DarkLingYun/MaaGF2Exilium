@@ -1,39 +1,96 @@
 {
-  "task": [
-    {
-      "name": "版本活动日常",
-      "label": "$版本活动日常",
-      "entry": "VersionActivityTask",
-      "option": [
-        "物资模式活动选择",
-        "物资商品兑换"
-      ],
-      "default_check": true,
-      "description": "$物资模式说明"
-    }
-  ],
-  "option": {
-    "物资商品兑换": {
-      "type": "switch",
-      "label": "$物资商品兑换",
-      "cases": [
+    "task": [
         {
-          "name": "Yes",
-          "pipeline_override": {
-            "enterVersionActivityItemExchange": {
-              "enabled": true
-            }
-          }
-        },
-        {
-          "name": "No",
-          "pipeline_override": {
-            "enterVersionActivityItemExchange": {
-              "enabled": false
-            }
-          }
+            "name": "版本活动日常",
+            "label": "$版本活动日常",
+            "entry": "TimeLimitedEventsTask",
+            "option": [
+                "自动选择活动",
+                "物资商品兑换",
+                "版本活动推图"
+            ],
+            "default_check": true,
+            "description": "$物资模式说明"
         }
-      ]
+    ],
+    "option": {
+        "物资商品兑换": {
+            "type": "switch",
+            "label": "$物资商品兑换",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-Shop-Enter": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-Shop-Enter": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        },
+        "版本活动推图": {
+            "type": "switch",
+            "label": "$版本活动推图",
+            "default_case": "No",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-StageProgress": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-RewardClaim": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-LargeStageProgress": {
+                            "enabled": true
+                        },
+                        "确认任务完成或失败-通用战斗": {
+                            "next": [
+                                "退出战斗资源加载中-通用战斗",
+                                "确认任务完成或失败-通用战斗",
+                                "[JumpBack]实兵演习等级晋级-通用战斗",
+                                "[JumpBack]跳过动画-通用",
+                                "[JumpBack]确认跳过动画-通用",
+                                "TimeLimitedEvents-StageProgress-StoryBackToLoop",
+                                "TimeLimitedEvents-StageProgress-MaterialBackToLoop",
+                                "TimeLimitedEvents-Challenge-BackToLoop",
+                                "TimeLimitedEvents-StageProgress-BattleDone"
+                            ]
+                        },
+                        "通用战斗任务结束": {
+                            "next": [
+                                "TimeLimitedEvents-StageProgress-StoryBackToLoop",
+                                "TimeLimitedEvents-StageProgress-MaterialBackToLoop",
+                                "TimeLimitedEvents-Challenge-BackToLoop",
+                                "TimeLimitedEvents-StageProgress-BattleDone"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-StageProgress": {
+                            "enabled": false
+                        },
+                        "TimeLimitedEvents-RewardClaim": {
+                            "enabled": false
+                        },
+                        "TimeLimitedEvents-LargeStageProgress": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ]
+        }
     }
-  }
 }

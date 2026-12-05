@@ -1,0 +1,282 @@
+{
+    "TimeLimitedEvents-Shop": {
+        "doc": "商店兑换段的闸门：入口认不到（或选项里禁用）时落到 Done，保证子链不以未命中结束。max_hit 让每轮活动只进店一次；进店前清页签队列，避免自动模式一期接一期时沿用上一期的页签框。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Shop-ResetTabs",
+            "TimeLimitedEvents-Shop-Done"
+        ]
+    },
+    "TimeLimitedEvents-Shop-ResetTabs": {
+        "doc": "清掉商店页签队列，让第一次切页签时重新扫当前商店。",
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "ocr_queue_reset",
+        "custom_action_param": {
+            "keys": [
+                "shop_tab"
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Shop-Enter"
+        ]
+    },
+    "TimeLimitedEvents-Shop-Enter": {
+        "doc": "版本活动商店入口。识别到入口文字就点，最多点两次：进店加载慢时第二次点击可能落到商品上、弹出详情弹窗，由 Shop-Loop 先关掉。迁移到活动资源包的活动把 recognition 换成 Custom timeLimitedEvents_shop_entry，文案从活动 Info 取。",
+        "enabled": true,
+        "recognition": "OCR",
+        "expected": [
+            "人形互助站"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 2000,
+        "max_hit": 2,
+        "next": [
+            "TimeLimitedEvents-Shop-Enter",
+            "TimeLimitedEvents-Shop-Loop"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectType": {
+        "doc": "历史节点，已不在新流程的 next 里（页签轮换由 Shop-TabCurrent 队列负责）；保留定义只为让归档活动的选项 case 覆盖有目标。确认新流程后与 entry.py 一起清理。",
+        "enabled": false,
+        "recognition": "OCR",
+        "expected": "^安全屋.*上篇$",
+        "action": "Custom",
+        "custom_action": "timeLimitedEvents_large_enter",
+        "custom_action_param": {
+            "mode": "shop_tab",
+            "probe": "prepare"
+        },
+        "post_wait_freezes": 800,
+        "next": [
+            "TimeLimitedEvents-Shop-Loop"
+        ]
+    },
+    "TimeLimitedEvents-Shop-Loop": {
+        "doc": "商店主循环：先关掉残留的详情弹窗/购买结果页，再点列表最上面那件商品；都认不到才切页签。商品售罄后会自动排到列表末尾，所以每轮固定点第一件即可，不需要记「买没买」",
+        "next": [
+            "[JumpBack]clickCloseWindowButton",
+            "[JumpBack]点击空白处关闭-通用",
+            "TimeLimitedEvents-Shop-SelectItem",
+            "TimeLimitedEvents-Shop-SwitchTab"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectItem": {
+        "doc": "点开列表最上面那件商品。售罄商品会自动排到末尾，所以第一件永远是下一件要买的；识别不到就说明本页没有可买的东西了。",
+        "roi": [
+            294,
+            104,
+            476,
+            239
+        ],
+        "recognition": "OCR",
+        "expected": [
+            "模块",
+            "规格",
+            "索引",
+            "泛用",
+            "链式",
+            "芯片",
+            "晶条",
+            "许可",
+            "共键",
+            "信息核",
+            "礼箱",
+            "数据",
+            "涂装",
+            "特别",
+            "内存条",
+            "转录",
+            "补给箱",
+            "金",
+            "解析图纸",
+            "战场报告"
+        ],
+        "order_by": "Vertical",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "TimeLimitedEvents-Shop-NotPurchasable",
+            "TimeLimitedEvents-Shop-SelectQuantity",
+            "TimeLimitedEvents-Shop-ItemUnavailable",
+            "TimeLimitedEvents-Shop-GiveUp"
+        ]
+    },
+    "TimeLimitedEvents-Shop-NotPurchasable": {
+        "doc": "商品买不起（详情弹窗里消耗变红）。商店按价格从低到高排，这一页后面的也买不起，直接切下一个页签；没有别的开放页签时退出商店。",
+        "recognition": "ColorMatch",
+        "roi": [
+            550,
+            395,
+            178,
+            119
+        ],
+        "upper": [
+            253,
+            114,
+            91
+        ],
+        "lower": [
+            246,
+            101,
+            73
+        ],
+        "next": [
+            "[JumpBack]clickCloseWindowButton",
+            "TimeLimitedEvents-Shop-SwitchTab"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectQuantity": {
+        "doc": "选择商品兑换数量。点完『最大』再找『购买』；找不到就说明这件商品买不了（已售罄的弹窗只有灰色『已售罄』）。",
+        "recognition": "OCR",
+        "expected": "最大",
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-Shop-Confirm",
+            "TimeLimitedEvents-Shop-ItemUnavailable"
+        ]
+    },
+    "TimeLimitedEvents-Shop-Confirm": {
+        "doc": "确认购买商品。结果页大约 2~3 秒才出现，所以用单项 next 等它。",
+        "recognition": "OCR",
+        "expected": "^(购买|确认)$",
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-Shop-CloseResult"
+        ]
+    },
+    "TimeLimitedEvents-Shop-ItemUnavailable": {
+        "doc": "点了买不了的商品（已售罄，或详情弹窗迟迟没弹出来）：关掉弹窗继续点下一件。正常排序下第一件不会是售罄商品，这里只是兜底；连续 3 次落 GiveUp，避免排序延迟导致空转。",
+        "recognition": "DirectHit",
+        "max_hit": 3,
+        "next": [
+            "[JumpBack]clickCloseWindowButton",
+            "TimeLimitedEvents-Shop-Loop"
+        ]
+    },
+    "TimeLimitedEvents-Shop-GiveUp": {
+        "doc": "连续多次点到买不了的商品时的收尾：结束商店段。",
+        "recognition": "DirectHit",
+        "next": [
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SwitchTab": {
+        "doc": "当前页签兑换完，从页签队列里 pop 下一个。队列按「上篇/下篇」文案扫当前商店，每页只消费一次；锁住的页签点不动，高亮判定不过就继续 pop，不会在同一页重复兑换。",
+        "recognition": "DirectHit",
+        "next": [
+            "TimeLimitedEvents-Shop-TabCurrent",
+            "TimeLimitedEvents-Shop-Done"
+        ]
+    },
+    "TimeLimitedEvents-Shop-TabCurrent": {
+        "doc": "商店页签队列：第一次命中时在商店左侧扫「上篇/下篇」，之后每命中一次 pop 一个；框供点击和高亮判定引用。小型活动没有上/下篇页签，队列为空。",
+        "recognition": "Custom",
+        "custom_recognition": "ocr_queue_pop",
+        "custom_recognition_param": {
+            "key": "shop_tab",
+            "expected": [
+                "上篇",
+                "下篇"
+            ],
+            "match": "fuzzy",
+            "roi": [
+                0,
+                60,
+                400,
+                300
+            ],
+            "order": "top"
+        },
+        "action": "DoNothing",
+        "next": [
+            "TimeLimitedEvents-Shop-TabClick"
+        ]
+    },
+    "TimeLimitedEvents-Shop-TabClick": {
+        "doc": "点当前页签（target 引用 TabCurrent 的框），然后看页签左侧的橙色竖条有没有亮在这个页签上",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-Shop-TabCurrent",
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                0,
+                60,
+                400,
+                300
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Shop-TabActive",
+            "TimeLimitedEvents-Shop-TabRetry"
+        ]
+    },
+    "TimeLimitedEvents-Shop-TabRetry": {
+        "doc": "页签没亮（加载慢或锁住），原框再点一次；还不行就换下一个页签。",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-Shop-TabCurrent",
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                0,
+                60,
+                400,
+                300
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Shop-TabActive",
+            "TimeLimitedEvents-Shop-SwitchTab"
+        ]
+    },
+    "TimeLimitedEvents-Shop-TabActive": {
+        "doc": "当前页签是否被选中：在 TabCurrent 的框左侧扩出 50px 找橙色竖条（实测高亮页 66 像素、锁定页 0，阈值 12 留足余量）。",
+        "recognition": "ColorMatch",
+        "method": 4,
+        "lower": [
+            150,
+            55,
+            0
+        ],
+        "upper": [
+            255,
+            170,
+            115
+        ],
+        "count": 12,
+        "roi": "TimeLimitedEvents-Shop-TabCurrent",
+        "roi_offset": [
+            -50,
+            0,
+            0,
+            0
+        ],
+        "next": [
+            "TimeLimitedEvents-Shop-Loop"
+        ]
+    },
+    "TimeLimitedEvents-Shop-Done": {
+        "doc": "商店段的命中收尾：入口认不到或换页失败时在这里结束。",
+        "recognition": "DirectHit",
+        "next": [
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-Shop-CloseResult": {
+        "doc": "关闭购买结果页（可能有叠层），关到点不到为止。不用「点击空白处关闭-通用」：它是叶子节点，作为购买链终点会把整段商店结束掉。",
+        "recognition": "OCR",
+        "expected": [
+            "点击空白处关闭",
+            "点击屏幕任意位置继续",
+            "点击屏幕任意位置"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "next": [
+            "TimeLimitedEvents-Shop-CloseResult",
+            "TimeLimitedEvents-Shop-Loop"
+        ]
+    }
+}

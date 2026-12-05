@@ -1,69 +1,83 @@
 """通用战斗部署界面 —— 未上阵人形逐个补进空部署位。
 
-## 为什么需要自定义节点
+注册两个节点：
 
-挑战模式的部署界面偶尔没有右上角「使用整备室配置」下拉（见
-`docs/通用战斗缺员开始.md`），队伍只能一个一个补上。补员的每一步都得
-"选一个人形、看按钮、再决定点不点"，管线没有否定识别、也存不住中间状态，
-只能落在 agent 里。
+- `common_combat_deploy_incomplete`（识别）：读顶部「部署人形 x/y」，回答
+  “是否还没铺满”。命中 = 还该继续补；未命中 = 满员或计数读不出。
+- `common_combat_deploy_one`（动作）：在当前部署页补一个人形；成功返回
+  `True`，补不动返回 `False`，由管线 JSON 的 `on_error` 转到开始按钮。
 
-## 人形怎么选：只挑头像上没有橙色勾的
+重排名单、逐格循环、什么时候收手都在 `assets/resource/base/pipeline/public/
+通用战斗.json` 的节点里；这里只保留 JSON 表达不了的部分：数值比较（计数
+`current < total`）和选格/读按钮/换人形之间需要连续操作的候选循环。
 
-右侧名单里，已经上阵的人形头像右上角有一个橙色勾选框（橙底白勾），
-没上阵的没有。这个勾和底部「部署人形 x/y」的计数严格对得上（实测 0/5 → 0 个勾，
-3/5 → 前 3 个头像有勾，5/5 → 前 5 个），所以它就是"这个人形已经上场了"的信号。
+## `common_combat_deploy_incomplete` 参数（`custom_recognition_param`）
 
-**不能只靠右下角按钮判断**：游戏会一直保留上一次选中的人形，点了已上阵的人形
-再点空位，按钮同样显示「部署人形」，按下去是把那个人形挪到另一个格子上，
-人数不涨。所以每次都从头像列表里挑第一个没有勾的，点头像选人，再读按钮。
+扫描区优先用节点自己的标准 `roi`（引擎通过 `argv.roi` 传入）；不写或等于
+整帧时回落到 `count_roi`。
 
-## 名单顺序先排一次
+- `count_roi`：可选，默认 `[560, 10, 110, 45]`。顶部计数的 OCR 区域。
+- `settle_frames`：可选，默认 `3`。计数为 0/0 或读不出时最多重拍几帧。
+- `settle_delay`：可选，默认 `0.4` 秒。重拍间隔。
 
-手动撤回人形后，右侧名单会停在撤回前的顺序，勾选框不再集中在最前面，只按
-"第几个没勾"去挑仍然挑得到人，但挑到的不是当前最强的未上阵人形。所以补员
-开始前先点右下角排序按钮、再选一次「作战效能」。认不出按钮上的排序文案就
-直接跳过，不去点菜单——菜单展开后认不出选项会一直挡着。
+## `common_combat_deploy_one` 参数（`custom_action_param`）
 
-## 名单的位置怎么找
+版面/阈值/节奏键全部可选，未配置时取本文件 `FILL_DEFAULTS`；资源层覆盖是
+整对象替换，所以英文资源只写文案键，其余键回落到默认值。
 
-名单不是固定网格：PC 端三列四行、列距 93 行距 112；模拟器字号更大，列距 116、
-行距 140，第一行的起始高度还随模式顶部的标签栏变。所以每轮重新在画面里找
-头像卡：每张卡底部都有一条橙色细条（PC 宽 84、模拟器宽 100 左右，高 3~4 像素），
-它就是卡片的锚点；卡片被选中时会整圈描橙，细条并进这圈橙框、不再单独出现，
-所以这种宽高都接近卡片的整框也当成一张卡。已上阵的卡右上角有一个橙色勾选
-框，勾的中心落在卡片范围内就算已上阵。找不到任何一条细条/整框时才退回 PC
-的固定网格。
+按钮文案是 **required**（JSON 不能替资源层决定语言，缺失时动作直接失败）：
 
-## 部署一格的两步：先选空位，再选人形
+| 键 | 说明 |
+|---|---|
+| `deploy_keywords` | 按钮显示「部署人形」= 选中的是空格 |
+| `withdraw_keywords` | 显示「撤回人形」= 格子里已经有人 |
+| `replace_keywords` | 格子里正站着被选中的人形 |
+| `hint_keywords` | 未选中格子的提示；最先判定，避免英文提示里的 deploy 被当成按钮 |
 
-右下角按钮跟着"当前选中的东西"变：
-- 选中一个空部署格 -> 「部署人形」；
-- 选中一个有人的部署格 -> 「撤回人形」/「替换」（人形已经站在这一格里）；
-- 只选中了头像、没选格子 -> 提示「请点击地格或拖拽以部署单位」/「Click tile or drag to deploy」，按了不涨人数。
+版面参数（roi 为 `[x, y, w, h]`，坐标与节点所在资源的画面一致）：
 
-所以每补一格都是：点一个部署格（读出「部署人形」说明这格是空的）-> 点一个
-没上阵的头像（格子选择保留）-> 按按钮。只点格子会沿用上一次选中的人形，
-选中的人形可能已经上阵，按下去是把已上阵的人形挪到另一个格子；只点头像不点
-格子则只会显示「编入队伍」。两个都做才算真正补一个人。
+| 键 | 默认 | 说明 |
+|---|---|---|
+| `count_roi` | `[560, 10, 110, 45]` | 顶部计数的 OCR 区域；与识别节点的 `roi` 保持同值 |
+| `button_roi` | `[950, 640, 330, 70]` | 右下角按钮 OCR 区域，覆盖 PC 与模拟器两套按钮条 |
+| `button_target` | `[1140, 678]` | 读不到按钮文字框时的点击点 |
+| `roster_roi` | `[880, 100, 400, 620]` | 右侧名单扫描区域 |
+| `roster_first` | `[1060, 164]` | 固定网格第一个勾选框中心，仅在像素定位不到卡片时使用 |
+| `roster_step` | `[93, 112]` | 固定网格的列距、行距 |
+| `roster_columns` | `3` | 固定网格列数 |
+| `roster_rows` | `4` | 固定网格行数 |
+| `portrait_offset` | `[-22, 25]` | 勾选框中心到头像中心的偏移；点勾选框不算选中 |
+| `card_reach` | `130` | 细条往上多少像素算这张卡的版面 |
+| `portrait_reach` | `50` | 细条卡：细条往上多少像素是头像落点 |
+| `border_portrait` | `55` | 橙框卡：框内头像落点的竖直高度 |
+| `check_half` | `9` | 勾选框判定邻域半边长（19×19） |
+| `cell_roi` | `[0, 80, 985, 560]` | 部署格扫描区域；右边界还会按名单左沿收紧 |
+| `cell_margin` | `12` | 部署格扫描右边界与名单左沿的间距 |
+| `max_cells` | `8` | 每轮最多尝试的部署格数 |
 
-## 有预设人形的关卡：放不上去就换下一个
+识别阈值：
 
-有些关卡会预置人形，而一队里不能上重复的人形。这时名单上明明还没打勾的人形
-也可能放不上去：按钮照常显示「部署人形」，按下去人数不涨、也不报错（实测
-英文端模拟习练 IV 的 Klukai）。所以按完要读顶部正中的已部署人数：没涨就原地
-换名单上的下一个未上阵人形，一直试到有一个成功为止，不能只试第一个。空位的
-选中状态在换人形时通常保留，不需要重新点格子。
+| 键 | 默认 | 说明 |
+|---|---|---|
+| `bar_min_width` / `bar_max_width` | `60` / `140` | 橙色细条宽度范围 |
+| `bar_max_height` | `7` | 橙色细条最大高度 |
+| `bar_min_area` | `150` | 橙色连通域像素数下限，细条、橙框、勾选框共用 |
+| `border_min_width` / `border_max_width` | `70` / `150` | 选中卡整圈橙框的宽度范围 |
+| `border_min_height` / `border_max_height` | `90` / `180` | 橙框高度范围 |
+| `check_min` / `check_max` | `14` / `26` | 勾选框边长范围 |
+| `check_orange_min` | `0.3` | 勾选框邻域橙色像素占比，达到即算已上阵 |
+| `min_cell_area` | `240` | 部署格描边连通域的最小像素数 |
+| `min_cell_width` / `min_cell_height` | `50` / `36` | 部署格外接框的最小宽高 |
 
-## 空位怎么找
+节奏：
 
-部署格是地面上的蓝色菱形，描边是一条高饱和的青色亮线。挑出 `B-R` 差值和
-亮度都够的像素做连通域，一个格的描边就是一整块一百来像素见方的连通块；空位
-本来就没有人形站着，描边不会被自己挡碎。被挡住/碎了就靠按钮文案兜底：
-点下去认成「撤回人形」就说明这格已经有人。
+| 键 | 默认 | 说明 |
+|---|---|---|
+| `click_delay` | `0.5` | 每次点击后的等待秒数 |
+| `deploy_delay` | `1.5` | 按下部署后等结算动画刷新计数的秒数 |
+| `max_passes` | `3` | 单次补员最多扫描轮数（吸收入场动画抖动） |
 
-## 为什么点完还要 OCR
-
-「部署人形」「撤回人形」「编入队伍」按钮样式都一样，只有文案不同，只能读。
+流程细节与实测记录见 `docs/通用战斗缺员开始.md`。
 """
 
 import re
@@ -74,14 +88,20 @@ import numpy as np
 import common.pi_common as utils
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
+from maa.custom_recognition import CustomRecognition
 
 LOG = "AutoDeploy"
 
-# 版面参数和按钮文案的默认值。资源层用同一个 `custom_action_param` 覆盖
-# （英文端按钮文案不同），覆盖是整对象替换，所以这里必须给全默认值兜底。
-DEFAULTS = {
+COUNT_DEFAULTS = {
     # 比管线里那个 80x35 的框宽一圈：框贴着「部署人形」标题和右侧「作战效能」时，
     # 小截图里的「4/5」经常整个识别不出来（PC 实测），留出上下文才稳
+    "count_roi": [560, 10, 110, 45],
+    "settle_frames": 3,
+    "settle_delay": 0.4,
+}
+
+FILL_DEFAULTS = {
+    # 与识别节点的 roi 保持同值；动作拿不到网关的 roi，只能自己带一份
     "count_roi": [560, 10, 110, 45],
     # 覆盖 PC 和模拟器两套按钮条：PC 在 y 655 一带，模拟器在 y 640-690
     "button_roi": [950, 640, 330, 70],
@@ -120,27 +140,24 @@ DEFAULTS = {
     "min_cell_width": 50,
     "min_cell_height": 36,
     "max_cells": 8,
-    # 右下角排序菜单：按钮上的当前排序文案、展开后的选项区域。
-    # 选项区停在文案上方：模拟器选项在 y 452-569，文案在 594，别把文案认成选项
-    "sort_label_roi": [900, 570, 380, 90],
-    "sort_menu_roi": [880, 420, 400, 165],
-    "sort_keyword": "作战效能",
-    "sort_labels": ["作战效能", "等级", "稀有度"],
-    "sort_delay": 0.7,
-    "deploy_keywords": ["部署人形"],
-    "withdraw_keywords": ["撤回人形"],
-    "replace_keywords": ["替换"],
-    "hint_keywords": ["请点击地格"],
     "click_delay": 0.5,
     # 按下部署后要等结算动画把顶部计数刷新出来，模拟器实测 1 秒偶尔还看不到
     "deploy_delay": 1.5,
-    "max_rounds": 8,
+    "max_passes": 3,
 }
 
+# 按钮文案必须由资源层提供：base 写中文，英文资源写英文。
+REQUIRED_TEXT_KEYS = (
+    "deploy_keywords",
+    "withdraw_keywords",
+    "replace_keywords",
+    "hint_keywords",
+)
 
-def _settings(raw):
+
+def _settings(raw, defaults):
     settings = {key: (list(value) if isinstance(value, list) else value)
-                for key, value in DEFAULTS.items()}
+                for key, value in defaults.items()}
     for key, value in utils.load_param(raw).items():
         if value is not None:
             settings[key] = value
@@ -176,6 +193,26 @@ def _read_count(context, image, roi):
         if match:
             return int(match.group(1)), int(match.group(2))
     return None, None
+
+
+def _settle_count(context, controller, image, roi, frames, delay):
+    """读计数；0/0 或读不出时重拍几帧，等页面把计数渲染出来。
+
+    旧 `_fill` 在刚进部署页时会等 3 帧：PC 端首次进入先显示 0/0，再变成
+    0/N。返回 (当前, 上限, 最后一帧)。
+    """
+    current, total = (_read_count(context, image, roi)
+                      if image is not None else (None, None))
+    for _ in range(max(0, int(frames))):
+        if total is not None and total > 0:
+            break
+        if image is None:
+            break
+        time.sleep(float(delay))
+        image = _after(controller, image)
+        if image is not None:
+            current, total = _read_count(context, image, roi)
+    return current, total, image
 
 
 def _read_button(context, image, settings):
@@ -353,39 +390,6 @@ def _after(controller, fallback):
     return fallback if image is None else image
 
 
-def _resort_by_power(context, controller, settings, image):
-    """点开右下角排序菜单、再选一次「作战效能」，把手动撤回后错位的名单排回去。
-
-    只在能认出按钮上的排序文案时才动：英文端文案没校准，万一把菜单点开却
-    认不出选项，菜单会一直挡着后面的点击。认不出就直接跳过。
-    返回排序后的新截图（拿不到就沿用旧的）。
-    """
-    delay = float(settings["sort_delay"])
-    labels = utils.ocr_words(context, image, tuple(settings["sort_label_roi"]))
-    button = next((_center(box) for text, box in labels
-                   if box and any(key in (text or "")
-                                  for key in settings["sort_labels"])), None)
-    if button is None:
-        utils.debug(LOG, "sort label not recognized; skipping the re-sort")
-        return image
-
-    controller.post_click(*button).wait()
-    time.sleep(delay)
-    menu = _screencap(controller)
-    if menu is None:
-        return image
-    for text, box in utils.ocr_words(context, menu, tuple(settings["sort_menu_roi"])):
-        if settings["sort_keyword"] in (text or ""):
-            controller.post_click(*_center(box)).wait()
-            time.sleep(delay)
-            utils.debug(LOG, "re-sorted the roster by combat power")
-            return _after(controller, menu)
-    # 选项没认出来：再点一次按钮，别把菜单留在屏幕上挡住后面的点击
-    controller.post_click(*button).wait()
-    time.sleep(delay)
-    return _after(controller, menu)
-
-
 def _cell_boxes(image, settings, right_limit=None):
     """青色描边连通域 -> 部署格外接框 `[(x, y, w, h, 像素数), ...]`。
 
@@ -446,87 +450,126 @@ def _already_tried(point, tried, radius=6):
                for px, py in tried)
 
 
-@AgentServer.custom_action("common_combat_manual_deploy")
-class CommonCombatManualDeploy(CustomAction):
-    """部署位没铺满时，逐个补空位：选空格 -> 选未上阵人形 -> 按「部署人形」。
+@AgentServer.custom_recognition("common_combat_deploy_incomplete")
+class CommonCombatDeployIncomplete(CustomRecognition):
+    """顶部计数是否还没铺满：未满或 0/0 命中；满员或读不出未命中。
 
-    无论补没补上都返回成功：补不满时交给后面的「点击作战开始」走原有缺员提示
-    / 无法补员分支，这里不拦流程。
+    扫描区用节点自己的标准 `roi`；不写时回落到 `count_roi`。计数为 0/0 或
+    读不出时会先重拍 `settle_frames` 帧，等页面把计数渲染出来——刚进部署页
+    时 PC 端会先显示 0/0 再变成 0/N。
+    """
+
+    def analyze(self, context, argv):
+        try:
+            return self._analyze(context, argv)
+        except Exception as error:  # noqa: BLE001 - 识别失败按未命中处理
+            utils.log(LOG, f"incomplete check failed, treated as miss: {error!r}")
+            return CustomRecognition.AnalyzeResult(
+                box=None, detail={"error": repr(error)}
+            )
+
+    def _analyze(self, context, argv):
+        settings = _settings(argv.custom_recognition_param, COUNT_DEFAULTS)
+        image = argv.image
+        roi = utils.box_tuple(argv.roi)
+        if (image is None or not image.size or not roi
+                or (roi[2] >= image.shape[1] and roi[3] >= image.shape[0])):
+            roi = tuple(int(v) for v in settings["count_roi"])
+
+        current, total, _image = _settle_count(
+            context,
+            context.tasker.controller,
+            image,
+            roi,
+            settings["settle_frames"],
+            settings["settle_delay"],
+        )
+        detail = {"current": current, "total": total, "roi": list(roi)}
+        if total == 0 and current == 0:
+            # 0/0：队伍还没铺出来，交给动作点一格让游戏按上次编队铺队
+            utils.debug(LOG, "deploy count is 0/0; let the action bootstrap")
+            return CustomRecognition.AnalyzeResult(box=roi, detail=detail)
+        if current is not None and total is not None and current < total:
+            utils.debug(LOG, f"deploy screen shows {current}/{total}; not full")
+            return CustomRecognition.AnalyzeResult(box=roi, detail=detail)
+
+        utils.debug(LOG, f"deploy screen is full or unreadable ({current}/{total})")
+        return CustomRecognition.AnalyzeResult(box=None, detail=detail)
+
+
+@AgentServer.custom_action("common_combat_deploy_one")
+class CommonCombatDeployOne(CustomAction):
+    """在当前部署页补一个人形。
+
+    读计数（0/0 时点一格的铺队兜底）-> 扫部署格并读按钮语义（撤回/替换 =
+    有人，换格；部署 = 空格）-> 按名单顺序试未上阵人形，确认按钮仍为部署后
+    按下，再复核顶部计数。只有计数确实上涨才返回 True；满员、读不出、没有
+    空格、没有可放的人形或异常一律返回 False，让管线的 on_error 走到开始按钮。
     """
 
     def run(self, context, argv):
         try:
-            return self._fill(context, argv)
-        except Exception as error:  # noqa: BLE001 - 兜底，别让补员把整个任务打断
-            utils.log(LOG, f"deploy fill failed: {error!r}")
-            return True
+            return self._deploy_one(context, argv)
+        except Exception as error:  # noqa: BLE001 - 失败交给 on_error 收尾
+            utils.log(LOG, f"fill one slot failed: {error!r}")
+            return False
 
-    def _fill(self, context, argv):
-        settings = _settings(argv.custom_action_param)
+    def _deploy_one(self, context, argv):
+        settings = _settings(argv.custom_action_param, FILL_DEFAULTS)
+        missing = [key for key in REQUIRED_TEXT_KEYS if not settings.get(key)]
+        if missing:
+            utils.log(LOG, f"missing required button text: {missing}")
+            return False
+
         controller = context.tasker.controller
-        count_roi = tuple(settings["count_roi"])
+        count_roi = tuple(int(v) for v in settings["count_roi"])
         click_delay = float(settings["click_delay"])
         deploy_delay = float(settings["deploy_delay"])
 
         image = _screencap(controller)
-        current, total = (_read_count(context, image, count_roi)
-                          if image is not None else (None, None))
-        # 刚切进部署界面时计数可能还没渲染出来，给几帧机会。PC 端首次进入
-        # 还会先显示 0/0，等它变成 0/N 再判
-        for _ in range(3):
-            if (total is not None and total > 0) or image is None:
-                break
-            time.sleep(0.4)
-            image = _screencap(controller)
-            if image is not None:
-                current, total = _read_count(context, image, count_roi)
+        current, total, image = _settle_count(
+            context,
+            controller,
+            image,
+            count_roi,
+            COUNT_DEFAULTS["settle_frames"],
+            COUNT_DEFAULTS["settle_delay"],
+        )
 
         if total is None or total == 0:
-            # 一直是 0/0：队伍还没铺出来。点一下部署格，让游戏按上次的编队
-            # 把人形放上场，再读一次
+            # 一直是 0/0：点一下部署格，让游戏按上次的编队把人形放上场
             cells = _cell_boxes(image, settings) if image is not None else []
             if cells:
-                controller.post_click(*_probe_points(cells[0], wide=False)[0]).wait()
+                controller.post_click(
+                    *_probe_points(cells[0], wide=False)[0]).wait()
                 time.sleep(0.8)
-                image = _screencap(controller)
+                image = _after(controller, image)
                 if image is not None:
                     current, total = _read_count(context, image, count_roi)
 
         if total is None or total == 0:
             utils.debug(LOG, "deploy count not readable; leaving the squad as is")
-            return True
-        utils.debug(LOG, f"deploy screen shows {current}/{total}")
+            return False
         if current >= total:
-            return True
-
-        # 手动撤回过人形时名单顺序可能停在撤回前的位置，先按作战效能重排一次
-        image = _resort_by_power(context, controller, settings, image)
+            utils.debug(LOG, f"deploy screen is already full ({current}/{total})")
+            return False
+        utils.debug(LOG, f"deploy screen shows {current}/{total}")
 
         fixed_points = _portrait_centers(settings)
-        occupied = []   # 已经确认有人的格子落点，后面不再点
-        stall = 0
-        rounds = 0
-        done = False
-        while (current < total
-               and rounds < int(settings["max_rounds"])
-               and stall < 2
-               and not done):
-            rounds += 1
+        occupied = []   # 已经确认有人的格子落点，本次调用内不再点
+        passes = max(1, int(float(settings["max_passes"])))
+        for attempt in range(passes):
             cards, roster_left = _roster_cards(image, settings)
             limit = (roster_left - int(settings["cell_margin"])
                      if roster_left is not None else None)
             cells = _cell_boxes(image, settings, limit)
             if not cells:
                 utils.debug(LOG, "no deploy cell found on screen")
-                break
+                return False
 
-            progressed = False
             signals = 0
             for box in cells:
-                if current >= total or done:
-                    break
-
-                for point in _probe_points(box, wide=rounds > 1):
+                for point in _probe_points(box, wide=attempt > 0):
                     if _already_tried(point, occupied):
                         break
                     controller.post_click(*point).wait()
@@ -547,23 +590,20 @@ class CommonCombatManualDeploy(CustomAction):
                         # 没点中格子（点到地面/模型缝隙），换格子的其他落点
                         continue
 
-                    # 空位选中了，但此刻游戏沿用的是上一次选中的人形，
-                    # 那个人形可能已经上阵。按名单顺序逐个试没上阵的人形，
-                    # 直到有一个真的部署上去：有预设人形的关卡里，重复的人形
-                    # 放不上去——游戏不报错、按钮照常显示「部署人形」，按完
-                    # 人数不涨，只能在原地换名单上的下一个。
-                    if cards:
-                        candidates = [p for p, deployed in cards if not deployed]
-                    else:
-                        flags = _deployed_flags(image, settings)
-                        candidates = [p for p, deployed in zip(fixed_points, flags)
-                                      if not deployed]
+                    # 空位选中了。此刻游戏沿用上一次选中的人形，按名单顺序
+                    # 逐个试没上阵的人形，直到有一个真的部署上去：有预设
+                    # 人形的关卡里，重复的人形放不上去——游戏不报错、按钮
+                    # 照常显示「部署人形」，按完人数不涨，只能在原地换下一个。
+                    candidates = ([p for p, deployed in cards if not deployed]
+                                  if cards else
+                                  [p for p, deployed
+                                   in zip(fixed_points,
+                                          _deployed_flags(image, settings))
+                                   if not deployed])
                     if not candidates:
-                        # 这一页的人形全都上阵了，空位补不上
                         utils.log(LOG, "every visible doll is already deployed; "
                                        "the empty slots stay empty")
-                        done = True
-                        break
+                        return False
 
                     for portrait in candidates:
                         controller.post_click(*portrait).wait()
@@ -571,12 +611,13 @@ class CommonCombatManualDeploy(CustomAction):
 
                         image = _screencap(controller)
                         if image is None:
-                            break
-                        state, button_box = _read_button(context, image, settings)
+                            return False
+                        state, button_box = _read_button(
+                            context, image, settings)
                         if state != "other":
                             signals += 1
                         if state != "deploy":
-                            # 选了头像反而不能部署了（格子选择丢了之类）：
+                            # 选了头像反而不能部署（格子选择丢了之类）：
                             # 把格子重新点一遍再试这个人形
                             utils.debug(LOG, f"portrait at {portrait} did not "
                                              f"stick on the cell at {point}")
@@ -586,8 +627,8 @@ class CommonCombatManualDeploy(CustomAction):
                             continue
 
                         before = current
-                        target = (button_box
-                                  or tuple(int(v) for v in settings["button_target"]))
+                        target = (button_box or tuple(
+                            int(v) for v in settings["button_target"]))
                         controller.post_click(*target).wait()
                         time.sleep(deploy_delay)
                         image = _screencap(controller)
@@ -599,40 +640,27 @@ class CommonCombatManualDeploy(CustomAction):
                             if new_current is not None:
                                 current = new_current
                         if current > before:
-                            progressed = True
-                            utils.debug(LOG, f"deployed {portrait} into {point}: "
+                            utils.debug(LOG, f"deployed into {point}: "
                                              f"{current}/{total}")
-                            break
+                            return True
 
-                        # 按了没反应：这个未上阵人形放不上去（比如和预设人形
-                        # 重复），换名单上的下一个
-                        utils.debug(LOG, f"{portrait} did not deploy at {point} "
-                                         f"({current}/{total}); trying another doll")
-                        # 有些关卡按完会清掉格子选择，确认一下再点下一个人形
+                        # 按了没反应：这个未上阵人形放不上去，换名单上的下一个
+                        utils.debug(LOG, f"portrait at {portrait} did not deploy "
+                                         f"at {point} ({current}/{total}); "
+                                         f"trying another doll")
                         state, _box = _read_button(context, image, settings)
                         if state != "deploy":
                             controller.post_click(*point).wait()
                             time.sleep(click_delay)
                             image = _after(controller, image)
-                    break
-                if progressed:
-                    break
+                    break   # 这一格试完了，换下一格
 
-            if progressed:
-                stall = 0
-                continue
-            if done:
-                break
             if signals == 0:
                 # 一格都没读出按钮文案：要么真没位置可点，要么按钮文案不在这套
                 # 关键词里（英文端没校准）。再点也没用，收手。
                 utils.debug(LOG, "button text never recognized; giving up")
-                break
-            stall += 1
+                return False
 
-        if current >= total:
-            utils.log(LOG, f"deploy slots filled up ({current}/{total})")
-        else:
-            utils.log(LOG, f"could not fill every deploy slot ({current}/{total}); "
-                           f"falling back to the usual shorthanded handling")
-        return True
+        utils.log(LOG, "could not add another doll; falling back to the usual "
+                       "shorthanded handling")
+        return False

@@ -1,0 +1,39 @@
+{
+    "TimeLimitedEvents-Daily-Start": {
+        "enabled": false,
+        "max_hit": 1,
+        "recognition": "OCR",
+        "expected": "^每日留言$",
+        "action": "Click",
+        "post_wait_freezes": 1200,
+        "next": [
+            "[JumpBack]点击空白处关闭-通用",
+            "[JumpBack]TimeLimitedEvents-Daily-Claim",
+            "[JumpBack]TimeLimitedEvents-Daily-ClaimPoints",
+            "TimeLimitedEvents-Page-Return"
+        ],
+        "doc": "活动内每日任务入口：点开「每日留言」面板。面板没打开时直接判到活动主页收尾，避免误点返回箭头把活动退到游戏首页。"
+    },
+    "TimeLimitedEvents-Daily-ClaimPoints": {
+        "recognition": "TemplateMatch",
+        "template": "公用按钮组件/提醒.png",
+        "action": "Click",
+        "roi": [
+            0,
+            540,
+            1280,
+            180
+        ],
+        "green_mask": true,
+        "order_by": "Score",
+        "post_wait_freezes": 800,
+        "doc": "每日任务面板里可领取项的提醒图标，点击领取。"
+    },
+    "TimeLimitedEvents-Daily-Claim": {
+        "recognition": "OCR",
+        "expected": "^领取$",
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "doc": "每日任务面板的「领取」按钮。"
+    }
+}

@@ -1,0 +1,84 @@
+{
+    "TimeLimitedEvents-Iliad-Info": {
+        "doc": "伊利昂之围 的活动信息载体：小型活动。attach.type 只作类型说明；attach.match 是首页左栏的识别文案（中英文都写，OCR 截断/错字交给 best_fuzzy），手动模式的用例由生成器把它复制成 TimeLimitedEvents-Pick-Click（通用 fuzzy_ocr）的 expected；自动注册表也读同一份",
+        "attach": {
+            "type": "large",
+            "challenge_labels": [
+                "挑战模式"
+            ],
+            "closed": [
+                "未开启"
+            ],
+            "story_tab": [
+                "剧情"
+            ],
+            "material_tab": [
+                "物资"
+            ],
+            "shop_tabs": [
+                "特洛伊遗产"
+            ],
+            "roi_offset": [
+                [
+                    0,
+                    8,
+                    200,
+                    50
+                ],
+                [
+                    40,
+                    -30,
+                    240,
+                    40
+                ]
+            ],
+            "tab_roi": [
+                900,
+                630,
+                380,
+                80
+            ],
+            "shop_tab_roi": [
+                0,
+                90,
+                400,
+                260
+            ],
+            "match": [
+                "伊利昂之围",
+                "Iliad"
+            ],
+            "shop_templates": [
+                "版本活动/特洛伊遗产.png"
+            ]
+        }
+    },
+    "TimeLimitedEvents-Iliad-Shop": {
+        "doc": "伊利昂之围 活动商店入口（特洛伊遗产）。OCR 兜底之外，活动选择项还会挂一张 特洛伊遗产.png 模板",
+        "recognition": "OCR",
+        "expected": [
+            "特洛伊遗产"
+        ]
+    },
+    "TimeLimitedEvents-Iliad-Auto": {
+        "doc": "伊利昂之围 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "伊利昂之围",
+            "label": "$伊利昂之围",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-Iliad-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Custom",
+                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                },
+                "TimeLimitedEvents-Chapter-Switch": {
+                    "enabled": true
+                }
+            }
+        }
+    }
+}

@@ -32,7 +32,7 @@ def reset_action(action_name, state, label):
             from . import pi_common
 
             state.reset()
-            pi_common.log(label, "已清空记录")
+            pi_common.debug(label, "state cleared")
             return CustomAction.RunResult(success=True)
 
     return _ResetState

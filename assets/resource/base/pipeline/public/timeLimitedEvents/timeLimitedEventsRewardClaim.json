@@ -1,0 +1,36 @@
+{
+    "TimeLimitedEvents-RewardClaim-OneKey": {
+        "doc": "一键领取；一次点击会把剧情/物资/挑战三个页签的奖励一起领掉，不用切页签。全部领完后按钮直接消失（不是变灰），识别不到就说明没得领了。",
+        "max_hit": 3,
+        "recognition": "OCR",
+        "expected": [
+            "键领取"
+        ],
+        "roi": [
+            700,
+            560,
+            580,
+            160
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1200
+    },
+    "TimeLimitedEvents-RewardClaim-Exit": {
+        "doc": "左上角返回活动主页。",
+        "recognition": "TemplateMatch",
+        "template": [
+            "公用按钮组件/返回上一页_black_v2.png",
+            "公用按钮组件/返回上一页_gray_v2.png",
+            "公用按钮组件/返回上一页_white_v2.png"
+        ],
+        "roi": [
+            0,
+            0,
+            185,
+            90
+        ],
+        "green_mask": true,
+        "action": "Click",
+        "post_wait_freezes": 800
+    }
+}

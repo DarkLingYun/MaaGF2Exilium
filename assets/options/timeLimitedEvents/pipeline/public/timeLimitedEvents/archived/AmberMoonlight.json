@@ -1,0 +1,59 @@
+{
+    "TimeLimitedEvents-AmberMoonlight-Info": {
+        "doc": "琥珀月光 的活动信息载体：小型活动。attach.type 只作类型说明；attach.match 是首页左栏的识别文案（中英文都写，OCR 截断/错字交给 best_fuzzy），手动模式的用例由生成器把它复制成 TimeLimitedEvents-Pick-Click（通用 fuzzy_ocr）的 expected；自动注册表也读同一份",
+        "attach": {
+            "type": "small",
+            "match": [
+                "琥珀月光",
+                "Amber",
+                "Moonlight"
+            ]
+        }
+    },
+    "TimeLimitedEvents-AmberMoonlight-Notice": {
+        "doc": "琥珀月光 活动内每日任务入口(影院通告)",
+        "recognition": "OCR",
+        "expected": [
+            "影院通告"
+        ]
+    },
+    "TimeLimitedEvents-AmberMoonlight-Shop": {
+        "doc": "琥珀月光 活动商店入口(首映礼品店)",
+        "recognition": "OCR",
+        "roi": [
+            107,
+            607,
+            238,
+            76
+        ],
+        "expected": [
+            "首映礼品店"
+        ]
+    },
+    "TimeLimitedEvents-AmberMoonlight-Auto": {
+        "doc": "琥珀月光(米蒂尔) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "琥珀月光(米蒂尔)",
+            "label": "$琥珀月光(米蒂尔)",
+            "overrides": {
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Custom",
+                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                },
+                "TimeLimitedEvents-Daily-Start": {
+                    "doc": "启动活动内每日任务,需要确认版本是否有这个活动",
+                    "enabled": true,
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-AmberMoonlight-Notice"
+                    ]
+                },
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-AmberMoonlight-Info"
+                    }
+                }
+            }
+        }
+    }
+}

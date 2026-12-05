@@ -1,0 +1,26 @@
+{
+    "TimeLimitedEvents-StageProgress-AllStagesCleared": {
+        "doc": "The collection-reward box shows 'All chapter rewards have been claimed': every stage is cleared. The English sentence often wraps into two boxes, so match a short fragment instead of the whole sentence",
+        "expected": [
+            "claimed",
+            "Claimed"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryStuck": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: a story stage is still not cleared after several attempts (the battle may have failed). Later stages stay locked, so the task has stopped; please handle it manually.</span>"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-MaterialStuck": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: a supply stage is still not cleared after several attempts (the battle may have failed or tickets ran out); supply stage pushing has been skipped.</span>"
+        }
+    },
+    "TimeLimitedEvents-StageProgress": {
+        "doc": "Small event entry: the two mode cards are Story / Supply on the EN client",
+        "expected": [
+            "^Story$",
+            "^Supply$"
+        ]
+    }
+}

@@ -1,0 +1,96 @@
+{
+    "TimeLimitedEvents-Page-Activity": {
+        "doc": "PC 端 UI 比模拟器小一号：主页卡片/阶段进度整体更靠左，大型活动地图右下角的剧情/物资页签也更靠左。ROI 收窄到 x<950——主页卡片仍在框内，地图页签被排除。换活动/换端如果主页卡片位置不同，先量一次再调",
+        "roi": [
+            0,
+            160,
+            950,
+            560
+        ]
+    },
+    "TimeLimitedEvents-StageProgress": {
+        "doc": "小型活动总入口在 PC 上沿用 ActivityPage 的版面：标题栏以下、右侧页签以左，x<950",
+        "roi": [
+            0,
+            160,
+            950,
+            560
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryClaim": {
+        "roi": [
+            500,
+            20,
+            300,
+            70
+        ],
+        "target": [
+            45,
+            665
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-WatchDone": {
+        "roi": [
+            500,
+            20,
+            300,
+            70
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryMapIdle": {
+        "roi": [
+            500,
+            20,
+            300,
+            70
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialClaim": {
+        "roi": [
+            500,
+            20,
+            300,
+            70
+        ],
+        "target": [
+            45,
+            665
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialMapIdle": {
+        "roi": [
+            500,
+            20,
+            300,
+            70
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-BackToActivity": {
+        "roi": [
+            500,
+            20,
+            300,
+            70
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryTab": {
+        "doc": "PC 端右下角剧情/物资页签位置固定（1280×720 实测），改成固定坐标点击，不再 OCR 页签文字",
+        "recognition": "DirectHit",
+        "target": [
+            1050,
+            660,
+            60,
+            30
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialTab": {
+        "doc": "同 StoryTab，物资页签固定坐标",
+        "recognition": "DirectHit",
+        "target": [
+            1175,
+            660,
+            60,
+            30
+        ]
+    }
+}

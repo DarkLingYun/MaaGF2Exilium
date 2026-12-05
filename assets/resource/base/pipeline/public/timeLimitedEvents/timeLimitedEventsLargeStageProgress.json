@@ -1,0 +1,456 @@
+{
+    "TimeLimitedEvents-LargeStageProgress": {
+        "doc": "大型活动推图总入口：识别到阶段入口下面的「剧情x%」「物资x%」进度才生效（小型活动走 TimeLimitedEvents-StageProgress）。",
+        "recognition": "OCR",
+        "expected": [
+            "剧情[0-9]+%",
+            "物资[0-9]+%"
+        ],
+        "max_hit": 1,
+        "action": "Custom",
+        "custom_action": "timeLimitedEvents_push_reset",
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-ResetQueues"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ResetQueues": {
+        "doc": "清掉上一期活动留下的入口队列。自动模式一期接一期跑，不重置会拿上一期的框去点这一期的页面；子任务顺序只由本节点的 next 维护。",
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "ocr_queue_reset",
+        "custom_action_param": {
+            "keys": [
+                "stage",
+                "challenge",
+                "shop_tab",
+                "chapter"
+            ]
+        },
+        "next": [
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-StageLoopGate",
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-ChallengeLoopGate",
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-RewardGate",
+            "TimeLimitedEvents-LargeStageProgress-Done"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StageLoopGate": {
+        "doc": "阶段推图子任务的闸门。必须直接进 CurrentStage 而不是 StageLoop：闸门是 DirectHit，没有 pop 出来的框时 EnterStory 的 target 取不到框，任务会 Failed。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-CurrentStage",
+            "TimeLimitedEvents-LargeStageProgress-StageLoopDone"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StageLoopDone": {
+        "doc": "阶段子任务的命中收尾：队列空了在这里结束，避免 [JumpBack] 子链以未命中结束。"
+    },
+    "TimeLimitedEvents-LargeStageProgress-CurrentStage": {
+        "doc": "阶段入口轮次的推进点：从阶段入口队列 pop 一个，命中的框供后续 target 引用（引用不会重新执行，重试不会多消费）；队列空了未命中。",
+        "recognition": "Custom",
+        "custom_recognition": "ocr_queue_pop",
+        "custom_recognition_param": {
+            "key": "stage",
+            "expected": [
+                "剧情\\d+%"
+            ],
+            "match": "normalized",
+            "order": "left"
+        },
+        "action": "Custom",
+        "custom_action": "clear_hit_count",
+        "custom_action_param": {
+            "nodes": [
+                "TimeLimitedEvents-LargeStageProgress-StageStoryGate",
+                "TimeLimitedEvents-LargeStageProgress-StageMaterialGate"
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-StageLoop"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StageLoop": {
+        "doc": "阶段推图主循环：先剧情、再物资，两个闸门都消耗完后由 CurrentStage 换下一个阶段。CurrentStage 必须排在闸门之后——放在前面时每次 [JumpBack] 回来都会多 pop 一项。",
+        "next": [
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-StageStoryGate",
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-StageMaterialGate",
+            "TimeLimitedEvents-LargeStageProgress-CurrentStage",
+            "TimeLimitedEvents-LargeStageProgress-StageLoopDone"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StageStoryGate": {
+        "doc": "当前阶段入口的剧情闸门，每个阶段只走一次；CurrentStage 换项时清零",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-EnterStory"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-EnterStory": {
+        "doc": "点当前阶段入口（target 引用 CurrentStage），最多 3 次；顶部出现「剧情模式/物资模式」才进图。post_wait_freezes 不能省：入口到标题渲染有延迟。",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-LargeStageProgress-CurrentStage",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-StoryMapOpen",
+            "TimeLimitedEvents-LargeStageProgress-StoryRetry1"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryRetry1": {
+        "doc": "入口第一次点击没进图，原框再点一次",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-LargeStageProgress-CurrentStage",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-StoryMapOpen",
+            "TimeLimitedEvents-LargeStageProgress-StoryRetry2"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryRetry2": {
+        "doc": "入口第 3 次点击：仍没进图就判为未开启（toast 不挡操作，不用识别「未开启」）",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-LargeStageProgress-CurrentStage",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-StoryMapOpen",
+            "TimeLimitedEvents-LargeStageProgress-StorySkip"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryMapOpen": {
+        "doc": "确认这次点击真的进了关卡地图（剧情模式或物资模式标题）；直接复用 StoryOnMap / MaterialOnMap 的识别配置，英文端只覆盖这两个节点的 expected 即可。",
+        "recognition": "Or",
+        "any_of": [
+            "TimeLimitedEvents-LargeStageProgress-StoryOnMap",
+            "TimeLimitedEvents-LargeStageProgress-MaterialOnMap"
+        ],
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-StoryTab"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryTab": {
+        "doc": "切到剧情页签。模拟器按右下角「剧情」文字点击；PC 端在 resource_pc 覆盖成固定坐标（实测 1280×720 下页签位置固定）。",
+        "recognition": "OCR",
+        "expected": [
+            "剧情"
+        ],
+        "roi": [
+            900,
+            630,
+            380,
+            90
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-StoryOnMap",
+            "TimeLimitedEvents-LargeStageProgress-StorySkip"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryOnMap": {
+        "doc": "确认已经切到剧情关卡地图（标题「剧情模式」）",
+        "recognition": "OCR",
+        "expected": [
+            "^剧情模式$"
+        ],
+        "roi": [
+            500,
+            15,
+            300,
+            90
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-Story"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StorySkip": {
+        "doc": "阶段没开放/没进去：命中收尾。不碰「英雄难度」——开了会降低自动战斗通关率。"
+    },
+    "TimeLimitedEvents-LargeStageProgress-StageMaterialGate": {
+        "doc": "当前阶段入口的物资闸门，每个阶段只走一次；CurrentStage 换项时清零",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-EnterMaterial"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-EnterMaterial": {
+        "doc": "用同一个阶段入口框进物资：剧情闸门刚打开过这张卡，这里只点一次，没进图就跳过。开放卡片重试意义不大，未开启卡片重试只会多一次 toast。",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-LargeStageProgress-CurrentStage",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-MaterialMapOpen",
+            "TimeLimitedEvents-LargeStageProgress-MaterialSkip"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialMapOpen": {
+        "doc": "确认这次点击真的进了关卡地图（剧情模式或物资模式标题）；直接复用 StoryOnMap / MaterialOnMap 的识别配置，英文端只覆盖这两个节点的 expected 即可。",
+        "recognition": "Or",
+        "any_of": [
+            "TimeLimitedEvents-LargeStageProgress-StoryOnMap",
+            "TimeLimitedEvents-LargeStageProgress-MaterialOnMap"
+        ],
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-MaterialTab"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialTab": {
+        "doc": "切到物资页签。模拟器识别「物资」文字；PC 在 resource_pc 覆盖成固定坐标。",
+        "recognition": "OCR",
+        "expected": [
+            "物资"
+        ],
+        "roi": [
+            900,
+            630,
+            380,
+            90
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-MaterialOnMap",
+            "TimeLimitedEvents-LargeStageProgress-MaterialSkip"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialOnMap": {
+        "doc": "确认已经切到物资关卡地图（标题「物资模式」）",
+        "recognition": "OCR",
+        "expected": [
+            "^物资模式$"
+        ],
+        "roi": [
+            500,
+            15,
+            300,
+            90
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-Material"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialSkip": {
+        "doc": "物资没进去：命中收尾。"
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeLoopGate": {
+        "doc": "挑战推图子任务的闸门。必须直接进 CurrentChallenge 而不是 ChallengeLoop：闸门是 DirectHit，没有 pop 出来的框时 EnterChallenge 的 target 取不到框，任务会 Failed。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-CurrentChallenge",
+            "TimeLimitedEvents-LargeStageProgress-ChallengeLoopDone"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeLoop": {
+        "doc": "挑战推图主循环：CurrentChallenge 从挑战入口队列 pop 一个并换下一项，全部推完落 ChallengeLoopDone。挑战入口没有进度文案，用通用「挑战模式」找，未开启同样靠点 3 次进不去来判；只能经 CurrentChallenge 进入——ChallengeGate 是 DirectHit，没有框就点不了。",
+        "next": [
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-ChallengeGate",
+            "TimeLimitedEvents-LargeStageProgress-CurrentChallenge",
+            "TimeLimitedEvents-LargeStageProgress-ChallengeLoopDone"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeLoopDone": {
+        "doc": "挑战子任务的命中收尾：队列空了在这里结束，避免 [JumpBack] 子链以未命中结束。"
+    },
+    "TimeLimitedEvents-LargeStageProgress-CurrentChallenge": {
+        "doc": "挑战入口轮次的推进点：pop 一个挑战入口并清挑战闸门；队列空了未命中。",
+        "recognition": "Custom",
+        "custom_recognition": "ocr_queue_pop",
+        "custom_recognition_param": {
+            "key": "challenge",
+            "expected": [
+                "挑战模式"
+            ],
+            "match": "fuzzy",
+            "order": "left"
+        },
+        "action": "Custom",
+        "custom_action": "clear_hit_count",
+        "custom_action_param": {
+            "nodes": [
+                "TimeLimitedEvents-LargeStageProgress-ChallengeGate"
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-ChallengeLoop"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeGate": {
+        "doc": "当前挑战入口的推图闸门，每个入口只走一次；CurrentChallenge 换项时清零",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-EnterChallenge"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-EnterChallenge": {
+        "doc": "点当前挑战入口（target 引用 CurrentChallenge），最多 3 次；顶部出现「挑战模式」才算进列表。挑战模式没有页签要切，点完等画面停稳再判定。",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-LargeStageProgress-CurrentChallenge",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                450,
+                10,
+                380,
+                100
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-ChallengeOnMap",
+            "TimeLimitedEvents-LargeStageProgress-ChallengeRetry1"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeRetry1": {
+        "doc": "挑战入口第一次点击没进列表，原框再点一次",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-LargeStageProgress-CurrentChallenge",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                450,
+                10,
+                380,
+                100
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-ChallengeOnMap",
+            "TimeLimitedEvents-LargeStageProgress-ChallengeRetry2"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeRetry2": {
+        "doc": "挑战入口第 3 次点击：仍没进列表就判为未开启",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-LargeStageProgress-CurrentChallenge",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                450,
+                10,
+                380,
+                100
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-ChallengeOnMap",
+            "TimeLimitedEvents-LargeStageProgress-ChallengeSkip"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeOnMap": {
+        "doc": "确认已经进入挑战列表。标题栏只取顶部中间，避开活动主页左/右列的「挑战模式·上篇」条目",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战模式"
+        ],
+        "roi": [
+            450,
+            10,
+            380,
+            100
+        ],
+        "next": [
+            "TimeLimitedEvents-Challenge"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeSkip": {
+        "doc": "挑战没开放/没进去：命中收尾。"
+    },
+    "TimeLimitedEvents-LargeStageProgress-RewardGate": {
+        "doc": "活动奖励领取的闸门，领一次就消耗掉",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-LargeStageProgress-RewardLoop"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-RewardLoop": {
+        "doc": "领奖入口轮次：还认得到领奖入口就继续点，认不到说明已经进了领奖页。领奖入口没有未开启状态，不做 closed 判断。",
+        "next": [
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-EnterReward",
+            "TimeLimitedEvents-LargeStageProgress-ClaimLoop"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-EnterReward": {
+        "doc": "点活动主页右上角的领奖入口（伊利昂之围是「不朽防线」；英文端折成两行，只写第一行「Immortal」）。入口文字本身就是「有没有进领奖页」的判据；max_hit 给 3 次，点击始终没生效时收手，避免空转到任务超时。",
+        "recognition": "OCR",
+        "expected": [
+            "不朽防线"
+        ],
+        "action": "Click",
+        "max_hit": 3,
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                0,
+                90,
+                320,
+                560
+            ]
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-ClaimLoop": {
+        "doc": "领奖页：反复点一键领取、关掉获得道具弹窗，领完点左上角返回。",
+        "next": [
+            "[JumpBack]TimeLimitedEvents-RewardClaim-OneKey",
+            "[JumpBack]点击空白处关闭-通用",
+            "TimeLimitedEvents-RewardClaim-Exit",
+            "TimeLimitedEvents-LargeStageProgress-RewardDone"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-RewardDone": {
+        "doc": "领奖页没退出（返回箭头没认到）时的命中收尾，避免链条以未命中结束"
+    },
+    "TimeLimitedEvents-LargeStageProgress-Done": {
+        "doc": "大型活动推图的命中收尾，避免链条以未命中结束。"
+    }
+}

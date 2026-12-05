@@ -1,0 +1,30 @@
+{
+    "TimeLimitedEvents-Iliad-Shop": {
+        "doc": "EN: 'Legacy of Troy' may wrap into two lines",
+        "expected": [
+            "Legacy of Troy",
+            "Legacy",
+            "Troy"
+        ]
+    },
+    "TimeLimitedEvents-Iliad-Info": {
+        "doc": "EN: stage entries are matched by layout ('Story x% / Supply x%'), not by name; challenge entries use the generic 'Challenge' label. Shop tabs are 'Legacy of Troy - Part 1' / 'Legacy of Troy - Part 2' (verified in LangPackageTableEnus); attach.shop_tabs only needs the common prefix.",
+        "attach": {
+            "challenge_labels": [
+                "Challenge"
+            ],
+            "closed": [
+                "Not enabled"
+            ],
+            "story_tab": [
+                "Story"
+            ],
+            "material_tab": [
+                "Supply"
+            ],
+            "shop_tabs": [
+                "Legacy of Troy"
+            ]
+        }
+    }
+}

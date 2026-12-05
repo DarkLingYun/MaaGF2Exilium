@@ -33,7 +33,6 @@
         "next": [
             "任务完成-通用战斗",
             "任务失败-通用战斗",
-            "整备室编队-通用战斗",
             "整备室补员-通用战斗",
             "CommonCombat-ManualDeploy",
             "点击作战开始按钮-通用战斗",
@@ -96,33 +95,11 @@
         ],
         "action": "StopTask",
         "focus": {
-            "Node.Recognition.Succeeded": "<span style=\"color: red;\">通用战斗：上阵人形不足，已不再自动补员（上阵改走整备室编队）。请把整备室编队1配满，或在设置里开启「通用战斗允许缺员开始」后再运行</span>"
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">通用战斗：上阵人形不足，已不再自动补员（上阵改走整备室配置）。请把整备室队伍配满，或在设置里开启「通用战斗允许缺员开始」后再运行</span>"
         }
     },
-    "整备室编队-通用战斗": {
-        "doc": "部署界面点开右上「使用整备室配置」下拉，选整备室里的第一个编队整队上阵。整队上阵一次就把部署位铺满，比原来点一个空位放一个人形快得多，队伍也由玩家自己在整备室里配。只在这句默认文案还在时才点：已经挂过队伍时按钮显示的是队伍名，本节点不再命中，同一场部署不会反复操作。下拉没弹出来时「整备室选择编队」不命中，退回上层 next 后由「整备室补员」再试一次",
-        "recognition": "OCR",
-        "expected": [
-            "使用整备室配置"
-        ],
-        "roi": [
-            990,
-            50,
-            290,
-            45
-        ],
-        "action": "Click",
-        "target": [
-            1110,
-            72
-        ],
-        "post_delay": 1000,
-        "next": [
-            "整备室选择编队-通用战斗"
-        ]
-    },
     "整备室补员-通用战斗": {
-        "doc": "上一场留下的是空队伍时（部署人形 0/N），按钮显示的是队伍名而不是默认文案，上面那个节点命中不了。这时也走一次整备室，否则会点到灰掉的作战开始按钮一直卡到超时",
+        "doc": "部署人形是 0/N（空队伍）时点开右上角下拉，由「整备室选择编队」点第一项「整备室配置」整队上阵，否则会点到灰掉的作战开始按钮一直卡到超时。只看计数、不看下拉文案：挑战模式实测「使用整备室配置」这句在队伍已经由整备室自动铺好（4/5）时仍然显示，按文案判断会在队伍已铺好时多做一次无谓的整队重铺，还可能覆盖玩家手动调过的部署（2026-11-29 PC 实测）",
         "recognition": "OCR",
         // 别用 ^0/[0-9]$ 整串锚定：这一格右边的「作战效能」有时会和计数粘成
         // 「0/5作」一起返回，锚死结尾就永远认不出来（FT-1-3 空队实测踩到）
@@ -146,7 +123,7 @@
         ]
     },
     "整备室选择编队-通用战斗": {
-        "doc": "下拉里的第一行（编队1）。点整行会按整备室配置把人形整队放上场，按钮随之变成队伍名。下拉没弹出来（识别不到「整备室配置」标题）时不命中，回到上层 next 继续原来的流程",
+        "doc": "下拉里的第一项「整备室配置」：点它按玩家在整备室里的配置整队铺满。它下面的编队1~7 是玩家保存的编队，没存过就是空的。点击目标用识别框（这行标题本身就是按钮），不要写死 y=160——那是编队1 的行，会把已经铺好的队伍换成空编队（2026-11-29 PC 实测）。下拉没弹出来（识别不到「整备室配置」标题）时不命中，回到上层 next 继续原来的流程",
         "recognition": "OCR",
         "expected": [
             "整备室配置"
@@ -158,10 +135,6 @@
             45
         ],
         "action": "Click",
-        "target": [
-            1100,
-            160
-        ],
         "post_delay": 1500,
         "next": [
             "整备室无可用人形-通用战斗",
@@ -169,7 +142,7 @@
         ]
     },
     "整备室无可用人形-通用战斗": {
-        "doc": "编队1是空的（整备室里没放人形）：选完部署人形还是 0/N，作战开始按钮是灰的，再点只会卡到超时。直接终止任务并提示用户去配队。用计数器而不是「暂无可选择人形」判空，英文客户端也能认",
+        "doc": "点完「整备室配置」部署人形还是 0/N（整备室里没放人形）：作战开始按钮是灰的，再点只会卡到超时。直接终止任务并提示用户去配队。用计数器而不是「暂无可选择人形」判空，英文客户端也能认",
         "recognition": "OCR",
         // 同上：计数可能和右边的「作战效能」粘在一起
         "expected": [
@@ -183,13 +156,100 @@
         ],
         "action": "StopTask",
         "focus": {
-            "Node.Recognition.Succeeded": "<span style=\"color: red;\">通用战斗：整备室编队1里没有配人形，无法出战。请先在「编队」里把编队1配好再运行</span>"
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">通用战斗：整备室里没有可用人形，无法出战。请先在整备室配好队伍再运行</span>"
         }
     },
     "CommonCombat-ManualDeploy": {
-        "doc": "部署位没铺满时自动补员：先按作战效能重排右侧名单（手动撤回过人形时顺序可能错位），再逐个点部署格——读出「撤回人形」说明这格已经有人、换下一格；读出「部署人形」说明是空位，接着按名单顺序点没上阵（头像右上角没有橙色勾）的人形，再按按钮。有预设人形的关卡里重复人形放不上去，按完读顶部计数没涨就换名单上的下一个，直到有一个成功。按钮跟着选中的东西变，只选头像只会显示「编入队伍」、按下不涨人数，所以格子和人形都要选上。补不满也不拦流程，交给后面的缺员提示 / 无法补员处理。下面的 roi / 阈值 / 延时是版面参数，按端或资源包调这里即可（agent 里有同名默认值兜底）",
+        "doc": "部署页补员编排：先判是否还没铺满，按作战效能重排一次名单，再逐个补人形；满员或补不动时交给开始按钮。入口顺带复位本次补员各节点的命中计数，避免全局 max_hit 在多次部署页后把循环节点跳过。",
         "action": "Custom",
-        "custom_action": "common_combat_manual_deploy",
+        "custom_action": "clear_hit_count",
+        "custom_action_param": {
+            "nodes": [
+                "CommonCombat-ManualDeploy",
+                "CommonCombat-ManualDeploy-Incomplete",
+                "CommonCombat-ManualDeploy-ResortGate",
+                "CommonCombat-ManualDeploy-ResortOpen",
+                "CommonCombat-ManualDeploy-ResortPick",
+                "CommonCombat-ManualDeploy-ResortClose",
+                "CommonCombat-ManualDeploy-PlaceOne"
+            ]
+        },
+        "next": [
+            "CommonCombat-ManualDeploy-Incomplete",
+            "点击作战开始按钮-通用战斗"
+        ]
+    },
+    "CommonCombat-ManualDeploy-Incomplete": {
+        "doc": "读顶部「部署人形 x/y」：未满或 0/0 命中，满员或读不出未命中。刚进页面计数还没渲染时会在识别内部重拍几帧。",
+        "recognition": "Custom",
+        "custom_recognition": "common_combat_deploy_incomplete",
+        "roi": [560, 10, 110, 45],
+        "custom_recognition_param": {
+            "settle_frames": 3,
+            "settle_delay": 0.4
+        },
+        "next": [
+            "CommonCombat-ManualDeploy-ResortGate",
+            "CommonCombat-ManualDeploy-PlaceOne"
+        ],
+        "on_error": [
+            "点击作战开始按钮-通用战斗"
+        ]
+    },
+    "CommonCombat-ManualDeploy-ResortGate": {
+        "doc": "每次进入部署页只允许重排一次；命中计数由入口的 clear_hit_count 复位，避免每补一个人就开关一次排序菜单。",
+        "max_hit": 1,
+        "next": [
+            "CommonCombat-ManualDeploy-ResortOpen",
+            "CommonCombat-ManualDeploy-PlaceOne"
+        ]
+    },
+    "CommonCombat-ManualDeploy-ResortOpen": {
+        "doc": "识别右下角排序按钮上的当前文案并点开菜单；认不出就跳过，不点菜单。手动撤回过人形时名单顺序会停在撤回前的位置，所以补员前要重排一次。",
+        "recognition": "OCR",
+        "expected": ["作战效能", "等级", "稀有度"],
+        "roi": [900, 570, 380, 90],
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 1500,
+        "next": [
+            "CommonCombat-ManualDeploy-ResortPick"
+        ],
+        "on_error": [
+            "CommonCombat-ManualDeploy-ResortClose"
+        ]
+    },
+    "CommonCombat-ManualDeploy-ResortPick": {
+        "doc": "在展开的排序菜单里点「作战效能」，把手动撤回后错位的名单按当前作战效能重排。",
+        "recognition": "OCR",
+        "expected": ["作战效能"],
+        "roi": [880, 420, 400, 165],
+        "action": "Click",
+        "post_delay": 700,
+        "next": [
+            "CommonCombat-ManualDeploy-PlaceOne"
+        ],
+        "on_error": [
+            "CommonCombat-ManualDeploy-ResortClose"
+        ]
+    },
+    "CommonCombat-ManualDeploy-ResortClose": {
+        "doc": "排序选项没认出来时，复用 ResortOpen 的命中框再点一次按钮把菜单收起；点击失败也继续去补员，由 PlaceOne 决定成败。",
+        "action": "Click",
+        "target": "CommonCombat-ManualDeploy-ResortOpen",
+        "post_delay": 700,
+        "next": [
+            "CommonCombat-ManualDeploy-PlaceOne"
+        ],
+        "on_error": [
+            "CommonCombat-ManualDeploy-Incomplete",
+            "点击作战开始按钮-通用战斗"
+        ]
+    },
+    "CommonCombat-ManualDeploy-PlaceOne": {
+        "doc": "补一个人形：扫格、读按钮、按名单试未上阵人形、按部署并复核计数。只有计数上涨才成功；满员/读不出/无空格/无人可放时失败，由 on_error 转到开始按钮。",
+        "action": "Custom",
+        "custom_action": "common_combat_deploy_one",
         "custom_action_param": {
             "count_roi": [560, 10, 110, 45],
             "button_roi": [950, 640, 330, 70],
@@ -221,20 +281,20 @@
             "min_cell_width": 50,
             "min_cell_height": 36,
             "max_cells": 8,
-            "sort_label_roi": [900, 570, 380, 90],
-            "sort_menu_roi": [880, 420, 400, 165],
-            "sort_keyword": "作战效能",
-            "sort_labels": ["作战效能", "等级", "稀有度"],
-            "sort_delay": 0.7,
             "deploy_keywords": ["部署人形"],
             "withdraw_keywords": ["撤回人形"],
             "replace_keywords": ["替换"],
             "hint_keywords": ["请点击地格"],
             "click_delay": 0.5,
             "deploy_delay": 1.5,
-            "max_rounds": 8
+            "max_passes": 3
         },
+        "timeout": 3000,
         "next": [
+            "CommonCombat-ManualDeploy-Incomplete",
+            "点击作战开始按钮-通用战斗"
+        ],
+        "on_error": [
             "点击作战开始按钮-通用战斗"
         ]
     },
