@@ -4,6 +4,8 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 
@@ -91,9 +93,24 @@ def copy_interface_imports(interface, source_root, target_root, seen=None):
         copy_interface_imports(read_json(source), source.parent, destination.parent, seen)
 
 
+def generate_activity_options(root):
+    """Regenerate the options list and the activity auto registry before staging.
+
+    Both files are gitignored, so a fresh checkout does not contain them. prepare.py
+    must run the generator for the same reason install.py does: the staged
+    interface imports ``options/timeLimitedEventsModes.json`` and the staged
+    activity resource pack carries ``autoRegistry.json``.
+    """
+    subprocess.run(
+        [sys.executable, str(root / "scripts" / "gen_activity_options.py")],
+        check=True,
+    )
+
+
 def prepare(root=ROOT, version="v0.0.0-dev", repository="DarkLingYun/MaaGF2Exilium"):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
         raise ValueError("repository must be owner/name")
+    generate_activity_options(root)
     output = root / "Android" / "assets"
     # This generated directory is fixed inside the project, never caller-selected.
     if output.exists():
@@ -106,7 +123,8 @@ def prepare(root=ROOT, version="v0.0.0-dev", repository="DarkLingYun/MaaGF2Exili
     for resource in interface["resource"]:
         for entry in resource["path"]:
             relative = Path(entry)
-            if relative.is_absolute() or ".." in relative.parts or not relative.parts or relative.parts[0] != "resource":
+            if (relative.is_absolute() or ".." in relative.parts
+                    or not relative.parts or relative.parts[0] not in {"resource", "options"}):
                 raise ValueError(f"Unsupported resource path: {entry}")
             if relative not in copied:
                 shutil.copytree(root / "assets" / relative, output / relative, dirs_exist_ok=True)
