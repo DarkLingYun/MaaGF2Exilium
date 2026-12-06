@@ -1,0 +1,64 @@
+{
+    "TimeLimitedEvents-LargeStageProgress": {
+        "doc": "Large event home markers: phase entry progress Story x% / Supply x%",
+        "expected": [
+            "Story\\s*[0-9]+%",
+            "Supply\\s*[0-9]+%"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-CurrentStage": {
+        "doc": "EN: stage entries are matched by the 'Story x%' progress line, one entry per phase card",
+        "custom_recognition_param": {
+            "key": "stage",
+            "expected": [
+                "Story\\d+%"
+            ],
+            "match": "normalized",
+            "order": "left"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-CurrentChallenge": {
+        "doc": "EN: challenge entries use the generic 'Challenge' label",
+        "custom_recognition_param": {
+            "key": "challenge",
+            "expected": [
+                "Challenge"
+            ],
+            "match": "fuzzy",
+            "order": "left"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryTab": {
+        "doc": "EN: story tab label",
+        "expected": [
+            "Story"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryOnMap": {
+        "expected": [
+            "^Story$"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialTab": {
+        "doc": "EN: supply tab label",
+        "expected": [
+            "Supply"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialOnMap": {
+        "expected": [
+            "^Supply$"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeOnMap": {
+        "expected": [
+            "^Challenge"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-EnterReward": {
+        "doc": "Event reward entry at the top right; the English name wraps onto two lines, so match the first word only. The label disappearing means the claim page is open",
+        "expected": [
+            "Immortal"
+        ]
+    }
+}

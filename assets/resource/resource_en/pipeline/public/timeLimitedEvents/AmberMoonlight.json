@@ -1,0 +1,21 @@
+{
+    "TimeLimitedEvents-AmberMoonlight-Notice": {
+        "doc": "EN: 'Theater Notice' on the event hub. Hub ROI so the notice page's own title isn't re-clicked.",
+        "expected": [
+            "^Theater Notice$",
+            "Theater Notice"
+        ],
+        "roi": [
+            100,
+            420,
+            360,
+            110
+        ]
+    },
+    "TimeLimitedEvents-AmberMoonlight-Shop": {
+        "doc": "EN: 'Concession Stand' wraps; match the first line.",
+        "expected": [
+            "Concession"
+        ]
+    }
+}

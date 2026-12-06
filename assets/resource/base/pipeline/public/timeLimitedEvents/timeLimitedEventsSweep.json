@@ -1,0 +1,157 @@
+{
+    "TimeLimitedEvents-Sweep": {
+        "doc": "物资扫荡段的闸门。动作清掉推图翻页节点的滚动指纹，否则 scroll_end 会吃到上一段留下的旧状态；整段认不到时由 Done 命中收尾。",
+        "max_hit": 1,
+        "action": "Custom",
+        "custom_action": "timeLimitedEvents_sweep_reset",
+        "next": [
+            "[JumpBack]TimeLimitedEvents-Chapter-Switch",
+            "TimeLimitedEvents-Sweep-Enter",
+            "TimeLimitedEvents-Sweep-Done"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-Enter": {
+        "doc": "物资模式扫荡入口：在活动关卡页点右下角的「物资」页签；小型活动在活动主页点「物资模式」卡片。最多点两次",
+        "enabled": true,
+        "recognition": "OCR",
+        "expected": [
+            "^物资模式$",
+            "^物资$"
+        ],
+        "action": "Click",
+        "roi": [
+            0,
+            76,
+            1280,
+            643
+        ],
+        "post_wait_freezes": 2000,
+        "max_hit": 2,
+        "next": [
+            "TimeLimitedEvents-Sweep-OnMap",
+            "TimeLimitedEvents-Sweep-Enter",
+            "TimeLimitedEvents-Sweep-Done"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-OnMap": {
+        "doc": "确认已经进到物资关卡地图（标题「物资模式」），先滑到最右再挑关。",
+        "recognition": "OCR",
+        "expected": [
+            "^物资模式$"
+        ],
+        "roi": [
+            500,
+            15,
+            300,
+            90
+        ],
+        "next": [
+            "[JumpBack]TimeLimitedEvents-StageProgress-MaterialScroll",
+            "TimeLimitedEvents-Sweep-Select",
+            "TimeLimitedEvents-Sweep-Done"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-Select": {
+        "doc": "选视野里最右的已通关物资关（关卡从左到右递增，最右就是最高等级的已通关关）。用的是推图同一个识别器，只是 probe=sweep；物资全通关时 pick 会返回空，所以不能复用 pick",
+        "recognition": "Custom",
+        "custom_recognition": "timeLimitedEvents_push",
+        "custom_recognition_param": {
+            "mode": "material",
+            "probe": "sweep",
+            "roi": [
+                0,
+                160,
+                1280,
+                380
+            ]
+        },
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-Sweep-NoTickets",
+            "TimeLimitedEvents-Sweep-ClickButton",
+            "TimeLimitedEvents-Sweep-Select"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-NoTickets": {
+        "doc": "物资模式扫荡次数不足",
+        "roi": [
+            885,
+            596,
+            54,
+            31
+        ],
+        "upper": [
+            255,
+            129,
+            113
+        ],
+        "lower": [
+            200,
+            95,
+            64
+        ],
+        "recognition": "ColorMatch",
+        "next": [
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-ClickButton": {
+        "doc": "物资模式扫荡任务",
+        "recognition": "OCR",
+        "expected": "^自律$",
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-Sweep-Confirm"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-Confirm": {
+        "doc": "确认自律准备界面已经出现",
+        "recognition": "OCR",
+        "expected": "^自律准备$",
+        "action": "DoNothing",
+        "next": [
+            "TimeLimitedEvents-Sweep-SetTimes"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-SetTimes": {
+        "doc": "设置最大物资关卡扫荡次数",
+        "action": "Click",
+        "recognition": "TemplateMatch",
+        "green_mask": true,
+        "template": [
+            "公用按钮组件/最大次数按钮.png"
+        ],
+        "order_by": "Score",
+        "next": [
+            "TimeLimitedEvents-Sweep-Start"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-Start": {
+        "doc": "开始物资关卡扫荡",
+        "recognition": "OCR",
+        "expected": "^确认$",
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-Sweep-CloseResult"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-CloseResult": {
+        "doc": "关闭物资关卡扫荡结果页",
+        "recognition": "OCR",
+        "expected": "^点击",
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "TimeLimitedEvents-Sweep-CloseResult",
+            "TimeLimitedEvents-Sweep-NoTickets",
+            "TimeLimitedEvents-Sweep-ClickButton"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-Done": {
+        "doc": "扫荡段的命中收尾：入口认不到、没进物资图或没有可扫的关时在这里结束，保证下一段（商店）从活动主页开始。",
+        "recognition": "DirectHit",
+        "next": [
+            "TimeLimitedEvents-Page-Return"
+        ]
+    }
+}

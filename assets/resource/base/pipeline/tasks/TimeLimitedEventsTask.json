@@ -1,0 +1,297 @@
+{
+    "TimeLimitedEventsTask": {
+        "doc": "版本活动日常",
+        "next": [
+            "TimeLimitedEventsTask-Enter",
+            "[JumpBack]returnToHomePage"
+        ]
+    },
+    "TimeLimitedEventsTask-Enter": {
+        "doc": "正式进入版本活动任务，先验证是否在首页，然后回到左栏顶部开始选活动。手动/自动共用同一条入口：具体用哪个选择节点由节点的 enabled 决定（见 TimeLimitedEvents-Pick-ScrollTop 的 next）",
+        "recognition": "OCR",
+        "expected": "^战役推进$",
+        "next": [
+            "TimeLimitedEvents-Pick-ResetScroll"
+        ]
+    },
+    "TimeLimitedEvents-Pick-ResetScroll": {
+        "doc": "轮次/任务边界：清掉列表翻页节点的滚动指纹，再交给回顶节点。scroll_end 的状态按节点名跨轮次、跨任务保留；不清的话新一轮第一次判 same 会误判到底，后面的活动就翻不出来了。节点名写在 custom_action_param 里，agent 不硬编码",
+        "action": "Custom",
+        "custom_action": "scroll_reset",
+        "custom_action_param": {
+            "nodes": [
+                "TimeLimitedEvents-Pick-Scroll"
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Pick-ScrollTop"
+        ]
+    },
+    "TimeLimitedEvents-Pick-ScrollTop": {
+        "doc": "回到左栏顶部，然后交给当前启用的选择节点：手动 TimeLimitedEvents-Pick-Click / 自动 TimeLimitedEvents-Pick-Auto。未命中就翻页重扫；到底由 HomePage 收尾",
+        "recognition": "DirectHit",
+        "action": "Swipe",
+        "begin": [
+            82,
+            88,
+            162,
+            113
+        ],
+        "end": [
+            75,
+            301,
+            171,
+            113
+        ],
+        "post_wait_freezes": {
+            "time": 600,
+            "target": [
+                2,
+                74,
+                201,
+                346
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Pick-Click",
+            "TimeLimitedEvents-Pick-Auto",
+            "[JumpBack]TimeLimitedEvents-Pick-Scroll",
+            "HomePage"
+        ]
+    },
+    "TimeLimitedEvents-Pick-Scroll": {
+        "doc": "多个活动存在，需滑动选择",
+        "recognition": "Custom",
+        "custom_recognition": "scroll_end",
+        "custom_recognition_param": {
+            "roi": [
+                2,
+                74,
+                201,
+                346
+            ],
+            "max_scroll": 2
+        },
+        "action": "Swipe",
+        "begin": [
+            71,
+            90,
+            174,
+            116
+        ],
+        "end": [
+            70,
+            0,
+            175,
+            74
+        ],
+        "end_hold": 1000
+    },
+    "TimeLimitedEvents-Pick-Click": {
+        "doc": "手动模式的活动页签选择：通用 fuzzy_ocr 识别，按 option 写进 custom_recognition_param.expected 的文案在 roi 里逐行模糊匹配（容忍 OCR 截断/多字/错字）。活动文件不覆盖本节点；生成器把 Info.attach.match 复制进用例的 param。自动模式禁用本节点，由 TimeLimitedEvents-Pick-Auto 接管。PC 端在 resource_pc 覆盖本节点的 roi",
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "roi": [
+            33,
+            37,
+            259,
+            414
+        ],
+        "action": "Click",
+        "post_wait_freezes": 5000,
+        "next": [
+            "TimeLimitedEvents-AfterPick"
+        ]
+    },
+    "TimeLimitedEvents-Pick-Auto": {
+        "doc": "自动模式的页签选择：agent 只 OCR 当前帧、选最靠上的未执行活动并套该活动的覆盖，返回页签框。默认 disabled，由「自动选择活动」开关打开；手动模式走 TimeLimitedEvents-Pick-Click。扫描区用本节点的 roi；PC 端在 resource_pc 覆盖两个节点的 roi",
+        "enabled": false,
+        "recognition": "Custom",
+        "custom_recognition": "timeLimitedEvents_auto_pick",
+        "roi": [
+            33,
+            37,
+            259,
+            414
+        ],
+        "action": "Click",
+        "post_wait_freezes": 5000,
+        "next": [
+            "TimeLimitedEvents-AfterPick"
+        ]
+    },
+    "TimeLimitedEvents-Page-Activity": {
+        "doc": "活动主页判定，版本活动任务各段公用的收尾终点：小型活动是剧情/物资两张模式卡片，大型活动是阶段入口下面的「剧情x%」「物资x%」进度。只扫标题栏以下、右侧页签以左的区域——关卡地图的标题在 y<160，大型活动地图的剧情/物资页签在 x>1000，都会被排除；命中后没有 next，链条以命中结束，控制权逐层弹回 AfterPick 的闸门列表。",
+        "recognition": "OCR",
+        "roi": [
+            0,
+            160,
+            1000,
+            560
+        ],
+        "expected": [
+            "^剧情模式$",
+            "^物资模式$",
+            "剧情[0-9]+%",
+            "物资[0-9]+%"
+        ]
+    },
+    "TimeLimitedEvents-Page-Return": {
+        "doc": "回到版本活动主页，用法和 returnToHomePage 一样：活动内子段（每日任务 / 物资扫荡 / 商店兑换）做完后调用。先判是不是已经在活动主页；不在就先关掉残留弹窗，再点左上角返回箭头逐级退回，直到 TimeLimitedEvents-Page-Activity 命中收尾。各步骤都是 [JumpBack]，点完回到本列表重扫；调用方用普通 next 即可，不需要再加 [JumpBack]。",
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "[JumpBack]点击空白处关闭-通用",
+            "[JumpBack]clickCloseWindowButton",
+            "[JumpBack]clickBackButton"
+        ]
+    },
+    "TimeLimitedEvents-AfterPick": {
+        "doc": "选中活动后的公共链：每一段都是 [JumpBack] 闸门，子链跑完回到本列表继续下一项，最后统一回首页再交给自动轮次循环。闸门都带 max_hit，自动模式每轮由 AutoPick 清零；手动模式 AutoLoop 未启用，由 AfterPick-Done 命中收尾",
+        "next": [
+            "[JumpBack]TimeLimitedEvents-Daily-Start",
+            "[JumpBack]TimeLimitedEvents-StageProgress",
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress",
+            "[JumpBack]TimeLimitedEvents-RewardClaim",
+            "[JumpBack]TimeLimitedEvents-Sweep",
+            "[JumpBack]TimeLimitedEvents-Shop",
+            "[JumpBack]TimeLimitedEvents-BackHome",
+            "TimeLimitedEvents-AutoLoop",
+            "TimeLimitedEvents-AfterPick-Done"
+        ]
+    },
+    "TimeLimitedEvents-BackHome": {
+        "doc": "回首页闸门。returnToHomePage 的链以一个没有 next 的 HomePage 命中收尾，作为 [JumpBack] 子链结束时会回到 AfterPick 继续下一项（AutoLoop）。必须有 max_hit：没有的话回到父列表后会再次命中、无限空转",
+        "max_hit": 1,
+        "next": [
+            "returnToHomePage"
+        ]
+    },
+    "TimeLimitedEvents-AfterPick-Done": {
+        "doc": "手动模式的命中收尾：AutoLoop 未启用时，活动链走完在这里结束，避免 next 列表全部未命中一直重试到任务超时",
+        "recognition": "DirectHit"
+    },
+    "TimeLimitedEvents-AutoLoop": {
+        "doc": "自动模式的轮次循环：活动链跑完回首页后回到清指纹/回顶节点开始下一轮。默认 disabled，手动模式不会走到这里。不用 [JumpBack] 是因为父链会从头重来，最后一个活动之后会无限空转到超时",
+        "enabled": false,
+        "next": [
+            "TimeLimitedEvents-Pick-ResetScroll"
+        ]
+    },
+    "TimeLimitedEvents-Chapter-Switch": {
+        "doc": "进入大型活动的当前阶段地图（扫荡前用），默认false，活动 case 打开。名字是历史遗留——它点的是阶段入口，不是页签。现在从阶段入口队列最右（最新）开始逐个尝试：点进去用顶部标题确认，最多 3 次进不去就换下一个，进图后命中收尾交回扫荡段。队列由大型活动入口统一重置",
+        "enabled": false,
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Chapter-Current",
+            "TimeLimitedEvents-Chapter-Skip"
+        ]
+    },
+    "TimeLimitedEvents-Chapter-Current": {
+        "doc": "扫荡入口轮次：从阶段入口队列 pop 一个（靠右优先，后面开放的阶段在右边）；只认「物资x%」的进度行——活动主页上还有只显示「剧情x%」的入口（如伊利昂之围·下篇），它没有物资模式，扫荡不能选它；队列空了落到 Chapter-Skip",
+        "recognition": "Custom",
+        "custom_recognition": "ocr_queue_pop",
+        "custom_recognition_param": {
+            "key": "chapter",
+            "expected": [
+                "物资\\d+%"
+            ],
+            "match": "normalized",
+            "order": "right"
+        },
+        "action": "DoNothing",
+        "next": [
+            "TimeLimitedEvents-Chapter-Click"
+        ]
+    },
+    "TimeLimitedEvents-Chapter-Click": {
+        "doc": "点当前阶段入口（target 引用 Chapter-Current）。进了地图就收尾；没进就原框重试，3 次仍不进说明未开启，换下一个入口",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-Chapter-Current",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Chapter-MapOpen",
+            "TimeLimitedEvents-Chapter-Retry1"
+        ]
+    },
+    "TimeLimitedEvents-Chapter-Retry1": {
+        "doc": "第一次点击没进图，原框再点一次",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-Chapter-Current",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Chapter-MapOpen",
+            "TimeLimitedEvents-Chapter-Retry2"
+        ]
+    },
+    "TimeLimitedEvents-Chapter-Retry2": {
+        "doc": "第 3 次点击仍没进图：pop 下一个阶段入口；队列空了落 Chapter-Skip",
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": "TimeLimitedEvents-Chapter-Current",
+        "post_wait_freezes": {
+            "time": 1200,
+            "target": [
+                500,
+                15,
+                300,
+                90
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Chapter-MapOpen",
+            "TimeLimitedEvents-Chapter-Current",
+            "TimeLimitedEvents-Chapter-Skip"
+        ]
+    },
+    "TimeLimitedEvents-Chapter-MapOpen": {
+        "doc": "确认已经进了阶段关卡地图（顶部标题剧情模式或物资模式）。命中后没有 next，子链结束、交回扫荡段",
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^剧情模式$"
+                ],
+                "roi": [
+                    500,
+                    15,
+                    300,
+                    90
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^物资模式$"
+                ],
+                "roi": [
+                    500,
+                    15,
+                    300,
+                    90
+                ]
+            }
+        ]
+    },
+    "TimeLimitedEvents-Chapter-Skip": {
+        "doc": "没有可进入的阶段入口：命中收尾，交回扫荡段由它自己判退出"
+    }
+}

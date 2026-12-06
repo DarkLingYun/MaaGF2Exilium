@@ -20,6 +20,17 @@
     },
     "next": ["myShop-soldOut", "myShop-selectItem"]
 }
+
+## 参数
+
+{pipeline_name}（识别）：
+
+    roi    必填。商品网格的识别区域，见上面的示例。
+
+节点 `attach` 必填：货架清单，键 → 别名列表；`false` 或空列表表示没勾选。用例在
+`interface.json` 里用 `pipeline_override` 配置；一个都没勾时节点永远未命中。
+
+{pipeline_name}_reset（动作）：无参数，清掉本节点已购买商品等状态。
 """
 
 import common.pi_common as utils

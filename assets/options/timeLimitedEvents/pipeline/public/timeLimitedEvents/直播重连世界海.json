@@ -1,0 +1,55 @@
+{
+    "TimeLimitedEvents-直播重连世界海-Info": {
+        "doc": "直播重连世界海 的活动信息载体：小型活动。attach.type 只作类型说明；attach.match 是首页左栏的识别文案（中英文都写，OCR 截断/错字交给 best_fuzzy），手动模式的用例由生成器把它复制成 TimeLimitedEvents-Pick-Click（通用 fuzzy_ocr）的 expected；自动注册表也读同一份",
+        "attach": {
+            "type": "small",
+            "match": [
+                "直播重连世界海"
+            ]
+        }
+    },
+    "TimeLimitedEvents-直播重连世界海-Notice": {
+        "doc": "直播重连世界海 活动内每日任务入口（开播推流）",
+        "recognition": "OCR",
+        "expected": [
+            "开播推流"
+        ]
+    },
+    "TimeLimitedEvents-直播重连世界海-Shop": {
+        "doc": "直播重连世界海 活动商店入口（礼物打赏）",
+        "recognition": "OCR",
+        "roi": [
+            107,
+            607,
+            238,
+            76
+        ],
+        "expected": [
+            "礼物打赏"
+        ]
+    },
+    "TimeLimitedEvents-直播重连世界海-Auto": {
+        "doc": "直播重连世界海(卡萝) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "直播重连世界海(卡萝)",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-直播重连世界海-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Custom",
+                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                },
+                "TimeLimitedEvents-Daily-Start": {
+                    "enabled": true,
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-直播重连世界海-Notice"
+                    ]
+                }
+            }
+        }
+    }
+}

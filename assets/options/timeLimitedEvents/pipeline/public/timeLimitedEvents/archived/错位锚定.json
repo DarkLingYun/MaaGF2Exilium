@@ -1,0 +1,70 @@
+{
+    "TimeLimitedEvents-错位锚定-Info": {
+        "doc": "错位锚定 的活动信息载体：大型活动（各分篇共用一份入口配置）。attach.type 只作类型说明；attach.match 是首页左栏的识别文案（中英文都写，OCR 截断/错字交给 best_fuzzy），手动模式的用例由生成器把它复制成 TimeLimitedEvents-Pick-Click（通用 fuzzy_ocr）的 expected；自动注册表也读同一份",
+        "attach": {
+            "type": "large",
+            "match": [
+                "错位锚定"
+            ]
+        }
+    },
+    "TimeLimitedEvents-错位锚定-Shop": {
+        "doc": "错位锚定 活动商店入口（临时据点）；各分篇共用",
+        "recognition": "OCR",
+        "expected": [
+            "临时据点"
+        ]
+    },
+    "TimeLimitedEvents-错位锚定-上篇-Auto": {
+        "doc": "错位锚定·上篇(已结束) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "错位锚定·上篇(已结束)",
+            "label": "$错位锚定·上篇(已结束)",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-错位锚定-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-错位锚定-Shop"
+                    ]
+                },
+                "TimeLimitedEvents-Chapter-Switch": {
+                    "enabled": true,
+                    "expected": [
+                        "^错位.*上篇$"
+                    ]
+                }
+            }
+        }
+    },
+    "TimeLimitedEvents-错位锚定-下篇-Auto": {
+        "doc": "错位锚定·下篇(已结束) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "错位锚定·下篇(已结束)",
+            "label": "$错位锚定·下篇(已结束)",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-错位锚定-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-错位锚定-Shop"
+                    ]
+                },
+                "TimeLimitedEvents-Chapter-Switch": {
+                    "enabled": true,
+                    "expected": [
+                        "^错位.*下篇$"
+                    ]
+                }
+            }
+        }
+    }
+}

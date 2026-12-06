@@ -1,0 +1,45 @@
+{
+    "TimeLimitedEvents-Shop-NotPurchasable": {
+        "doc": "EN: the longer 'Currently Purchasing' label pushes the red quantity digit to x~744, outside the base ROI (ends at 728), so an unaffordable item was bought anyway and the flow stalled. Widened to cover the red quantity and the red Expenditure cost.",
+        "roi": [
+            520,
+            455,
+            260,
+            100
+        ]
+    },
+    "TimeLimitedEvents-Shop-FirstItemIsInfinitePool": {
+        "expected": [
+            "^Combat\\s*Report",
+            "^Analysis\\s*Blueprint"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectBattleReport": {
+        "expected": [
+            "^Combat\\s*Report"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectAnalysisBlueprint": {
+        "expected": [
+            "^Analysis\\s*Blueprint"
+        ]
+    },
+    "TimeLimitedEvents-Shop-TabCurrent": {
+        "doc": "EN: large-activity shop tabs are '<activity> - Part 1/2'",
+        "custom_recognition_param": {
+            "key": "shop_tab",
+            "expected": [
+                "Part 1",
+                "Part 2"
+            ],
+            "match": "fuzzy",
+            "roi": [
+                0,
+                60,
+                400,
+                300
+            ],
+            "order": "top"
+        }
+    }
+}

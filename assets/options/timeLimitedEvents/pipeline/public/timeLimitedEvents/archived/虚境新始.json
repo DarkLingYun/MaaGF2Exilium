@@ -1,0 +1,52 @@
+{
+    "TimeLimitedEvents-虚境新始-Info": {
+        "doc": "虚境新始 的活动信息载体：小型活动。attach.type 只作类型说明；attach.match 是首页左栏的识别文案（中英文都写，OCR 截断/错字交给 best_fuzzy），手动模式的用例由生成器把它复制成 TimeLimitedEvents-Pick-Click（通用 fuzzy_ocr）的 expected；自动注册表也读同一份",
+        "attach": {
+            "type": "small",
+            "match": [
+                "虚境新始"
+            ]
+        }
+    },
+    "TimeLimitedEvents-虚境新始-Notice": {
+        "doc": "虚境新始 活动内每日任务入口（^教授日程$）",
+        "recognition": "OCR",
+        "expected": [
+            "教授日程"
+        ]
+    },
+    "TimeLimitedEvents-虚境新始-Shop": {
+        "doc": "虚境新始 活动商店入口（绿洲补给站）",
+        "recognition": "OCR",
+        "expected": [
+            "绿洲补给站"
+        ]
+    },
+    "TimeLimitedEvents-虚境新始-Auto": {
+        "doc": "虚境新始(已结束) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "虚境新始(已结束)",
+            "label": "$虚境新始(已结束)",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-虚境新始-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-虚境新始-Shop"
+                    ]
+                },
+                "TimeLimitedEvents-Daily-Start": {
+                    "enabled": true,
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-虚境新始-Notice"
+                    ]
+                }
+            }
+        }
+    }
+}

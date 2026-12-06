@@ -1,0 +1,136 @@
+{
+    "TimeLimitedEvents-StageProgress": {
+        "doc": "小型活动推图总入口：识别到「剧情模式/物资模式」卡片才生效（大型活动走 TimeLimitedEvents-LargeStageProgress）。roi 必须收在标题栏以下、右侧页签以左：关卡地图的标题也叫「剧情模式」，不收 roi 会在被 TimeLimitedEvents-Chapter-Switch 带进地图后误判成小型活动主页。",
+        "recognition": "OCR",
+        "roi": [
+            0,
+            160,
+            1000,
+            560
+        ],
+        "expected": [
+            "^剧情模式$",
+            "^物资模式$"
+        ],
+        "max_hit": 1,
+        "action": "Custom",
+        "custom_action": "timeLimitedEvents_push_reset",
+        "next": [
+            "[JumpBack]TimeLimitedEvents-StageProgress-StoryGate",
+            "[JumpBack]TimeLimitedEvents-StageProgress-MaterialGate",
+            "[JumpBack]TimeLimitedEvents-Challenge-Gate",
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-StageProgress-Done"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryGate": {
+        "doc": "剧情模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；卡片没认到时由 StorySkip 命中收尾，子链不会以未命中结束。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-StageProgress-EnterStory",
+            "TimeLimitedEvents-StageProgress-StorySkip"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-EnterStory": {
+        "doc": "点开剧情模式卡片进入关卡地图。卡片位置随活动不同，整屏识别不划 ROI。",
+        "recognition": "OCR",
+        "expected": "^剧情模式$",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "TimeLimitedEvents-StageProgress-Story"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialGate": {
+        "doc": "物资模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；卡片没认到时由 MaterialSkip 命中收尾，子链不会以未命中结束。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-StageProgress-EnterMaterial",
+            "TimeLimitedEvents-StageProgress-MaterialSkip"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-EnterMaterial": {
+        "doc": "点开物资模式卡片进入关卡地图。卡片位置随活动不同，整屏识别不划 ROI。",
+        "recognition": "OCR",
+        "expected": "^物资模式$",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "TimeLimitedEvents-StageProgress-Material"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-Gate": {
+        "doc": "挑战模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；活动没有挑战模式时 Enter 识别不到，本段直接结束，不影响后面的领奖。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Challenge-Enter",
+            "TimeLimitedEvents-Challenge-Skip"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-Enter": {
+        "doc": "活动主页底部的「挑战模式」卡片。点开后等列表加载，列表内的推图流程在 TimeLimitedEvents-Challenge",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战模式$"
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 1000,
+            "target": [
+                0,
+                160,
+                1280,
+                400
+            ]
+        },
+        "next": [
+            "TimeLimitedEvents-Challenge"
+        ]
+    },
+    "TimeLimitedEvents-RewardClaim": {
+        "doc": "版本活动任务奖励领取的总入口。入口名每个活动不一样（忒弥斯棋局叫「委托结算」），靠选项里对 TimeLimitedEvents-RewardClaim-Enter 的覆盖提供；没覆盖到的活动识别不到，本段空转，不影响扫荡和兑换。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-RewardClaim-Enter",
+            "TimeLimitedEvents-RewardClaim-Skip"
+        ]
+    },
+    "TimeLimitedEvents-RewardClaim-Enter": {
+        "doc": "点开活动主页左边的任务奖励入口，进到奖励页。页面位置随活动不同，选项里按活动覆盖 roi；max_hit 防止点击一直被吞时死循环。",
+        "max_hit": 3,
+        "recognition": "OCR",
+        "expected": [
+            "委托结算"
+        ],
+        "roi": [
+            0,
+            420,
+            420,
+            300
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "TimeLimitedEvents-RewardClaim-Enter",
+            "[JumpBack]点击空白处关闭-通用",
+            "[JumpBack]TimeLimitedEvents-RewardClaim-OneKey",
+            "TimeLimitedEvents-RewardClaim-Exit",
+            "TimeLimitedEvents-RewardClaim-Skip"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Done": {
+        "doc": "小型活动总入口的收尾：活动主页判定没命中时也以命中结束，避免链条以未命中收尾"
+    },
+    "TimeLimitedEvents-StageProgress-StorySkip": {
+        "doc": "剧情卡片没认到（活动没有剧情模式）：命中收尾。"
+    },
+    "TimeLimitedEvents-StageProgress-MaterialSkip": {
+        "doc": "物资卡片没认到（活动没有物资模式）：命中收尾。"
+    },
+    "TimeLimitedEvents-Challenge-Skip": {
+        "doc": "挑战卡片没认到（活动没有挑战模式）：命中收尾。"
+    },
+    "TimeLimitedEvents-RewardClaim-Skip": {
+        "doc": "领奖入口不在（活动没有委托结算这类入口）：命中收尾。"
+    }
+}

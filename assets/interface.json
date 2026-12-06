@@ -43,27 +43,37 @@
   "resource": [
     {
       "name": "中文资源(模拟器)",
-      "controller": ["安卓端"],
+      "controller": [
+        "安卓端"
+      ],
       "label": "$中文资源(模拟器)",
       "path": [
-        "resource/base"
+        "resource/base",
+        "options/timeLimitedEvents"
       ]
     },
     {
       "name": "英语资源(模拟器)",
-      "controller": ["安卓端"],
+      "controller": [
+        "安卓端"
+      ],
       "label": "$英语资源(模拟器)",
       "path": [
         "resource/base",
+        "options/timeLimitedEvents",
         "resource/resource_en"
       ]
     },
     {
       "name": "中文资源(PC端)",
-      "controller": ["桌面端-前台", "桌面端-后台"],
+      "controller": [
+        "桌面端-前台",
+        "桌面端-后台"
+      ],
       "label": "$中文资源(PC端)",
       "path": [
         "resource/base",
+        "options/timeLimitedEvents",
         "resource/resource_pc"
       ]
     }

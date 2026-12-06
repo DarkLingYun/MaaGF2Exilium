@@ -1,0 +1,69 @@
+{
+    "TimeLimitedEvents-镜像冗余-Info": {
+        "doc": "镜像冗余 的活动信息载体：大型活动（各分篇共用一份入口配置）。attach.type 只作类型说明；attach.match 是首页左栏的识别文案（中英文都写，OCR 截断/错字交给 best_fuzzy），手动模式的用例由生成器把它复制成 TimeLimitedEvents-Pick-Click（通用 fuzzy_ocr）的 expected；自动注册表也读同一份",
+        "attach": {
+            "type": "large",
+            "match": [
+                "镜像冗余"
+            ],
+            "shop_templates": [
+                "版本活动/无垢乐园.png"
+            ]
+        }
+    },
+    "TimeLimitedEvents-镜像冗余-Shop": {
+        "doc": "镜像冗余 活动商店入口（无垢乐园）；各分篇共用",
+        "recognition": "OCR",
+        "expected": [
+            "无垢乐园"
+        ]
+    },
+    "TimeLimitedEvents-镜像冗余-上篇-Auto": {
+        "doc": "镜像冗余·上篇 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "镜像冗余·上篇",
+            "label": "$镜像冗余·上篇",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-镜像冗余-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Custom",
+                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                },
+                "TimeLimitedEvents-Chapter-Switch": {
+                    "enabled": true,
+                    "expected": [
+                        "^镜像冗余.*上篇$"
+                    ]
+                }
+            }
+        }
+    },
+    "TimeLimitedEvents-镜像冗余-下篇-Auto": {
+        "doc": "镜像冗余·下篇(索普) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "镜像冗余·下篇(索普)",
+            "label": "$镜像冗余·下篇(索普)",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-镜像冗余-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Custom",
+                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                },
+                "TimeLimitedEvents-Chapter-Switch": {
+                    "enabled": true,
+                    "expected": [
+                        "^镜像冗余.*下篇$"
+                    ]
+                }
+            }
+        }
+    }
+}

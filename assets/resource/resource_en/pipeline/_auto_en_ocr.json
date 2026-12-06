@@ -409,68 +409,39 @@
     "关闭周期报酬奖励领取结果页-极限峰值": {
         "expected": "anywhere to exit"
     },
-    "selectExchangeItem": {
-        "expected": [
-            "Module",
-            "Specification",
-            "Index",
-            "Universal",
-            "Chain Key",
-            "Chip",
-            "Collapse Piece",
-            "Permission",
-            "Common Key",
-            "Info Core",
-            "Gift",
-            "Data",
-            "Skin",
-            "Special",
-            "Memory Stick",
-            "Transcription",
-            "Box",
-            "Gold",
-            "Analysis Blueprint",
-            "Combat Report"
-        ]
-    },
-    "selectExchangeItemQuantity": {
+    "TimeLimitedEvents-Shop-SelectQuantity": {
         "expected": "Max|MAX"
     },
-    "confirmPurchaseItem": {
+    "TimeLimitedEvents-Shop-Confirm": {
         "expected": "^(Purchase|Confirm)$"
     },
     "closeItemPurchaseResultPage": {
         "expected": "anywhere to exit"
     },
-    "enterVersionActivityResourceSweep": {
+    "TimeLimitedEvents-Sweep-Enter": {
         "expected": [
             "^Supply$",
             "^Supply$"
         ]
-    },
-    "resourceModeSweepTimesInsufficient": {
-        "focus": {
-            "Node.Action.Succeeded": "Insufficient sweep tickets"
-        }
     },
     "resourceModeSweepCheckLevelLockStatus": {
         "focus": {
             "Node.Action.Succeeded": "<span style=\"color: red;\">Stage 5 not unlocked</span>"
         }
     },
-    "clickResourceLevelSweepButton": {
+    "TimeLimitedEvents-Sweep-ClickButton": {
         "expected": "^Auto$"
     },
-    "confirmResourceAutoSweepPreparation": {
+    "TimeLimitedEvents-Sweep-Confirm": {
         "expected": "Auto Mode Preparation"
     },
-    "startResourceLevelSweep": {
+    "TimeLimitedEvents-Sweep-Start": {
         "expected": "^Confirm$"
     },
-    "closeResourceLevelSweepResultPage": {
+    "TimeLimitedEvents-Sweep-CloseResult": {
         "expected": "anywhere to exit"
     },
-    "领取活动内每日任务奖励": {
+    "TimeLimitedEvents-Daily-Claim": {
         "expected": "^Claim$"
     },
     "点击空白处关闭-通用": {
@@ -930,7 +901,8 @@
     },
     "通用战斗任务开始": {
         "expected": [
-            "Combat Start"
+            "Combat Start",
+            "Loading Resources"
         ]
     },
     "已进入作战开始页面-通用战斗": {
@@ -941,8 +913,23 @@
             "can be deployed"
         ]
     },
-    "取消可部署人形提示-通用战斗": {
-        "expected": "Cancel"
+    "通用战斗无法补员-通用战斗": {
+        "expected": [
+            "can be deployed"
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Combat: not enough dolls deployed, and auto-fill is no longer used (deployment now uses the Refitting Room configuration). Fill the Refitting Room squad, or enable \"Allow starting shorthanded\" in settings, then run again</span>"
+        }
+    },
+    "整备室选择编队-通用战斗": {
+        "expected": [
+            "Refitting Room"
+        ]
+    },
+    "整备室无可用人形-通用战斗": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Combat: the Refitting Room has no usable dolls, cannot deploy. Set up the squad before running the task</span>"
+        }
     },
     "任务完成-通用战斗": {
         "expected": [
@@ -972,6 +959,15 @@
     },
     "确认缺员作战-通用战斗": {
         "expected": "^Confirm$"
+    },
+    "点击作战开始按钮-通用战斗": {
+        "template": "公用按钮组件/作战开始_en.png"
+    },
+    "继续前进-通用战斗": {
+        "expected": "Continue"
+    },
+    "退出战斗资源加载中-通用战斗": {
+        "expected": "Loading Resources"
     },
     "enterAutoSweepBattleTask": {
         "expected": "Campaign"
@@ -1025,7 +1021,7 @@
     "StartGame_restartGF2Game": {
         "expected": "Confirm"
     },
-    "enterVersionActivityTask": {
+    "TimeLimitedEventsTask-Enter": {
         "expected": "^Campaign"
     },
     "organizeStoreroom": {
@@ -1119,6 +1115,98 @@
         "expected": [
             "Confirm"
         ]
+    },
+    "TimeLimitedEvents-Page-Activity": {
+        "expected": [
+            "^Story$",
+            "^Supply$",
+            "Story\\s*[0-9]+%",
+            "Supply\\s*[0-9]+%"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-EnterStory": {
+        "expected": "^Story$"
+    },
+    "TimeLimitedEvents-StageProgress-EnterMaterial": {
+        "expected": "^Supply$"
+    },
+    "TimeLimitedEvents-StageProgress-StoryMapIdle": {
+        "expected": [
+            "^Story Mode",
+            "^Story$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryClaim": {
+        "expected": [
+            "^Story Mode",
+            "^Story$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-WatchDone": {
+        "expected": [
+            "^Story Mode",
+            "^Story$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialMapIdle": {
+        "expected": "^Supply"
+    },
+    "TimeLimitedEvents-StageProgress-MaterialClaim": {
+        "expected": "^Supply"
+    },
+    "TimeLimitedEvents-StageProgress-BackToActivity": {
+        "expected": [
+            "^Story Mode",
+            "^Supply",
+            "^Story$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Challenge": {
+        "expected": "^Challenge$"
+    },
+    "TimeLimitedEvents-StageProgress-Watch": {
+        "expected": "^View$"
+    },
+    "TimeLimitedEvents-StageProgress-WatchStarted": {
+        "expected": [
+            "Skip",
+            "Auto"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Locked": {
+        "expected": [
+            "Complete the preceding stage"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-CloseStagePanel": {
+        "expected": [
+            "^Challenge$",
+            "^View$",
+            "^Auto$",
+            "Complete the preceding stage",
+            "Complete previous stages to unlock",
+            "hour",
+            "minute"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ClosePanel": {
+        "expected": [
+            "^Challenge$",
+            "Complete the preceding stage",
+            "hour",
+            "minute"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryClaimTab": {
+        "expected": "^Story$"
+    },
+    "TimeLimitedEvents-StageProgress-ClaimLoop": {
+        "expected": [
+            "^Collection Count$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ClaimButton": {
+        "expected": "^Claim$"
     },
     "RecreationPoint-SelectEventsTab": {
         "expected": [
@@ -1236,10 +1324,5 @@
             "Leisure Days",
             "Leisure"
         ]
-    },
-    "VersionActivity-SweepNoTickets": {
-        "focus": {
-            "Node.Action.Starting": "Insufficient sweep tickets"
-        }
     }
 }

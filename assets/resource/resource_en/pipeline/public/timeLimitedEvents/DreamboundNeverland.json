@@ -1,0 +1,28 @@
+{
+    "TimeLimitedEvents-DreamboundNeverland-Notice": {
+        "doc": "EN: 'Brilliant Ferry' on the event hub. Hub ROI so the notice page's own title isn't re-clicked.",
+        "expected": [
+            "^Brilliant Ferry$",
+            "Brilliant Ferry"
+        ],
+        "roi": [
+            100,
+            420,
+            360,
+            110
+        ]
+    },
+    "TimeLimitedEvents-DreamboundNeverland-Shop": {
+        "doc": "EN: 'Tranquil Wave Coffer' wraps; match the first line.",
+        "expected": [
+            "Tranquil Wave"
+        ]
+    },
+    "TimeLimitedEvents-DreamboundNeverland-Reward": {
+        "doc": "EN: task reward entry 'Neverland Treasure' / 'Neverland' on the event hub.",
+        "expected": [
+            "Neverland",
+            "Treasure"
+        ]
+    }
+}

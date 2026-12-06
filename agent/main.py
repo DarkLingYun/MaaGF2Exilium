@@ -4,9 +4,13 @@ from maa.agent.agent_server import AgentServer
 from maa.toolkit import Toolkit
 
 # 注意要把实现的自定义识别、动作的代码import进来才会生效
+import auto_deploy
 import community_daily_action
 import shop_exchange
-import scroll_end
+import timeLimitedEvents.auto
+from utils import clear_hit_count, fuzzy_ocr, ocr_queue, scroll_end
+import timeLimitedEvents.entry
+import timeLimitedEvents.push
 
 def main():
     Toolkit.init_option("./")
