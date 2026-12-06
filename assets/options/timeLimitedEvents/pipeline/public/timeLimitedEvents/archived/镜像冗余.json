@@ -38,15 +38,6 @@
                     "expected": [
                         "^镜像冗余.*上篇$"
                     ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "focus": {
-                        "Node.Action.Starting": "切换上篇商店"
-                    },
-                    "enabled": true,
-                    "expected": [
-                        "上"
-                    ]
                 }
             }
         }
@@ -70,15 +61,6 @@
                     "enabled": true,
                     "expected": [
                         "^镜像冗余.*下篇$"
-                    ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "focus": {
-                        "Node.Action.Starting": "切换下篇商店"
-                    },
-                    "enabled": true,
-                    "expected": [
-                        "下"
                     ]
                 }
             }

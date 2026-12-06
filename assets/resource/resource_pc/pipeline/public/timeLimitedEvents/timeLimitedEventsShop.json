@@ -1,9 +1,37 @@
 {
     "TimeLimitedEvents-Shop-SelectItem": {
+        "doc": "PC 端 5 列布局的首张卡片价格区。",
         "roi": [
-            227,
+            215,
             75,
-            580,
+            180,
+            206
+        ]
+    },
+    "TimeLimitedEvents-Shop-FirstItemIsInfinitePool": {
+        "doc": "PC 端首张卡片：5 列布局、行距更小。",
+        "roi": [
+            215,
+            75,
+            180,
+            206
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectBattleReport": {
+        "doc": "PC 端前两张卡片：5 列布局、行距更小。",
+        "roi": [
+            215,
+            75,
+            380,
+            206
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectAnalysisBlueprint": {
+        "doc": "PC 端前两张卡片：5 列布局、行距更小。",
+        "roi": [
+            215,
+            75,
+            380,
             206
         ]
     }

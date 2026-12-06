@@ -8,6 +8,22 @@
             100
         ]
     },
+    "TimeLimitedEvents-Shop-FirstItemIsInfinitePool": {
+        "expected": [
+            "^Combat\\s*Report",
+            "^Analysis\\s*Blueprint"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectBattleReport": {
+        "expected": [
+            "^Combat\\s*Report"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectAnalysisBlueprint": {
+        "expected": [
+            "^Analysis\\s*Blueprint"
+        ]
+    },
     "TimeLimitedEvents-Shop-TabCurrent": {
         "doc": "EN: large-activity shop tabs are '<activity> - Part 1/2'",
         "custom_recognition_param": {

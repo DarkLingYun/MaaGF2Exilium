@@ -36,65 +36,32 @@
             "TimeLimitedEvents-Shop-Loop"
         ]
     },
-    "TimeLimitedEvents-Shop-SelectType": {
-        "doc": "历史节点，已不在新流程的 next 里（页签轮换由 Shop-TabCurrent 队列负责）；保留定义只为让归档活动的选项 case 覆盖有目标。确认新流程后与 entry.py 一起清理。",
-        "enabled": false,
-        "recognition": "OCR",
-        "expected": "^安全屋.*上篇$",
-        "action": "Custom",
-        "custom_action": "timeLimitedEvents_large_enter",
-        "custom_action_param": {
-            "mode": "shop_tab",
-            "probe": "prepare"
-        },
-        "post_wait_freezes": 800,
-        "next": [
-            "TimeLimitedEvents-Shop-Loop"
-        ]
-    },
     "TimeLimitedEvents-Shop-Loop": {
-        "doc": "商店主循环：先关掉残留的详情弹窗/购买结果页，再点列表最上面那件商品；都认不到才切页签。商品售罄后会自动排到列表末尾，所以每轮固定点第一件即可，不需要记「买没买」",
+        "doc": "商店主循环：先关掉残留的详情弹窗/购买结果页，再处理列表第一件；售罄商品会自动排到列表末尾，所以每轮只看第一件即可，不需要记「买没买」",
         "next": [
             "[JumpBack]clickCloseWindowButton",
             "[JumpBack]点击空白处关闭-通用",
+            "TimeLimitedEvents-Shop-FirstItemIsInfinitePool",
             "TimeLimitedEvents-Shop-SelectItem",
             "TimeLimitedEvents-Shop-SwitchTab"
         ]
     },
     "TimeLimitedEvents-Shop-SelectItem": {
-        "doc": "点开列表最上面那件商品。售罄商品会自动排到末尾，所以第一件永远是下一件要买的；识别不到就说明本页没有可买的东西了。",
+        "doc": "点开列表第一件商品。商店按价值排序、售罄商品自动排到末尾；卡片里只有价格行是纯数字，售罄卡显示「已售罄」，所以用纯数字正则认价格行。",
         "roi": [
-            294,
+            275,
             104,
-            476,
+            205,
             239
         ],
         "recognition": "OCR",
-        "expected": [
-            "模块",
-            "规格",
-            "索引",
-            "泛用",
-            "链式",
-            "芯片",
-            "晶条",
-            "许可",
-            "共键",
-            "信息核",
-            "礼箱",
-            "数据",
-            "涂装",
-            "特别",
-            "内存条",
-            "转录",
-            "补给箱",
-            "金",
-            "解析图纸",
-            "战场报告"
-        ],
-        "order_by": "Vertical",
+        "expected": "^\\d+$",
         "action": "Click",
-        "post_delay": 1000,
+        "target_offset": [
+            0,
+            -90
+        ],
+        "post_wait_freezes": 800,
         "next": [
             "TimeLimitedEvents-Shop-NotPurchasable",
             "TimeLimitedEvents-Shop-SelectQuantity",
@@ -103,7 +70,7 @@
         ]
     },
     "TimeLimitedEvents-Shop-NotPurchasable": {
-        "doc": "商品买不起（详情弹窗里消耗变红）。商店按价格从低到高排，这一页后面的也买不起，直接切下一个页签；没有别的开放页签时退出商店。",
+        "doc": "商品买不起：详情弹窗里的消耗数字变红。商店按价值排序、价格不单调，不能由这一件推断后面的商品也买不起。",
         "recognition": "ColorMatch",
         "roi": [
             550,
@@ -124,6 +91,69 @@
         "next": [
             "[JumpBack]clickCloseWindowButton",
             "TimeLimitedEvents-Shop-SwitchTab"
+        ]
+    },
+    "TimeLimitedEvents-Shop-FirstItemIsInfinitePool": {
+        "doc": "列表第一件是无限池商品（战场报告/解析图纸）时命中；只扫首张卡片，避免把后面的无限池商品误当成首件。",
+        "recognition": "OCR",
+        "expected": [
+            "^战场报告",
+            "^解析图纸"
+        ],
+        "roi": [
+            275,
+            104,
+            205,
+            239
+        ],
+        "next": [
+            "TimeLimitedEvents-Shop-SelectBattleReport",
+            "TimeLimitedEvents-Shop-SelectAnalysisBlueprint",
+            "TimeLimitedEvents-Shop-SwitchTab"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectBattleReport": {
+        "doc": "首件是无限池商品时，点开战场报告。首件已是无限池时两种无限池商品占列表前两个位置，所以 ROI 框定前两张卡片；商品移动也不影响。",
+        "enabled": false,
+        "recognition": "OCR",
+        "expected": [
+            "^战场报告"
+        ],
+        "roi": [
+            275,
+            104,
+            460,
+            239
+        ],
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "next": [
+            "TimeLimitedEvents-Shop-NotPurchasable",
+            "TimeLimitedEvents-Shop-SelectQuantity",
+            "TimeLimitedEvents-Shop-ItemUnavailable",
+            "TimeLimitedEvents-Shop-GiveUp"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectAnalysisBlueprint": {
+        "doc": "首件是无限池商品时，点开解析图纸。首件已是无限池时两种无限池商品占列表前两个位置，所以 ROI 框定前两张卡片；商品移动也不影响。",
+        "enabled": false,
+        "recognition": "OCR",
+        "expected": [
+            "^解析图纸"
+        ],
+        "roi": [
+            275,
+            104,
+            460,
+            239
+        ],
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "next": [
+            "TimeLimitedEvents-Shop-NotPurchasable",
+            "TimeLimitedEvents-Shop-SelectQuantity",
+            "TimeLimitedEvents-Shop-ItemUnavailable",
+            "TimeLimitedEvents-Shop-GiveUp"
         ]
     },
     "TimeLimitedEvents-Shop-SelectQuantity": {

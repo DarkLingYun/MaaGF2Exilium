@@ -409,30 +409,6 @@
     "关闭周期报酬奖励领取结果页-极限峰值": {
         "expected": "anywhere to exit"
     },
-    "TimeLimitedEvents-Shop-SelectItem": {
-        "expected": [
-            "Module",
-            "Specification",
-            "Index",
-            "Universal",
-            "Chain Key",
-            "Chip",
-            "Collapse Piece",
-            "Permission",
-            "Common Key",
-            "Info Core",
-            "Gift",
-            "Data",
-            "Skin",
-            "Special",
-            "Memory Stick",
-            "Transcription",
-            "Box",
-            "Gold",
-            "Analysis Blueprint",
-            "Combat Report"
-        ]
-    },
     "TimeLimitedEvents-Shop-SelectQuantity": {
         "expected": "Max|MAX"
     },

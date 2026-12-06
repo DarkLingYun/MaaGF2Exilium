@@ -37,12 +37,6 @@
                     "expected": [
                         "纪念日礼赞"
                     ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "enabled": true,
-                    "expected": [
-                        "时光小筑.*上篇"
-                    ]
                 }
             }
         }
@@ -68,12 +62,6 @@
                     "enabled": true,
                     "expected": [
                         "循迹追演"
-                    ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "enabled": true,
-                    "expected": [
-                        "时光小筑.*下篇"
                     ]
                 }
             }

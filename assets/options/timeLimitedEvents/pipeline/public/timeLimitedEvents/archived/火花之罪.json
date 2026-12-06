@@ -31,12 +31,6 @@
                     "any_of": [
                         "TimeLimitedEvents-火花之罪-Shop"
                     ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "enabled": true,
-                    "expected": [
-                        "^安全屋.*上篇$"
-                    ]
                 }
             }
         }
@@ -56,12 +50,6 @@
                     "recognition": "Or",
                     "any_of": [
                         "TimeLimitedEvents-火花之罪-Shop"
-                    ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "enabled": true,
-                    "expected": [
-                        "^安全屋.*下篇$"
                     ]
                 }
             }

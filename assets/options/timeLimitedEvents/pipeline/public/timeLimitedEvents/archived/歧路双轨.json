@@ -35,12 +35,6 @@
                     "expected": [
                         "^歧路双轨.*上篇$"
                     ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "enabled": true,
-                    "expected": [
-                        "^上篇$"
-                    ]
                 }
             }
         }
@@ -64,12 +58,6 @@
                     "enabled": true,
                     "expected": [
                         "^歧路双轨.*下篇$"
-                    ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "enabled": true,
-                    "expected": [
-                        "^下篇$"
                     ]
                 }
             }

@@ -37,12 +37,6 @@
                     "expected": [
                         "^错位.*上篇$"
                     ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "enabled": true,
-                    "expected": [
-                        "^临时.*上"
-                    ]
                 }
             }
         }
@@ -68,12 +62,6 @@
                     "enabled": true,
                     "expected": [
                         "^错位.*下篇$"
-                    ]
-                },
-                "TimeLimitedEvents-Shop-SelectType": {
-                    "enabled": true,
-                    "expected": [
-                        "^临时.*下"
                     ]
                 }
             }
