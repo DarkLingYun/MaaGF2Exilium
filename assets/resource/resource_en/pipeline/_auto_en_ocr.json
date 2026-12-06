@@ -931,30 +931,6 @@
             "Node.Recognition.Succeeded": "<span style=\"color: red;\">Combat: the Refitting Room has no usable dolls, cannot deploy. Set up the squad before running the task</span>"
         }
     },
-    "CommonCombat-ManualDeploy": {
-        "doc": "When the deploy screen has no Refitting Room dropdown, fill the empty slots by hand: re-sort the roster by combat power first (a manual withdrawal can leave the order stale), then walk the deploy cells. A cell whose button reads \"Withdraw Doll\" is occupied; a cell whose button reads \"Deploy\" is free, so pick roster portraits without the orange deployed checkmark in list order and press the button. Stages with preset dolls cannot take a duplicate doll: the button still reads \"Deploy\" but the count at the top does not rise, so move on to the next undeployed portrait until one sticks. The button follows the current selection: a portrait alone only offers the \"Click tile or drag to deploy\" hint and does not raise the count, so both the cell and the doll have to be selected. Unfilled slots do not block the run; the usual out-of-dolls prompt handles them. ROI and layout tunables live in the base node's custom_action_param and can be overridden per resource pack. The deploy screen was verified on the English client on the emulator: Simulation Exercise has no Refitting Room dropdown, so it is the real manual-deploy case.",
-        "custom_action_param": {
-            "deploy_keywords": [
-                "Deploy"
-            ],
-            "withdraw_keywords": [
-                "Withdraw Doll",
-                "Withdraw"
-            ],
-            "replace_keywords": [
-                "Replace"
-            ],
-            "hint_keywords": [
-                "Click tile"
-            ],
-            "sort_keyword": "Combat Effectiveness",
-            "sort_labels": [
-                "Combat Effectiveness",
-                "Level",
-                "Rarity"
-            ]
-        }
-    },
     "任务完成-通用战斗": {
         "expected": [
             "Mission Completed"

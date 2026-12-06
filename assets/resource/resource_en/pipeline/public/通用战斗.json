@@ -1,0 +1,37 @@
+{
+    "CommonCombat-ManualDeploy": {
+        "doc": "Deploy-screen fill orchestration: check the counter first, re-sort the roster by combat power once per visit, then add one doll at a time; when full or unable to fill, press Combat Start."
+    },
+    "CommonCombat-ManualDeploy-ResortOpen": {
+        "doc": "Open the sort menu from the bottom-right sort button; skip without opening the menu when the current sort label is not recognized.",
+        "expected": [
+            "Combat Effectiveness",
+            "Level",
+            "Rarity"
+        ]
+    },
+    "CommonCombat-ManualDeploy-ResortPick": {
+        "doc": "Pick Combat Effectiveness in the open sort menu.",
+        "expected": [
+            "Combat Effectiveness"
+        ]
+    },
+    "CommonCombat-ManualDeploy-PlaceOne": {
+        "doc": "Add one doll: scan deploy cells, read the bottom-right button, try undeployed portraits in roster order, deploy, and re-read the counter. Fails (and the on_error path presses Combat Start) when full, unreadable, no free cell, no usable portrait, or on error.",
+        "custom_action_param": {
+            "deploy_keywords": [
+                "Deploy"
+            ],
+            "withdraw_keywords": [
+                "Withdraw Doll",
+                "Withdraw"
+            ],
+            "replace_keywords": [
+                "Replace"
+            ],
+            "hint_keywords": [
+                "Click tile"
+            ]
+        }
+    }
+}
