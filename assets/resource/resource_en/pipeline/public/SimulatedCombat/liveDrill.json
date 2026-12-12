@@ -1,0 +1,6 @@
+{
+    "exitCombatExercisePage": {
+        "doc": "EN: the ranking reward popup title is 'Ranking Rewards'",
+        "expected": "Ranking Rewards"
+    }
+}

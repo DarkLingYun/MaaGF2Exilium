@@ -59,7 +59,7 @@
     "DispatchCenter-withdrawIntelligenceStorage": {
         "doc": "领取情报储备",
         "recognition": "OCR",
-        "expected": "取出",
+        "expected": "取出$",
         "action": "Click",
         "post_wait_freezes": 1200,
         "next": [

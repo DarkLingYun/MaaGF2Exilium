@@ -1,15 +1,16 @@
 {
-    "首页进入活动层-活动层通用": {
+    "CrewDeck-EnterFromHome": {
         "doc": "首页按 L 进入活动层",
         "action": "ClickKey",
         "key": 76
     },
-    "点击地图-活动层通用": {
+    "CrewDeck-OpenMap": {
         "doc": "活动层按 M 进入快速导航",
         "action": "ClickKey",
         "key": 77
     },
-    "滑动快捷前往列表-活动层通用": {
+    "CrewDeck-ScrollFastTravel": {
+        "doc": "PC 坐标下滑快捷前往列表",
         "action": "Swipe",
         "begin": [
             972,
@@ -25,18 +26,19 @@
         ],
         "end_hold": 1200
     },
-    "形象管理-活动层通用": {
+    "CrewDeck-OpenImageManagement": {
         "doc": "活动层按 P 进入形象管理",
         "action": "ClickKey",
         "key": 80
     },
-    "退出形象管理-活动层通用": {
+    "CrewDeck-ExitImageManagement": {
+        "doc": "收起形象管理面板；关闭按钮没命中时以已进入活动层兜底",
         "next": [
-            "[JumpBack]关闭活动层窗口-活动层通用",
-            "已进入活动层-活动层通用"
+            "[JumpBack]CrewDeck-CloseWindow",
+            "CrewDeck-Entered"
         ]
     },
-    "退出活动层-活动层通用": {
+    "CrewDeck-Exit": {
         "doc": "活动层按 Esc 打开退出确认",
         "action": "ClickKey",
         "key": 27

@@ -14,7 +14,7 @@
             "[JumpBack]确认跳过动画-通用",
             "[JumpBack]跳过动画-通用",
             "[JumpBack]点击通信中图片跳过角色对话-通用战斗",
-            "[JumpBack]发现人形介绍界面-通用战斗",
+            "[JumpBack]clickCloseWindowButton",
             "[JumpBack]尝试点击跳过某些不自动进行的动画-通用战斗"
         ]
     },
@@ -33,11 +33,28 @@
         "next": [
             "任务完成-通用战斗",
             "任务失败-通用战斗",
+            "CommonCombat-WaitDeployPage",
+            "[JumpBack]点击通信中图片跳过角色对话-通用战斗",
+            "[JumpBack]clickCloseWindowButton"
+        ]
+    },
+    "CommonCombat-WaitDeployPage": {
+        "doc": "确认部署页已经加载完：顶部「部署人形 x/y」的总数要到 1 以上。刚进页面会先显示 0/0（部署数据还没加载完），这时点整备室配置抓不到下拉。",
+        "recognition": "OCR",
+        "expected": [
+            "[0-9]+/[1-9][0-9]*"
+        ],
+        "roi": [
+            575,
+            15,
+            80,
+            35
+        ],
+        "action": "DoNothing",
+        "next": [
             "整备室补员-通用战斗",
             "CommonCombat-ManualDeploy",
-            "点击作战开始按钮-通用战斗",
-            "[JumpBack]点击通信中图片跳过角色对话-通用战斗",
-            "[JumpBack]发现人形介绍界面-通用战斗"
+            "点击作战开始按钮-通用战斗"
         ]
     },
     "点击作战开始按钮-通用战斗": {
@@ -58,7 +75,7 @@
             "启动自动战斗-通用战斗",
             "[JumpBack]跳过动画-通用",
             "[JumpBack]点击通信中图片跳过角色对话-通用战斗",
-            "[JumpBack]发现人形介绍界面-通用战斗"
+            "[JumpBack]clickCloseWindowButton"
         ]
     },
     "发现可部署人形提示-通用战斗": {
@@ -318,7 +335,7 @@
             "启动自动战斗-通用战斗",
             "[JumpBack]跳过动画-通用",
             "[JumpBack]点击通信中图片跳过角色对话-通用战斗",
-            "[JumpBack]发现人形介绍界面-通用战斗"
+            "[JumpBack]clickCloseWindowButton"
         ]
     },
     "任务完成-通用战斗": {
@@ -397,6 +414,7 @@
     "通用战斗任务结束": {},
     // 下面的节点用于内部 interrupt，处理各种类似不同战斗前后的附加内容
     "实兵演习等级晋级-通用战斗": {
+        "doc": "实兵演习段位晋升的全屏提示，点击任意位置继续；战斗结算和再次进入实兵演习时都可能出现",
         "recognition": "OCR",
         "expected": [
             "点击屏幕任意位置继续",
@@ -405,24 +423,9 @@
         "action": "Click"
     },
     "点击通信中图片跳过角色对话-通用战斗": {
-        "recognition": "TemplateMatch",
-        "template": "活动/通信中.png",
-        "green_mask": true,
-        "order_by": "Score",
-        "action": "Click"
-    },
-    "发现人形介绍界面-通用战斗": {
         "recognition": "OCR",
-        "expected": "试用人形介绍",
-        "next": [
-            "点击关闭人形介绍-通用战斗"
-        ]
-    },
-    "点击关闭人形介绍-通用战斗": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "公用按钮组件/关闭按钮_gray.png",
-            "公用按钮组件/关闭按钮_black.png"
+        "expected": [
+            "通信中"
         ],
         "action": "Click"
     },

@@ -37,15 +37,44 @@
         ]
     },
     "已进入闪耀星愿页面": {
+        "doc": "活动页的「应援」锚点（活动预览页的大字「应援吧！」/应援页签）。启航期和激战期的页面长得不一样：预览页点进来先落到主页（今日任务面板），这时没有「开始作战」，旧的缺省分支会在 已进入→已完成作战 上一直等「应援」等到超时；所以主页判断要排在战斗分支前面，先把每日任务奖励领掉再收尾。激战期在战斗分支前先试自律：当天首战前自律是灰的、点了不会开面板，6s 超时后自然落到开始作战",
         "recognition": "OCR",
         "expected": [
             "应援"
         ],
         "next": [
             "未选择应援人形-闪耀星愿",
+            "闪耀星愿主页-闪耀星愿",
             "没有足够的星愿券",
+            "ShiningStarWish-Sweep-Try",
             "开始作战-闪耀星愿",
             "已完成作战-闪耀星愿"
+        ]
+    },
+    "闪耀星愿主页-闪耀星愿": {
+        "doc": "启航期主页：今日任务面板。启航期没有战斗可打，页面只有每日任务和「一键领取」；领完、页面上已经没有能打/能领的东西就正常收尾回主页，不能继续等战斗按钮等到超时。激战期如果同一页出现「开始作战」，仍会先走战斗分支",
+        "recognition": "OCR",
+        "expected": [
+            "今日任务"
+        ],
+        "next": [
+            "领取今日任务-闪耀星愿",
+            "开始作战-闪耀星愿",
+            "已完成作战-闪耀星愿",
+            "闪耀星愿任务结束"
+        ]
+    },
+    "领取今日任务-闪耀星愿": {
+        "doc": "每日任务面板右下角的「一键领取」。领取后游戏弹「获得道具/点击空白处关闭」，由公用节点关掉；关完回到主页节点重扫，领过之后「一键领取」消失、不会再命中。post_delay 给弹窗留出渲染时间，避免下一帧还读到面板上的按钮又点一次",
+        "recognition": "OCR",
+        "expected": [
+            "一键领取"
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]点击空白处关闭-通用",
+            "闪耀星愿主页-闪耀星愿"
         ]
     },
     "未选择应援人形-闪耀星愿": {
@@ -62,11 +91,145 @@
         ]
     },
     "没有足够的星愿券": {
+        "doc": "应援券用完（0/1）。用 roi 只框右下角消耗计数：BOSS 页 OCR 会把整段并成「消耗0/1」/「Expenditure 0/1」，所以 expected 用子串 0/1 而不是整串锚定；不加 roi 时主页每日任务的 100/100 也会被子串 0/1 误命中（2026-12-01 实测）。0/1 时再点自律/作战会弹星愿券购买框，所以本节点要排在两个按钮前面",
         "recognition": "OCR",
         "expected": [
             "0/1"
         ],
+        "roi": [
+            920,
+            596,
+            240,
+            42
+        ],
         "next": [
+            "已完成作战-闪耀星愿"
+        ]
+    },
+    "ShiningStarWish-Sweep-Try": {
+        "doc": "当天首场战斗前先试自律：首战前「自律」是灰的、点了不会有反应，这里点一下并等「自律准备」；面板没出来说明今天还没打，交给开始作战。0/1 时点自律会弹星愿券购买框，由 TicketShopCancel 取消后按已完成处理，不消耗崩坍晶条",
+        "recognition": "OCR",
+        "expected": [
+            "^自律$"
+        ],
+        "action": "Click",
+        "timeout": 6000,
+        "next": [
+            "ShiningStarWish-Sweep-Prepared",
+            "ShiningStarWish-Sweep-TicketShopCancel"
+        ],
+        "on_error": [
+            "开始作战-闪耀星愿"
+        ]
+    },
+    "ShiningStarWish-Sweep-TryAfterBattle": {
+        "doc": "当天首战后的第二遍自律：只扫剩余次数，不再作战。自律仍打不开（例如战斗失败）就直接去领奖收尾",
+        "recognition": "OCR",
+        "expected": [
+            "^自律$"
+        ],
+        "action": "Click",
+        "timeout": 6000,
+        "next": [
+            "ShiningStarWish-Sweep-Prepared",
+            "ShiningStarWish-Sweep-TicketShopCancel"
+        ],
+        "on_error": [
+            "已完成作战-闪耀星愿"
+        ]
+    },
+    "ShiningStarWish-Sweep-Prepared": {
+        "doc": "自律准备面板：先用标题确认面板真的打开，再设次数",
+        "recognition": "OCR",
+        "expected": [
+            "自律准备"
+        ],
+        "roi": [
+            240,
+            90,
+            800,
+            540
+        ],
+        "next": [
+            "ShiningStarWish-Sweep-SetMax"
+        ]
+    },
+    "ShiningStarWish-Sweep-SetMax": {
+        "doc": "自律准备右下角的「A」按钮把次数拉到当前星愿券上限（图标与语言无关，复用公用模板）",
+        "recognition": "TemplateMatch",
+        "template": [
+            "公用按钮组件/最大次数按钮.png"
+        ],
+        "green_mask": true,
+        "order_by": "Score",
+        "roi": [
+            260,
+            108,
+            760,
+            502
+        ],
+        "action": "Click",
+        "next": [
+            "ShiningStarWish-Sweep-Confirm"
+        ]
+    },
+    "ShiningStarWish-Sweep-Confirm": {
+        "doc": "确认自律。多倍自律要等结算弹窗，timeout 给到 200s；结算弹窗没出现时按已完成处理，避免任务卡死",
+        "recognition": "OCR",
+        "expected": [
+            "^确认$"
+        ],
+        "roi": [
+            260,
+            500,
+            760,
+            120
+        ],
+        "action": "Click",
+        "next": [
+            "ShiningStarWish-Sweep-Confirm",
+            "ShiningStarWish-Sweep-Result"
+        ]
+    },
+    "ShiningStarWish-Sweep-Result": {
+        "doc": "自律结算弹窗（本次挑战获取的星屑尘晶）只有「投票应援」按钮能关掉；点完等弹窗收干净，避免在弹窗上误点累计分数",
+        "recognition": "OCR",
+        "expected": [
+            "投票应援"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "next": [
+            "已完成作战-闪耀星愿"
+        ]
+    },
+    "ShiningStarWish-Sweep-TicketShopCancel": {
+        "doc": "0/1 时点自律/作战会弹「星愿券购买」：点取消退出并按当天已打完处理，绝不点确认消耗崩坍晶条",
+        "recognition": "OCR",
+        "expected": [
+            "^取消$"
+        ],
+        "roi": [
+            300,
+            495,
+            360,
+            120
+        ],
+        "action": "Click",
+        "next": [
+            "已完成作战-闪耀星愿"
+        ]
+    },
+    "ShiningStarWish-AfterBattle": {
+        "doc": "战斗结算后回到 BOSS 挑战页的锚点。用「应援人形」而不是「应援」：结算弹窗里的「投票应援」也含应援，会被误命中",
+        "recognition": "OCR",
+        "expected": [
+            "应援人形"
+        ],
+        "next": [
+            "ShiningStarWish-AfterBattle",
+            "没有足够的星愿券",
+            "ShiningStarWish-Sweep-TryAfterBattle",
             "已完成作战-闪耀星愿"
         ]
     },
@@ -129,6 +292,24 @@
             "活动/助力奖励.png"
         ],
         "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "助力奖励已打开-闪耀星愿",
+            "打开助力奖励-闪耀星愿"
+        ]
+    },
+    "助力奖励已打开-闪耀星愿": {
+        "doc": "助力奖励面板的门控：顶部标题「助力奖励」可见才算打开（roi 避开页面上「助力奖励10/10」那行）",
+        "recognition": "OCR",
+        "expected": [
+            "助力奖励"
+        ],
+        "roi": [
+            200,
+            40,
+            880,
+            220
+        ],
         "next": [
             "[JumpBack]一键领取-通用",
             "[JumpBack]点击空白处关闭-通用",
@@ -152,10 +333,13 @@
             "开始作战"
         ],
         "action": "Click",
+        "max_hit": 1,
+        "post_delay": 1000,
         "next": [
             "[JumpBack]通用战斗任务开始",
             "[JumpBack]投票应援-闪耀星愿",
-            "已进入闪耀星愿页面"
+            "ShiningStarWish-Sweep-TicketShopCancel",
+            "ShiningStarWish-AfterBattle"
         ]
     },
     "投票应援-闪耀星愿": {

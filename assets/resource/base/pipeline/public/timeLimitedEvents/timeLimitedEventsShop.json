@@ -22,7 +22,7 @@
         ]
     },
     "TimeLimitedEvents-Shop-Enter": {
-        "doc": "版本活动商店入口。识别到入口文字就点，最多点两次：进店加载慢时第二次点击可能落到商品上、弹出详情弹窗，由 Shop-Loop 先关掉。迁移到活动资源包的活动把 recognition 换成 Custom timeLimitedEvents_shop_entry，文案从活动 Info 取。",
+        "doc": "版本活动商店入口。识别到入口文字就点，最多点两次：进店加载慢时第二次点击可能落到商品上、弹出详情弹窗，由 Shop-Loop 先关掉。先选店再买，避免默认商店先买一轮、切页签时又重复选中同一个商店。迁移到活动资源包的活动把 recognition 换成 Custom timeLimitedEvents_shop_entry，文案从活动 Info 取。",
         "enabled": true,
         "recognition": "OCR",
         "expected": [
@@ -33,7 +33,7 @@
         "max_hit": 2,
         "next": [
             "TimeLimitedEvents-Shop-Enter",
-            "TimeLimitedEvents-Shop-Loop"
+            "TimeLimitedEvents-Shop-SwitchTab"
         ]
     },
     "TimeLimitedEvents-Shop-Loop": {
@@ -47,7 +47,7 @@
         ]
     },
     "TimeLimitedEvents-Shop-SelectItem": {
-        "doc": "点开列表第一件商品。商店按价值排序、售罄商品自动排到末尾；卡片里只有价格行是纯数字，售罄卡显示「已售罄」，所以用纯数字正则认价格行。",
+        "doc": "点开列表第一件商品。商店按价值排序、售罄商品自动排到末尾；卡片里只有价格行是纯数字，售罄卡显示「已售罄」。threshold 0.8 滤掉卡片图片里被误认成数字的噪声（约 0.4 分），真实价格行约 0.99。",
         "roi": [
             275,
             104,
@@ -56,6 +56,7 @@
         ],
         "recognition": "OCR",
         "expected": "^\\d+$",
+        "threshold": 0.8,
         "action": "Click",
         "target_offset": [
             0,

@@ -1,22 +1,25 @@
 {
-    "开始茶歇一刻任务": {
+    "CrewDeck-TeaTime-Start": {
+        "doc": "茶歇一刻子任务入口：已有饮用效果时跳过，否则走向饮品台",
         "max_hit": 1,
         "next": [
-            "[JumpBack]前往休憩大厅-茶歇一刻",
-            "已有饮用效果",
-            "已解锁茶歇一刻",
-            "返回活动层-活动层通用"
+            "[JumpBack]CrewDeck-TeaTime-GoToLounge",
+            "CrewDeck-TeaTime-DrinkEffectActive",
+            "CrewDeck-TeaTime-Unlocked",
+            "CrewDeck-ReturnToDeck"
         ]
     },
-    "前往休憩大厅-茶歇一刻": {
+    "CrewDeck-TeaTime-GoToLounge": {
+        "doc": "先传送到休憩大厅",
         "max_hit": 1,
         "next": [
-            "前往休憩大厅-活动层通用"
+            "CrewDeck-GoToLounge"
         ]
     },
-    "已有饮用效果": {
+    "CrewDeck-TeaTime-DrinkEffectActive": {
+        "doc": "左下角已有饮用效果图标，说明今天已经喝过",
         "recognition": "TemplateMatch",
-        "template": "活动层/左下角-饮用效果.png",
+        "template": "CrewDeck/BottomLeft-DrinkEffect.png",
         "green_mask": true,
         "roi": [
             12,
@@ -25,12 +28,13 @@
             94
         ]
     },
-    "已解锁茶歇一刻": {
+    "CrewDeck-TeaTime-Unlocked": {
+        "doc": "接近饮品台：茶杯图标可见或已识别到等级文字",
         "recognition": "Or",
         "any_of": [
             {
                 "recognition": "TemplateMatch",
-                "template": "活动层/茶歇一刻.png",
+                "template": "CrewDeck/TeaTime.png",
                 "roi": [
                     533,
                     131,
@@ -46,10 +50,11 @@
             }
         ],
         "next": [
-            "走上台阶-茶歇一刻"
+            "CrewDeck-TeaTime-ClimbStairs"
         ]
     },
-    "走上台阶-茶歇一刻": {
+    "CrewDeck-TeaTime-ClimbStairs": {
+        "doc": "按住台阶上移，把角色送到吧台层",
         "action": "Swipe",
         "begin": [
             190,
@@ -61,10 +66,11 @@
         ],
         "end_hold": 6500,
         "next": [
-            "走向茶歇一刻"
+            "CrewDeck-TeaTime-WalkToCounter"
         ]
     },
-    "走向茶歇一刻": {
+    "CrewDeck-TeaTime-WalkToCounter": {
+        "doc": "微调靠近吧台，直到出现「茶歇一刻」交互提示",
         "action": "Swipe",
         "begin": [
             190,
@@ -77,21 +83,23 @@
         "end_hold": 500,
         "max_hit": 30,
         "next": [
-            "进入茶歇一刻区域",
-            "走向茶歇一刻",
-            "返回活动层-活动层通用"
+            "CrewDeck-TeaTime-EnterArea",
+            "CrewDeck-TeaTime-WalkToCounter",
+            "CrewDeck-ReturnToDeck"
         ]
     },
-    "进入茶歇一刻区域": {
+    "CrewDeck-TeaTime-EnterArea": {
+        "doc": "点击吧台交互点进入点单页",
         "recognition": "OCR",
         "expected": "茶歇一刻",
         "action": "Click",
         "next": [
-            "进入茶歇一刻区域",
-            "确认进入茶歇一刻"
+            "CrewDeck-TeaTime-EnterArea",
+            "CrewDeck-TeaTime-ConfirmEnter"
         ]
     },
-    "确认进入茶歇一刻": {
+    "CrewDeck-TeaTime-ConfirmEnter": {
+        "doc": "确认点单页已打开（左侧出现饮品分类）",
         "recognition": "OCR",
         "expected": [
             "经典饮品",
@@ -99,23 +107,24 @@
         ],
         "post_wait_freezes": 1000,
         "next": [
-            "今日已饮用-茶歇一刻",
-            "选择饮品-茶歇一刻",
-            "滑动饮品列表-茶歇一刻",
-            "返回活动层-活动层通用"
+            "CrewDeck-TeaTime-AlreadyDrankToday",
+            "CrewDeck-TeaTime-SelectDrink",
+            "CrewDeck-TeaTime-ScrollDrinkList",
+            "CrewDeck-ReturnToDeck"
         ]
     },
-    "今日已饮用-茶歇一刻": {
+    "CrewDeck-TeaTime-AlreadyDrankToday": {
+        "doc": "点单页显示「今日已饮用」",
         "recognition": "OCR",
         "expected": "今日已饮用",
         "next": [
-            "返回活动层-活动层通用"
+            "CrewDeck-ReturnToDeck"
         ]
     },
-    "选择饮品-茶歇一刻": {
+    "CrewDeck-TeaTime-SelectDrink": {
         "doc": "roi只覆盖左侧饮品卡牌区，避开右侧动态背景和底部居中的收藏星标按钮",
         "recognition": "TemplateMatch",
-        "template": "活动层/茶歇一刻-星标.png",
+        "template": "CrewDeck/TeaTime-Star.png",
         "roi": [
             30,
             75,
@@ -126,10 +135,10 @@
         "order_by": "Score",
         "post_wait_freezes": 1000,
         "next": [
-            "制作饮品-茶歇一刻"
+            "CrewDeck-TeaTime-MakeDrink"
         ]
     },
-    "滑动饮品列表-茶歇一刻": {
+    "CrewDeck-TeaTime-ScrollDrinkList": {
         "doc": "星标不在当前屏时下滑查找；roi避开右侧动态背景，画面不再变化即到底",
         "recognition": "Custom",
         "custom_recognition": "scroll_end",
@@ -166,21 +175,23 @@
         },
         "max_hit": 24,
         "next": [
-            "选择饮品-茶歇一刻",
-            "滑动饮品列表-茶歇一刻",
-            "返回活动层-活动层通用"
+            "CrewDeck-TeaTime-SelectDrink",
+            "CrewDeck-TeaTime-ScrollDrinkList",
+            "CrewDeck-ReturnToDeck"
         ]
     },
-    "制作饮品-茶歇一刻": {
+    "CrewDeck-TeaTime-MakeDrink": {
+        "doc": "点「制作」开始制作饮品",
         "recognition": "OCR",
         "expected": "^制作$",
         "action": "Click",
         "post_wait_freezes": 1000,
         "next": [
-            "确认制作-茶歇一刻"
+            "CrewDeck-TeaTime-ConfirmMake"
         ]
     },
-    "确认制作-茶歇一刻": {
+    "CrewDeck-TeaTime-ConfirmMake": {
+        "doc": "制作确认框的「确认」；取最下方一个，避开页面其他确认按钮",
         "recognition": "OCR",
         "expected": "确认",
         "order_by": "Vertical",
@@ -188,11 +199,12 @@
         "action": "Click",
         "post_wait_freezes": 1000,
         "next": [
-            "确认结果-茶歇一刻",
-            "跳过动画-茶歇一刻"
+            "CrewDeck-TeaTime-ConfirmResult",
+            "CrewDeck-TeaTime-SkipAnimation"
         ]
     },
-    "跳过动画-茶歇一刻": {
+    "CrewDeck-TeaTime-SkipAnimation": {
+        "doc": "跳过制作动画",
         "recognition": "OCR",
         "expected": [
             "跳过动画",
@@ -201,11 +213,12 @@
         "action": "Click",
         "post_wait_freezes": 1000,
         "next": [
-            "确认结果-茶歇一刻",
-            "跳过动画-茶歇一刻"
+            "CrewDeck-TeaTime-ConfirmResult",
+            "CrewDeck-TeaTime-SkipAnimation"
         ]
     },
-    "确认结果-茶歇一刻": {
+    "CrewDeck-TeaTime-ConfirmResult": {
+        "doc": "制作结果弹窗的「确认」",
         "recognition": "OCR",
         "expected": "确认",
         "action": "Click",
@@ -219,8 +232,8 @@
             ]
         },
         "next": [
-            "确认结果-茶歇一刻",
-            "返回活动层-活动层通用"
+            "CrewDeck-TeaTime-ConfirmResult",
+            "CrewDeck-ReturnToDeck"
         ]
     }
 }

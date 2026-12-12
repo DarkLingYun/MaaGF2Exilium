@@ -116,7 +116,7 @@
             650
         ],
         "action": "Click",
-        "max_hit": 3,
+        "post_wait_freezes": 800,
         "next": [
             "WishlistPurchase-VerifyFurnitureShop",
             "WishlistPurchase-OpenFurnitureShop"
@@ -156,7 +156,7 @@
             650
         ],
         "action": "Click",
-        "max_hit": 3,
+        "post_wait_freezes": 800,
         "next": [
             "WishlistPurchase-VerifyPlatoonShop",
             "WishlistPurchase-OpenPlatoonShop"
@@ -196,7 +196,7 @@
             650
         ],
         "action": "Click",
-        "max_hit": 3,
+        "post_wait_freezes": 800,
         "next": [
             "WishlistPurchase-VerifyDispatchShop",
             "WishlistPurchase-OpenDispatchShop"
@@ -236,7 +236,7 @@
             650
         ],
         "action": "Click",
-        "max_hit": 3,
+        "post_wait_freezes": 800,
         "next": [
             "WishlistPurchase-VerifyBattlelogTrading",
             "WishlistPurchase-OpenBattlelogTrading"
@@ -276,7 +276,7 @@
             650
         ],
         "action": "Click",
-        "max_hit": 3,
+        "post_wait_freezes": 800,
         "next": [
             "WishlistPurchase-VerifyNeuralIntegration",
             "WishlistPurchase-OpenNeuralIntegration"
@@ -321,7 +321,7 @@
             1
         ],
         "post_wait_freezes": {
-            "time": 300,
+            "time": 800,
             "target": [
                 0,
                 60,
@@ -344,7 +344,7 @@
             650
         ],
         "action": "Click",
-        "max_hit": 3,
+        "post_wait_freezes": 800,
         "next": [
             "WishlistPurchase-VerifyGrowth",
             "WishlistPurchase-OpenGrowth"

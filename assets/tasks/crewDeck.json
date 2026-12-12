@@ -3,7 +3,7 @@
     {
       "name": "活动层",
       "label": "$活动层",
-      "entry": "开始活动层任务",
+      "entry": "CrewDeck-Start",
       "option": [
         "美味烹调",
         "茶歇一刻",
@@ -25,7 +25,7 @@
             "允许铲除重种"
           ],
           "pipeline_override": {
-            "Planting-Start": {
+            "CrewDeck-Plant-Start": {
               "enabled": true
             }
           }
@@ -33,7 +33,7 @@
         {
           "name": "No",
           "pipeline_override": {
-            "Planting-Start": {
+            "CrewDeck-Plant-Start": {
               "enabled": false
             }
           }
@@ -47,19 +47,19 @@
           "name": "TricoloredPansy",
           "label": "$三色堇",
           "pipeline_override": {
-            "Planting-SelectSeed": {
+            "CrewDeck-Plant-SelectSeed": {
               "expected": [
                 "^三色堇$",
                 "^Tricolored Pansy$"
               ]
             },
-            "Planting-FlowerSame": {
+            "CrewDeck-Plant-FlowerSame": {
               "expected": [
                 "^三色堇$",
                 "^Tricolored Pansy$"
               ]
             },
-            "Planting-FlowerDiffers": {
+            "CrewDeck-Plant-FlowerDiffers": {
               "expected": [
                 "^三色堇$",
                 "^Tricolored Pansy$"
@@ -71,19 +71,19 @@
           "name": "CobaltBeauty",
           "label": "$幽蓝美人",
           "pipeline_override": {
-            "Planting-SelectSeed": {
+            "CrewDeck-Plant-SelectSeed": {
               "expected": [
                 "^幽蓝美人$",
                 "^Cobalt Beauty$"
               ]
             },
-            "Planting-FlowerSame": {
+            "CrewDeck-Plant-FlowerSame": {
               "expected": [
                 "^幽蓝美人$",
                 "^Cobalt Beauty$"
               ]
             },
-            "Planting-FlowerDiffers": {
+            "CrewDeck-Plant-FlowerDiffers": {
               "expected": [
                 "^幽蓝美人$",
                 "^Cobalt Beauty$"
@@ -95,19 +95,19 @@
           "name": "Hydrangea",
           "label": "$紫阳花",
           "pipeline_override": {
-            "Planting-SelectSeed": {
+            "CrewDeck-Plant-SelectSeed": {
               "expected": [
                 "^紫阳花$",
                 "^Hydrangea$"
               ]
             },
-            "Planting-FlowerSame": {
+            "CrewDeck-Plant-FlowerSame": {
               "expected": [
                 "^紫阳花$",
                 "^Hydrangea$"
               ]
             },
-            "Planting-FlowerDiffers": {
+            "CrewDeck-Plant-FlowerDiffers": {
               "expected": [
                 "^紫阳花$",
                 "^Hydrangea$"
@@ -119,19 +119,19 @@
           "name": "Tomato",
           "label": "$番茄",
           "pipeline_override": {
-            "Planting-SelectSeed": {
+            "CrewDeck-Plant-SelectSeed": {
               "expected": [
                 "^番茄$",
                 "^Tomato$"
               ]
             },
-            "Planting-FlowerSame": {
+            "CrewDeck-Plant-FlowerSame": {
               "expected": [
                 "^番茄$",
                 "^Tomato$"
               ]
             },
-            "Planting-FlowerDiffers": {
+            "CrewDeck-Plant-FlowerDiffers": {
               "expected": [
                 "^番茄$",
                 "^Tomato$"
@@ -149,7 +149,7 @@
         {
           "name": "Yes",
           "pipeline_override": {
-            "Planting-Replant": {
+            "CrewDeck-Plant-Replant": {
               "enabled": true
             }
           }
@@ -157,7 +157,7 @@
         {
           "name": "No",
           "pipeline_override": {
-            "Planting-Replant": {
+            "CrewDeck-Plant-Replant": {
               "enabled": false
             }
           }
@@ -171,7 +171,7 @@
         {
           "name": "Yes",
           "pipeline_override": {
-            "开始逸趣导算任务": {
+            "CrewDeck-RecreationPoint-Start": {
               "enabled": true
             }
           }
@@ -179,7 +179,7 @@
         {
           "name": "No",
           "pipeline_override": {
-            "开始逸趣导算任务": {
+            "CrewDeck-RecreationPoint-Start": {
               "enabled": false
             }
           }
@@ -193,8 +193,8 @@
           "name": "星标饮品",
           "label": "$星标饮品",
           "pipeline_override": {
-            "选择饮品-茶歇一刻": {
-              "template": "活动层/茶歇一刻-星标.png"
+            "CrewDeck-TeaTime-SelectDrink": {
+              "template": "CrewDeck/TeaTime-Star.png"
             }
           }
         }
@@ -210,7 +210,7 @@
             "饮品加成"
           ],
           "pipeline_override": {
-            "开始茶歇一刻任务": {
+            "CrewDeck-TeaTime-Start": {
               "enabled": true
             }
           }
@@ -218,7 +218,7 @@
         {
           "name": "No",
           "pipeline_override": {
-            "开始茶歇一刻任务": {
+            "CrewDeck-TeaTime-Start": {
               "enabled": false
             }
           }
@@ -232,7 +232,7 @@
         {
           "name": "Yes",
           "pipeline_override": {
-            "开始美味烹调任务": {
+            "CrewDeck-DeliciousCuisine-Start": {
               "enabled": true
             }
           }
@@ -240,7 +240,7 @@
         {
           "name": "No",
           "pipeline_override": {
-            "开始美味烹调任务": {
+            "CrewDeck-DeliciousCuisine-Start": {
               "enabled": false
             }
           }

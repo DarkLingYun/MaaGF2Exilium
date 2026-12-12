@@ -1,31 +1,32 @@
 {
-    "开始逸趣导算任务": {
+    "CrewDeck-RecreationPoint-Start": {
+        "doc": "逸趣导算子任务入口：打开面板并领取进度奖励",
         "max_hit": 1,
         "next": [
-            "进入逸趣导算页面"
+            "CrewDeck-RecreationPoint-Enter"
         ]
     },
-    "进入逸趣导算页面": {
+    "CrewDeck-RecreationPoint-Enter": {
         "doc": "确保逸趣导算面板已打开",
         "next": [
-            "已进入逸趣导算页面",
-            "RecreationPoint-OpenPanel"
+            "CrewDeck-RecreationPoint-Opened",
+            "CrewDeck-RecreationPoint-OpenPanel"
         ]
     },
-    "RecreationPoint-OpenPanel": {
+    "CrewDeck-RecreationPoint-OpenPanel": {
         "doc": "点击活动层里的「逸趣导算」进入面板",
         "recognition": "TemplateMatch",
-        "template": "活动层/逸趣导算.png",
+        "template": "CrewDeck/RecreationPoint.png",
         "green_mask": true,
         "order_by": "Score",
         "action": "Click",
         "post_wait_freezes": 1000,
         "next": [
-            "已进入逸趣导算页面",
-            "RecreationPoint-OpenPanel"
+            "CrewDeck-RecreationPoint-Opened",
+            "CrewDeck-RecreationPoint-OpenPanel"
         ]
     },
-    "已进入逸趣导算页面": {
+    "CrewDeck-RecreationPoint-Opened": {
         "doc": "逸趣导算面板已打开：任一个页签标题可见即可（面板会记住上次所在的页签）",
         "recognition": "OCR",
         "expected": [
@@ -34,10 +35,10 @@
             "栽培"
         ],
         "next": [
-            "RecreationPoint-SelectEventsTab"
+            "CrewDeck-RecreationPoint-SelectEventsTab"
         ]
     },
-    "RecreationPoint-SelectEventsTab": {
+    "CrewDeck-RecreationPoint-SelectEventsTab": {
         "doc": "点击逸趣导算面板顶部的「逸趣事件」页签",
         "recognition": "OCR",
         "expected": [
@@ -52,11 +53,11 @@
         "action": "Click",
         "post_wait_freezes": 800,
         "next": [
-            "RecreationPoint-ConfirmEventsTab",
-            "RecreationPoint-SelectEventsTab"
+            "CrewDeck-RecreationPoint-ConfirmEventsTab",
+            "CrewDeck-RecreationPoint-SelectEventsTab"
         ]
     },
-    "RecreationPoint-ConfirmEventsTab": {
+    "CrewDeck-RecreationPoint-ConfirmEventsTab": {
         "doc": "确认逸趣事件页签已打开（左侧进度卡或右侧事件列表标题）",
         "recognition": "OCR",
         "expected": [
@@ -64,19 +65,20 @@
             "逸趣导算进度"
         ],
         "next": [
-            "领取逸趣导算奖励",
-            "返回活动层-活动层通用"
+            "CrewDeck-RecreationPoint-ClaimReward",
+            "CrewDeck-ReturnToDeck"
         ]
     },
-    "领取逸趣导算奖励": {
+    "CrewDeck-RecreationPoint-ClaimReward": {
+        "doc": "点击逸趣导算进度奖励的「一键领取」",
         "recognition": "OCR",
         "expected": "一键领取",
         "action": "Click",
         "post_wait_freezes": 1000,
         "next": [
-            "领取逸趣导算奖励",
+            "CrewDeck-RecreationPoint-ClaimReward",
             "[JumpBack]点击空白处关闭-通用",
-            "返回活动层-活动层通用"
+            "CrewDeck-ReturnToDeck"
         ]
     }
 }

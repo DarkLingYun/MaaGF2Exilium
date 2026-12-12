@@ -8,11 +8,11 @@
                 60,
                 64
             ],
-            "badge_threshold": 0.8
+            "badge_threshold": 0.7
         }
     },
     "TimeLimitedEvents-StageProgress-AllStagesCleared": {
-        "doc": "关卡地图左下角的收集奖励盒显示「章节奖励已全部领取」：这个模式已全部通关、没有可推的关卡了。可领取不在这里判：主循环把领奖节点排在选关/翻页之后，推不动了自然落到领奖。",
+        "doc": "关卡地图左下角的收集奖励盒显示「章节奖励已全部领取」：这个模式已全部通关、没有可推的关卡了。可领取不在这里判，由 ClaimAvailable 的红点决定。",
         "recognition": "OCR",
         "expected": [
             "已全部领取"
@@ -74,7 +74,8 @@
             "TimeLimitedEvents-StageProgress-AllStagesCleared",
             "[JumpBack]TimeLimitedEvents-StageProgress-StorySelect",
             "[JumpBack]TimeLimitedEvents-StageProgress-StoryScroll",
-            "TimeLimitedEvents-StageProgress-StoryClaim"
+            "TimeLimitedEvents-StageProgress-ClaimAvailable",
+            "TimeLimitedEvents-Page-Return"
         ]
     },
     "TimeLimitedEvents-StageProgress-StoryStuck": {
@@ -155,42 +156,49 @@
             ]
         }
     },
-    "TimeLimitedEvents-StageProgress-StoryClaim": {
-        "doc": "点左下角的收集奖励盒子打开领奖面板。奖励不可领时面板里没有可点的，由 ClaimLoop 的收尾节点兜住，所以本节点不自己判断「可领取」。识别点是地图标题：战斗结束回地图有一段过场，过场里点不动按钮，看不到标题就不点。",
-        "recognition": "OCR",
-        "expected": [
-            "^活动剧情$",
-            "^剧情模式$"
+    "TimeLimitedEvents-StageProgress-ClaimAvailable": {
+        "doc": "收集奖励盒数字右上角的红点：出现表示至少有一档可领取。roi 只框红点（同屏的页签/关卡也有红点，靠 roi 排除）；threshold 0.8 来自多张实机截图，红点约 0.92。max_hit 4：自动模式每轮由 autoRegistry.gates 清零。",
+        "recognition": "TemplateMatch",
+        "template": [
+            "公用按钮组件/提醒.png"
         ],
         "roi": [
-            500,
-            45,
-            300,
-            45
+            170,
+            605,
+            50,
+            50
         ],
-        "action": "Click",
-        "target": [
-            110,
-            630
-        ],
+        "threshold": 0.8,
+        "green_mask": true,
+        "order_by": "Score",
+        "max_hit": 4,
         "next": [
-            "TimeLimitedEvents-StageProgress-StoryClaimTab",
-            "TimeLimitedEvents-StageProgress-BackToActivity"
+            "TimeLimitedEvents-StageProgress-OpenClaimPanel",
+            "TimeLimitedEvents-Page-Return"
         ]
     },
-    "TimeLimitedEvents-StageProgress-StoryClaimTab": {
-        "doc": "切到收集奖励面板的「剧情」页（英雄难度页拿不到这次的进度）。识别到「剧情」页签才算面板真的打开",
-        "recognition": "OCR",
-        "expected": "^剧情$",
-        "roi": [
-            160,
-            300,
-            250,
-            90
-        ],
+    "TimeLimitedEvents-StageProgress-OpenClaimPanel": {
+        "doc": "点左下角的收集奖励盒子打开领奖面板；剧情/物资共用同一面板，不切页签。action 必须显式写 Click（引擎默认 DoNothing）；节点无识别框，整屏等待会被地图动画拖住，target 显式指面板区域。",
         "action": "Click",
+        "target": "TimeLimitedEvents-StageProgress-ClaimAvailable",
+        "target_offset": [
+            -48,
+            11,
+            0,
+            0
+        ],
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                200,
+                150,
+                1080,
+                480
+            ]
+        },
         "next": [
-            "TimeLimitedEvents-StageProgress-ClaimLoop"
+            "TimeLimitedEvents-StageProgress-WaitClaimPage",
+            "TimeLimitedEvents-StageProgress-OpenClaimPanel"
         ]
     },
     "TimeLimitedEvents-StageProgress-MaterialScrollStart": {
@@ -241,7 +249,8 @@
             "TimeLimitedEvents-StageProgress-MaterialStuck",
             "[JumpBack]TimeLimitedEvents-StageProgress-MaterialSelect",
             "[JumpBack]TimeLimitedEvents-StageProgress-MaterialScroll",
-            "TimeLimitedEvents-StageProgress-MaterialClaim"
+            "TimeLimitedEvents-StageProgress-ClaimAvailable",
+            "TimeLimitedEvents-Page-Return"
         ]
     },
     "TimeLimitedEvents-StageProgress-MaterialNoTicket": {
@@ -255,7 +264,8 @@
             50
         ],
         "next": [
-            "TimeLimitedEvents-StageProgress-MaterialClaim"
+            "TimeLimitedEvents-StageProgress-ClaimAvailable",
+            "TimeLimitedEvents-Page-Return"
         ]
     },
     "TimeLimitedEvents-StageProgress-MaterialStuck": {
@@ -276,7 +286,8 @@
             "Node.Recognition.Succeeded": "<span style=\"color: red;\">版本活动推图：有物资关卡多次尝试仍未通关（可能战斗失败或票券不足），已跳过物资推图</span>"
         },
         "next": [
-            "TimeLimitedEvents-StageProgress-MaterialClaim"
+            "TimeLimitedEvents-StageProgress-ClaimAvailable",
+            "TimeLimitedEvents-Page-Return"
         ]
     },
     "TimeLimitedEvents-StageProgress-MaterialSelect": {
@@ -334,26 +345,6 @@
                 380
             ]
         }
-    },
-    "TimeLimitedEvents-StageProgress-MaterialClaim": {
-        "doc": "点左下角收集奖励盒子打开领奖面板。奖励不可领时面板里没有可点的，由 ClaimLoop 的收尾节点兜住，所以本节点不自己判断「可领取」。",
-        "recognition": "OCR",
-        "expected": "^物资模式$",
-        "roi": [
-            500,
-            45,
-            300,
-            45
-        ],
-        "action": "Click",
-        "target": [
-            110,
-            630
-        ],
-        "next": [
-            "TimeLimitedEvents-StageProgress-ClaimLoop",
-            "TimeLimitedEvents-StageProgress-BackToActivity"
-        ]
     },
     "TimeLimitedEvents-StageProgress-Challenge": {
         "doc": "关卡面板上的「挑战」：战斗关，直接走通用战斗节点",
@@ -519,8 +510,8 @@
         ],
         "post_delay": 800
     },
-    "TimeLimitedEvents-StageProgress-ClaimLoop": {
-        "doc": "收集奖励面板：反复领奖、关掉获得道具弹窗，全领完关面板再返回活动主页",
+    "TimeLimitedEvents-StageProgress-WaitClaimPage": {
+        "doc": "领奖面板标题「收集数」：面板打开动画结束后才扫得到。",
         "recognition": "OCR",
         "expected": [
             "^收集数$"
@@ -532,6 +523,12 @@
             140
         ],
         "next": [
+            "TimeLimitedEvents-StageProgress-ClaimLoop"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ClaimLoop": {
+        "doc": "收集奖励面板的领奖循环：领奖、关获得道具弹窗。面板入口已由 WaitClaimPage 确认，本节点不再重复识别。",
+        "next": [
             "[JumpBack]点击空白处关闭-通用",
             "[JumpBack]TimeLimitedEvents-StageProgress-ClaimButton",
             "[JumpBack]clickCloseWindowButton",
@@ -541,7 +538,7 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-ClaimButton": {
-        "doc": "面板里的「领取」，每个档位一条，领完自然不命中",
+        "doc": "面板里的「领取」，每个档位一条，领完自然不命中。点击后弹出全屏「获得道具」窗；等待目标必须写成弹窗底部提示区，不能用默认的「领取」框——它会被弹窗先盖住，提示还没渲染就提前返回。",
         "recognition": "OCR",
         "expected": "^领取$",
         "roi": [
@@ -552,7 +549,15 @@
         ],
         "action": "Click",
         "max_hit": 12,
-        "post_wait_freezes": 400
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                520,
+                600,
+                260,
+                90
+            ]
+        }
     },
     "TimeLimitedEvents-StageProgress-BackToActivity": {
         "doc": "还在关卡地图（标题是活动剧情/剧情模式/物资模式）时的返回判定，点击交给公用 clickBackButton（模板匹配定位，不写死坐标）。ActivityPage 必须排在本节点前面：[JumpBack] 返回后列表从头重扫，先点返回箭头会从展开的活动主页再退一层到游戏大厅，两个识别都失败会把任务判超时。",
@@ -575,13 +580,98 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-Story": {
-        "doc": "剧情推图的起点（调用前已站在剧情关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。",
+        "doc": "剧情推图的起点（调用前已站在剧情关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。英雄难度会降低自动战斗通关率，通关标记也和普通难度不同。",
         "next": [
             "TimeLimitedEvents-Page-Activity",
             "TimeLimitedEvents-StageProgress-AllStagesCleared",
+            "[JumpBack]TimeLimitedEvents-StageProgress-HeroDifficultyOpen",
             "[JumpBack]TimeLimitedEvents-StageProgress-StoryScrollStart",
             "TimeLimitedEvents-StageProgress-StoryLoop"
         ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
+        "doc": "剧情关卡地图右下角的「英雄难度」入口。max_hit 1：从 [JumpBack] 回来后不重复打开。",
+        "recognition": "OCR",
+        "expected": [
+            "^英雄难度$"
+        ],
+        "roi": [
+            720,
+            640,
+            200,
+            55
+        ],
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-StageProgress-HeroDifficultyOn",
+            "TimeLimitedEvents-StageProgress-HeroDifficultyOff",
+            "TimeLimitedEvents-StageProgress-HeroDifficultyDone"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
+        "doc": "英雄难度弹窗右下角显示「开启中」",
+        "recognition": "OCR",
+        "expected": [
+            "^开启中$"
+        ],
+        "roi": [
+            988,
+            600,
+            105,
+            45
+        ],
+        "next": [
+            "TimeLimitedEvents-StageProgress-HeroDifficultySwitch"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultySwitch": {
+        "doc": "开关在「开启中」状态文字右侧；roi 复用状态框再向右偏移。",
+        "roi": "TimeLimitedEvents-StageProgress-HeroDifficultyOn",
+        "roi_offset": [
+            64,
+            0,
+            0,
+            0
+        ],
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "next": [
+            "TimeLimitedEvents-StageProgress-HeroDifficultyOff",
+            "TimeLimitedEvents-StageProgress-HeroDifficultyStuck"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOff": {
+        "doc": "英雄难度弹窗右下角显示「未开启」：关闭按钮在弹窗右上角。",
+        "recognition": "OCR",
+        "expected": [
+            "^未开启$"
+        ],
+        "roi": [
+            988,
+            600,
+            105,
+            45
+        ],
+        "target": [
+            1167,
+            96
+        ],
+        "next": [
+            "[JumpBack]clickCloseWindowButton",
+            "TimeLimitedEvents-StageProgress-HeroDifficultyDone"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyDone": {
+        "doc": "英雄难度入口/弹窗处理的命中收尾。"
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyStuck": {
+        "doc": "英雄难度开关点击后状态没有变成「未开启」：开着会降低自动战斗通关率。",
+        "action": "StopTask",
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">版本活动推图：英雄难度开关无法关闭，任务终止，请手动关闭后再运行</span>"
+        }
     },
     "TimeLimitedEvents-StageProgress-Material": {
         "doc": "物资推图的起点（调用前已站在物资关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。",

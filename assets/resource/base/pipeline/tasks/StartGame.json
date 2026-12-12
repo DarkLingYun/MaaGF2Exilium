@@ -10,7 +10,7 @@
             "[JumpBack]clickBackButton",
             "[JumpBack]点击空白处关闭-通用",
             "[JumpBack]指挥官等级提升-通用",
-            "[JumpBack]退出活动层-活动层通用",
+            "[JumpBack]CrewDeck-Exit",
             "StartGame_HomePage_Check",
             "[JumpBack]StartGame_loadingSource",
             "[JumpBack]StartGame_retryLogin",

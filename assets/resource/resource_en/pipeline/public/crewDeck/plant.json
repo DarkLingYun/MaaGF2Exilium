@@ -1,0 +1,20 @@
+{
+    "CrewDeck-Plant-CollectReady": {
+        "doc": "Growth stage shows Can pick: enter the cultivation page to collect the flower",
+        "expected": [
+            "Can pick"
+        ]
+    },
+    "CrewDeck-Plant-ProceedToCollect": {
+        "doc": "Tap Proceed at the bottom right of the Plant tab to enter the cultivation page and collect",
+        "expected": [
+            "^Proceed$"
+        ]
+    },
+    "CrewDeck-Plant-Collect": {
+        "doc": "Tap Collect at the bottom right of the cultivation page",
+        "expected": [
+            "^Collect$"
+        ]
+    }
+}

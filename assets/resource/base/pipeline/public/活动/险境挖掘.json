@@ -102,9 +102,12 @@
         "doc": "关闭线索收集页面",
         "recognition": "TemplateMatch",
         "template": [
+            "公用按钮组件/关闭按钮_格琳喵喵封物资窗口.png",
             "公用按钮组件/关闭按钮_gray.png",
             "公用按钮组件/关闭按钮_black.png"
         ],
+        "green_mask": true,
+        "order_by": "Score",
         "action": "Click",
         "next": [
             "closeClueCollectionPage",

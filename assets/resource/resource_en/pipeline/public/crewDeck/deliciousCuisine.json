@@ -1,0 +1,40 @@
+{
+    "CrewDeck-DeliciousCuisine-EnterArea": {
+        "doc": "EN override: same as base, but check CrewDeck-DeliciousCuisine-StandardDishSelected (Standard Dishes tab already open) BEFORE the tab click, because the EN CrewDeck-DeliciousCuisine-SelectStandardDish below matches on any cooking tab and would otherwise loop.",
+        "expected": "Delicious Cuisine",
+        "next": [
+            "CrewDeck-DeliciousCuisine-EnterArea",
+            "CrewDeck-DeliciousCuisine-StandardDishSelected",
+            "[JumpBack]CrewDeck-DeliciousCuisine-SelectStandardDish"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-SelectStandardDish": {
+        "doc": "EN override: the zh unselected-tab icon (DeliciousCuisine-StandardDishes.png) doesn't match the EN client (~0.56). The cooking screen reopens on whichever tab was used last (Experimental Cooking / Culinary Creations / Standard Dishes), so detect any of them by text and tap the Standard Dishes tab (3rd icon on the left). CrewDeck-DeliciousCuisine-StandardDishSelected (selected-tab icon) matches the EN client as-is. Coords in 1280x720 reference.",
+        "recognition": "OCR",
+        "expected": [
+            "Select Dish",
+            "Experimental Cooking"
+        ],
+        "roi": [
+            140,
+            35,
+            600,
+            105
+        ],
+        "action": "Click",
+        "target": [
+            50,
+            287,
+            55,
+            87
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-SkipAnimation": {
+        "doc": "EN override: skip the cooking cutscene. zh OCR can't read the white 'Skip' button, so template-match it (image cropped from the EN client) and click. roi = top-right corner.",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/Skip_en.png",
+        "threshold": 0.6,
+        "roi": [1070, 6, 210, 58],
+        "action": "Click"
+    }
+}

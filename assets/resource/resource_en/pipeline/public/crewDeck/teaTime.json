@@ -1,0 +1,8 @@
+{
+    "CrewDeck-TeaTime-AlreadyDrankToday": {
+        "doc": "Tea Time already drunk today: the order button reads Drunk today",
+        "expected": [
+            "Drunk today"
+        ]
+    }
+}
