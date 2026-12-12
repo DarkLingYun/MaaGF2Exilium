@@ -66,6 +66,7 @@
             ]
         },
         "action": "Click",
+        "post_wait_freezes": 200,
         "next": [
             "TimeLimitedEvents-Sweep-NoTickets",
             "TimeLimitedEvents-Sweep-ClickButton",
