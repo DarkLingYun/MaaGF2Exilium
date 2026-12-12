@@ -125,6 +125,7 @@
             "^收获$"
         ],
         "action": "Click",
+        "post_wait_freezes": 1000,
         "next": [
             "[JumpBack]点击空白处关闭-通用",
             "CrewDeck-Plant-OpenRecreationPoint"
