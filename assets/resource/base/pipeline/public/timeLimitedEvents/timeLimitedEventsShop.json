@@ -2,6 +2,7 @@
     "TimeLimitedEvents-Shop": {
         "doc": "商店兑换段的闸门：入口认不到（或选项里禁用）时落到 Done，保证子链不以未命中结束。max_hit 让每轮活动只进店一次；进店前清页签队列，避免自动模式一期接一期时沿用上一期的页签框。",
         "max_hit": 1,
+        "enabled": true,
         "next": [
             "TimeLimitedEvents-Shop-ResetTabs"
         ]
@@ -17,13 +18,11 @@
             ]
         },
         "next": [
-            "TimeLimitedEvents-Shop-Enter",
-            "TimeLimitedEvents-Shop-Done"
+            "TimeLimitedEvents-Shop-Enter"
         ]
     },
     "TimeLimitedEvents-Shop-Enter": {
         "doc": "版本活动商店入口。识别到入口文字就点，最多点两次：进店加载慢时第二次点击可能落到商品上、弹出详情弹窗，由 Shop-Loop 先关掉。先选店再买，避免默认商店先买一轮、切页签时又重复选中同一个商店。迁移到活动资源包的活动把 recognition 换成 Custom timeLimitedEvents_shop_entry，文案从活动 Info 取。",
-        "enabled": true,
         "recognition": "OCR",
         "expected": [
             "人形互助站"

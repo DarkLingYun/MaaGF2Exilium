@@ -25,7 +25,7 @@
                         "无限池商品"
                     ],
                     "pipeline_override": {
-                        "TimeLimitedEvents-Shop-Enter": {
+                        "TimeLimitedEvents-Shop": {
                             "enabled": true
                         }
                     }
@@ -33,7 +33,7 @@
                 {
                     "name": "No",
                     "pipeline_override": {
-                        "TimeLimitedEvents-Shop-Enter": {
+                        "TimeLimitedEvents-Shop": {
                             "enabled": false
                         }
                     }
