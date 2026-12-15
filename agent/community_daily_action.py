@@ -43,6 +43,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import common.pi_common as utils
 from maa.agent.agent_server import AgentServer
 from maa.context import Context
 from maa.custom_action import CustomAction
@@ -87,9 +88,32 @@ def secret_path() -> Path:
     return project_root() / "config" / "secret.json"
 
 
-def log(message: str) -> None:
-    """agent 的 stdout 会被 GUI 捕获显示，因此直接用 print。"""
-    print(message, flush=True)
+LOG = "社区"
+
+
+def summarize(body: str) -> str:
+    """接口响应 -> 一行摘要。
+
+    原始响应带着整段话题正文、头像 URL 等字段，逐条打印会把日志刷屏，
+    这里只保留判断成败需要的部分：Code / Message，以及话题相关的标题与作者。
+    """
+    try:
+        data = json.loads(body)
+    except (TypeError, ValueError):
+        return body.strip().replace("\n", " ")[:120]
+    if not isinstance(data, dict):
+        return str(data)[:120]
+
+    parts = [f"Code={data.get('Code')}"]
+    if data.get("Message"):
+        parts.append(str(data["Message"]))
+    payload = data.get("data")
+    if isinstance(payload, dict):
+        if payload.get("title"):
+            parts.append(f"《{payload['title']}》")
+        if payload.get("user_nick_name"):
+            parts.append(str(payload["user_nick_name"]))
+    return " ".join(parts)
 
 
 # --------------------------------------------------------------------------
@@ -140,8 +164,8 @@ def login(payload: dict) -> str:
     return token
 
 
-def exchange_item(exchange_id: int, token: str) -> None:
-    """兑换物品。失败只记日志不中断，与 C# 一致。"""
+def exchange_item(exchange_id: int, token: str) -> bool:
+    """兑换物品。失败只记日志不中断，与 C# 一致。返回本次是否兑换成功。"""
     try:
         body = request(
             "POST",
@@ -149,9 +173,11 @@ def exchange_item(exchange_id: int, token: str) -> None:
             token=token,
             payload={"exchange_id": exchange_id},
         )
-        log(f"物品兑换: {body}")
+        utils.debug(LOG, f"兑换 {exchange_id}: {summarize(body)}")
+        return True
     except Exception as exc:  # 与 C# 的 catch (Exception) 对齐
-        log(f"社区每日操作: 兑换失败, {exc}")
+        utils.log(LOG, f"兑换 {exchange_id} 失败: {exc}")
+        return False
 
 
 def sign_in(token: str) -> None:
@@ -162,11 +188,11 @@ def sign_in(token: str) -> None:
     前端错误提示白名单里，已不再被调用。
     """
     try:
-        request("POST", f"{API_BASE}/community/task/common_sign_in", token=token, payload={})
+        body = request("POST", f"{API_BASE}/community/task/common_sign_in", token=token, payload={})
     except Exception as exc:
-        # 沿用 C# 原文案（原文就是「登录失败」），避免改动用户可见字符串
-        log(f"社区每日操作: 登录失败, {exc}")
+        utils.log(LOG, f"签到失败: {exc}")
         raise
+    utils.log(LOG, f"签到: {summarize(body)}")
 
 
 def get_topic_list() -> list:
@@ -175,27 +201,38 @@ def get_topic_list() -> list:
         body = request("GET", f"{API_BASE}/community/topic/list?sort_type=2")
         topics = ((json.loads(body).get("data") or {}).get("list")) or []
         topic_ids = [topic.get("topic_id") for topic in topics[:TOPIC_COUNT]]
-        log(f"TopicIDs: {', '.join(str(topic_id) for topic_id in topic_ids)}")
+        utils.debug(LOG, f"话题列表: {', '.join(str(topic_id) for topic_id in topic_ids)}")
         return topic_ids
     except Exception as exc:
-        log(f"社区每日操作: Topic获取失败, {exc}")
+        utils.log(LOG, f"话题列表获取失败: {exc}")
         return []
 
 
 def topic_handle(topic_id: int, token: str) -> None:
-    """浏览 / 点赞 / 分享单个话题。失败只记日志，与 C# 一致。"""
+    """浏览 / 点赞 / 分享单个话题。失败只记日志，与 C# 一致。
+
+    三个请求的结果合成一行输出，避免每个话题刷三行日志；逐条进度走
+    ``debug``，只有失败才进 ``log``。
+    """
+    base = f"{API_BASE}/community/topic"
+    steps = (
+        ("浏览", f"{base}/{topic_id}?id={topic_id}"),
+        ("点赞", f"{base}/like/{topic_id}?id={topic_id}"),
+        ("分享", f"{base}/share/{topic_id}?id={topic_id}"),
+    )
+    results = []
     try:
-        base = f"{API_BASE}/community/topic"
-        log(f"TopicView: {request('GET', f'{base}/{topic_id}?id={topic_id}', token=token)}")
-        log(f"TopicLike: {request('GET', f'{base}/like/{topic_id}?id={topic_id}', token=token)}")
-        log(f"TopicShare: {request('GET', f'{base}/share/{topic_id}?id={topic_id}', token=token)}")
+        for name, url in steps:
+            results.append(f"{name} {summarize(request('GET', url, token=token))}")
+        utils.debug(LOG, f"话题 {topic_id}: {', '.join(results)}")
     except Exception as exc:
-        log(f"社区每日操作: Topic操作失败, {exc}")
+        done = "、".join(item.split(" ")[0] for item in results) or "无"
+        utils.log(LOG, f"话题 {topic_id} 操作失败（已完成: {done}）: {exc}")
 
 
 def execute_daily_task(payload: dict) -> None:
     """执行一轮社区每日操作：签到 + 话题互动 + 兑换。"""
-    log("社区每日操作: 开始")
+    utils.debug(LOG, "开始每日操作")
 
     # 登录与取话题列表互不依赖，并发执行（对应 C# 的 Task.WhenAll）
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -212,10 +249,12 @@ def execute_daily_task(payload: dict) -> None:
             future.result()
 
     # 兑换串行执行并加间隔，避免请求过于密集
+    succeeded = 0
     for exchange_id in EXCHANGE_IDS:
-        exchange_item(exchange_id, token)
+        if exchange_item(exchange_id, token):
+            succeeded += 1
         time.sleep(EXCHANGE_INTERVAL)
-    log("社区每日操作: 兑换成功")
+    utils.log(LOG, f"兑换完成: {succeeded}/{len(EXCHANGE_IDS)}")
 
 
 # --------------------------------------------------------------------------
@@ -458,7 +497,7 @@ def ensure_secret_file(path: Path) -> None:
         json.dumps(SECRET_TEMPLATE, ensure_ascii=False, indent=4),
         encoding="utf-8",
     )
-    log(f"已生成配置模板: {path}")
+    utils.log(LOG, f"已生成配置模板: {path}")
 
 
 def load_payload(path: Path) -> dict:
@@ -523,8 +562,8 @@ class CommunityDailyAction(CustomAction):
             # 用户填写的是明文，这里按社区现行规则加密后再请求登录
             execute_daily_task(build_login_payload(payload))
 
-            log("社区每日操作: 执行成功")
+            utils.log(LOG, "每日操作完成")
             return True
         except Exception as exc:
-            log(f"社区每日操作: 执行失败, {exc}")
+            utils.log(LOG, f"每日操作失败: {exc}")
             return False
