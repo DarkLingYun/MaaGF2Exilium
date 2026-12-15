@@ -10,12 +10,12 @@ JSON 可以直接用，`expected` 按字面量处理（不是正则）。
 
     expected      必填，文案列表，中英文都写。
     min_matched   可选，默认 2：实际对上的最少字数，挡住单字碎片。
+    order         可选，默认 top：`top` 取从上到下第一个命中行（列表/页签场景，
+                  位置本身有语义）；`score` 取全场分数最高的一行（入口/按钮可能
+                  出现在任意位置，上方还有别的相似文字时用）。
 
 扫描区用节点自己的标准 `roi` 字段（可选，不写时整帧）：引擎解析后通过 `argv.roi`
 传入。
-匹配按纵坐标从上到下，第一条命中的行就是结果——列表/页签场景里位置本身有语义；
-需要「全场最高分」的场景（如商店入口可能出现在任意位置）继续在 agent 代码里
-`from common.best_fuzzy import best_fuzzy` 自己循环。
 """
 
 import common.pi_common as utils
@@ -25,11 +25,16 @@ from maa.custom_recognition import CustomRecognition
 
 LOG = "FuzzyOcr"
 DEFAULT_MIN_MATCHED = 2
+DEFAULT_ORDER = "top"
 
 
 @AgentServer.custom_recognition("fuzzy_ocr")
 class FuzzyOcr(CustomRecognition):
-    """逐行模糊匹配的活动/页签识别。命中返回该行 OCR 框，未命中返回 miss。"""
+    """逐行模糊匹配的活动/页签识别。命中返回该行 OCR 框，未命中返回 miss。
+
+    `order` 决定选哪一行：`top`（默认）按纵坐标从上到下取第一行命中，`score`
+    取 `best_fuzzy` 分数最高的一行（同分取最靠上的）。
+    """
 
     def analyze(self, context, argv):
         try:
@@ -57,24 +62,38 @@ class FuzzyOcr(CustomRecognition):
         except (TypeError, ValueError):
             min_matched = DEFAULT_MIN_MATCHED
 
+        order = str(params.get("order") or DEFAULT_ORDER).strip().lower()
+
         # roi 已由引擎解析（节点 roi 缺省为整帧）；image 是整帧，不重复裁剪。
         roi = utils.box_tuple(argv.roi)
         words = utils.ocr_words(context, argv.image, roi)
         words = [(text, box) for text, box in words if text and box]
+        # 先按纵坐标排序：order=top 直接取第一条；order=score 同分时也取最靠上的。
         words.sort(key=lambda word: word[1][1])
 
+        matches = []
         for text, box in words:
             hit = best_fuzzy(text, expected, min_matched=min_matched)
             if not hit:
                 continue
             alias, score = hit
-            utils.debug(
-                LOG, f"matched {text!r} -> {alias!r} score={score:.3f} box={box}"
-            )
+            matches.append((score, alias, text, box))
+
+        if not matches:
+            utils.debug(LOG, f"no line matched in {roi} (expected={expected})")
             return CustomRecognition.AnalyzeResult(
-                box=tuple(box),
-                detail={"text": text, "match": alias, "score": round(score, 3)},
+                box=None, detail={"reason": "not found"}
             )
 
-        utils.debug(LOG, f"no line matched in {roi} (expected={expected})")
-        return CustomRecognition.AnalyzeResult(box=None, detail={"reason": "not found"})
+        # max 在同分时返回第一个，words 已按 y 排序，所以并列时取最靠上的。
+        score, alias, text, box = (
+            max(matches, key=lambda item: item[0]) if order == "score" else matches[0]
+        )
+        utils.debug(
+            LOG,
+            f"matched {text!r} -> {alias!r} score={score:.3f} box={box} order={order}",
+        )
+        return CustomRecognition.AnalyzeResult(
+            box=tuple(box),
+            detail={"text": text, "match": alias, "score": round(score, 3)},
+        )

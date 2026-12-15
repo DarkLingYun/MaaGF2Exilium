@@ -18,16 +18,14 @@
     },
     "TimeLimitedEvents-ThemisGame-Shop": {
         "doc": "忒弥斯棋局 活动商店入口(红茶馆)",
-        "recognition": "OCR",
-        "roi": [
-            107,
-            607,
-            238,
-            76
-        ],
-        "expected": [
-            "红茶馆"
-        ]
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "custom_recognition_param": {
+            "expected": [
+                "红茶馆"
+            ],
+            "order": "score"
+        }
     },
     "TimeLimitedEvents-ThemisGame-Reward": {
         "doc": "忒弥斯棋局 的活动任务奖励入口(委托结算)。由活动选择项通过 Or/any_of 引用 TimeLimitedEvents-RewardClaim-Enter，resource_en 覆盖英文",
@@ -51,8 +49,10 @@
             "label": "$忒弥斯棋局(维尔德)",
             "overrides": {
                 "TimeLimitedEvents-Shop-Enter": {
-                    "recognition": "Custom",
-                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-ThemisGame-Shop"
+                    ]
                 },
                 "TimeLimitedEvents-RewardClaim-Enter": {
                     "enabled": true,

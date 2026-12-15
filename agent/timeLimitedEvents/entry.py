@@ -70,10 +70,6 @@ ROI；也记不住「这一轮推到哪个入口了」。所以入口的识别�
     shop_tabs         可选，默认无。商店页页签文案；写各页签共有的前缀即可，如 ["特洛伊遗产"]
                       （本期中文「特洛伊遗产·上篇/下篇」、英文「Legacy of Troy - Part 1/2」）；
                       没配时商店页签轮次直接跳过
-    shop_templates    可选，默认无（只给 timeLimitedEvents_shop_entry 用）：商店入口的
-                      OCR 文案都没认到时，在入口扫描区里按 TemplateMatch 找活动主页的商店
-                      图标；写模板路径（相对资源包的 image/），如 ["版本活动/特洛伊遗产.png"]。
-                      未迁移活动的节点参数里对应键叫 templates
     closed            可选，默认 ["未开启", "Not enabled"]。未开放的标记
     roi_offset        可选，默认 [[-20, -20, 400, 50]]。相对入口标题的「未开启」检测带，
                       一条或多条 [dx, dy, w, h]
@@ -94,9 +90,6 @@ ROI；也记不住「这一轮推到哪个入口了」。所以入口的识别�
                                      chapter/shop_tab）；probe 可选，默认 prepare，
                                      仅 shop_tab 用（prepare/advance）
     timeLimitedEvents_shop_switched  无
-    timeLimitedEvents_shop_entry     roi 可选，默认整帧（裁剪会漏掉 PC 右上角的入口文案）；patterns 可选，
-                                     默认无（未迁移活动的商店入口文案）；templates
-                                     可选，默认无（商店图标模板兜底）
 """
 
 import re
@@ -107,7 +100,6 @@ from common.best_fuzzy import best_fuzzy
 from maa.agent.agent_server import AgentServer
 from maa.custom_action import CustomAction
 from maa.custom_recognition import CustomRecognition
-from maa.pipeline import JTemplateMatch
 
 LOG = "TimeLimitedEventsEntry"
 
@@ -118,10 +110,6 @@ CONFIG_NODE = "TimeLimitedEvents-Entry-Config"
 DEFAULT_TAB_ROI = (0, 0, 1280, 720)
 DEFAULT_SHOP_TAB_ROI = (0, 0, 1280, 720)
 DEFAULT_OFFSETS = [[-20, -20, 400, 50]]
-# 商店入口的扫描区：整帧。不能裁到标题栏以下（0,76,...）：PC 端把这块裁掉后 OCR
-# 会漏掉右上角的商店入口文字（2026-12-01 PC 实测），模糊匹配在全帧上反而更稳。
-DEFAULT_SHOP_ENTRY_ROI = (0, 0, 1280, 720)
-SHOP_TEMPLATE_THRESHOLD = 0.8
 
 # 商店页签高亮：激活的页签标题左侧有一条橙色竖条。统计标题框左侧窄带里的橙色像素，
 # 超过阈值就认为这一页是当前打开的页（实测高亮页 60+、锁定页 0，留足余量）。
@@ -803,116 +791,3 @@ class TimeLimitedEventsShopSwitched(CustomRecognition):
             utils.log(LOG, f"shop switch check failed: {error!r}")
             return CustomRecognition.AnalyzeResult(box=None, detail={"error": repr(error)})
 
-
-def _node_expected(node):
-    """从 `context.get_node_data` 返回的归一化节点里取 OCR 的 expected。
-
-    引擎返回的是解析后的结构：识别参数在 `recognition.param` 下面，不是节点顶层的
-    `expected`。兼容两种写法，读不到就返回空表。
-    """
-    if not isinstance(node, dict):
-        return []
-    param = (node.get("recognition") or {}).get("param") or {}
-    patterns = _patterns(param.get("expected"))
-    if patterns:
-        return patterns
-    return _patterns(node.get("expected"))
-
-
-def _shop_entry_patterns(context, info_name, attach, params):
-    """商店入口文案：Info.shop_match -> 同名 `-Shop` 节点的 expected -> shop_tabs -> 参数。
-
-    `-Shop` 节点的 expected 已经有中英文各自的值（resource_en 覆盖过），直接用可以
-    省掉在 Info 里再抄一份；Info.shop_match 是给以后的新活动准备的显式入口。
-    """
-    patterns = _patterns(attach.get("shop_match"))
-    if patterns:
-        return patterns
-    if info_name and info_name.endswith("-Info"):
-        shop_name = info_name[: -len("-Info")] + "-Shop"
-        patterns = _node_expected(context.get_node_data(shop_name))
-        if patterns:
-            return patterns
-    return _patterns(attach.get("shop_tabs") or params.get("patterns"))
-
-
-def _best_shop_entry(words, patterns):
-    """页面文字里和商店入口最像的一条 -> (score, text, box)。"""
-    best = None
-    for text, box in words:
-        if not text or not box:
-            continue
-        hit = best_fuzzy(text, patterns)
-        if hit and (best is None or hit[1] > best[0]):
-            best = (hit[1], text, box)
-    return best
-
-
-def _template_shop_entry(context, image, roi, templates):
-    """OCR 没认到入口时的模板兜底（活动商店图标）。"""
-    params = JTemplateMatch(
-        template=list(templates),
-        roi=tuple(roi),
-        threshold=[SHOP_TEMPLATE_THRESHOLD],
-        order_by="Score",
-    )
-    detail = context.run_recognition_direct("TemplateMatch", params, image)
-    best = None
-    for result in getattr(detail, "all_results", None) or []:
-        score = getattr(result, "score", None)
-        box = getattr(result, "box", None)
-        if score is None or box is None:
-            continue
-        if float(score) < SHOP_TEMPLATE_THRESHOLD:
-            continue
-        if best is None or float(score) > best[0]:
-            best = (float(score), tuple(box))
-    return best[1] if best else None
-
-
-@AgentServer.custom_recognition("timeLimitedEvents_shop_entry")
-class TimeLimitedEventsShopEntry(CustomRecognition):
-    """活动主页上的商店入口：按活动文案做子串模糊匹配，替代逐活动的 expected 子串。
-
-    文案取自活动资源层（Info.attach.shop_match / `-Shop` 节点的 expected /
-    Info.attach.shop_tabs），用 `common.best_fuzzy.best_fuzzy` 容忍 OCR 截断和多字；
-    都没认到时用 `shop_templates` 做一次 TemplateMatch 兜底。扫描区由参数 `roi` 提供，缺省是整个
-    活动主页正文，PC 端在 `resource_pc` 覆盖这个 param。
-    """
-
-    def analyze(self, context, argv):
-        try:
-            return self._analyze(context, argv)
-        except Exception as error:
-            utils.log(LOG, f"shop entry failed, treated as miss: {error!r}")
-            return CustomRecognition.AnalyzeResult(box=None, detail={"error": repr(error)})
-
-    def _analyze(self, context, argv):
-        params = utils.load_param(argv.custom_recognition_param)
-        config = _entry_config(context)
-        info_name = config.get("activity")
-        attach = _activity_attach(context, config)
-        roi = tuple(params.get("roi") or DEFAULT_SHOP_ENTRY_ROI)
-
-        patterns = _shop_entry_patterns(context, info_name, attach, params)
-        if patterns:
-            words = utils.ocr_words(context, argv.image, roi)
-            best = _best_shop_entry(words, patterns)
-            if best:
-                score, text, box = best
-                utils.debug(LOG, f"shop entry {text!r} score={score:.3f} box={box}")
-                return CustomRecognition.AnalyzeResult(
-                    box=tuple(box), detail={"text": text, "score": round(score, 3)}
-                )
-
-        templates = _patterns(attach.get("shop_templates") or params.get("templates"))
-        if templates:
-            box = _template_shop_entry(context, argv.image, roi, templates)
-            if box:
-                utils.debug(LOG, f"shop entry template hit at {box}")
-                return CustomRecognition.AnalyzeResult(
-                    box=box, detail={"template": list(templates)}
-                )
-
-        utils.debug(LOG, f"shop entry not found; patterns={patterns}")
-        return CustomRecognition.AnalyzeResult(box=None, detail={"reason": "not found"})

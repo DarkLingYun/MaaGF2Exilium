@@ -10,10 +10,14 @@
     },
     "TimeLimitedEvents-循迹追演-Shop": {
         "doc": "循迹追演 活动商店入口（幕后补给）",
-        "recognition": "OCR",
-        "expected": [
-            "幕后补给"
-        ]
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "custom_recognition_param": {
+            "expected": [
+                "幕后补给"
+            ],
+            "order": "score"
+        }
     },
     "TimeLimitedEvents-循迹追演-Auto": {
         "doc": "循迹追演 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
@@ -27,8 +31,10 @@
                     }
                 },
                 "TimeLimitedEvents-Shop-Enter": {
-                    "recognition": "Custom",
-                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-循迹追演-Shop"
+                    ]
                 }
             }
         }
