@@ -22,7 +22,7 @@
         ]
     },
     "TimeLimitedEvents-Shop-Enter": {
-        "doc": "版本活动商店入口。识别到入口文字就点，最多点两次：进店加载慢时第二次点击可能落到商品上、弹出详情弹窗，由 Shop-Loop 先关掉。先选店再买，避免默认商店先买一轮、切页签时又重复选中同一个商店。迁移到活动资源包的活动把 recognition 换成 Custom timeLimitedEvents_shop_entry，文案从活动 Info 取。",
+        "doc": "版本活动商店入口。识别到入口文字就点，最多点两次：进店加载慢时第二次点击可能落到商品上、弹出详情弹窗，由 Shop-Loop 先关掉。先选店再买，避免默认商店先买一轮、切页签时又重复选中同一个商店。迁移到活动资源包的活动在 -Auto.overrides 里换成 Or any_of [\"<活动>-Shop\"]，文案和识别参数写在该活动自己的 -Shop 节点上；这里的 expected 只是兜底。",
         "recognition": "OCR",
         "expected": [
             "人形互助站"

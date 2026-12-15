@@ -17,16 +17,14 @@
     },
     "TimeLimitedEvents-热寂悖论-Shop": {
         "doc": "热寂悖论 活动商店入口（军备车间）",
-        "recognition": "OCR",
-        "roi": [
-            107,
-            607,
-            238,
-            76
-        ],
-        "expected": [
-            "军备车间"
-        ]
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "custom_recognition_param": {
+            "expected": [
+                "军备车间"
+            ],
+            "order": "score"
+        }
     },
     "TimeLimitedEvents-热寂悖论-Auto": {
         "doc": "热寂悖论(破坏者) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
@@ -39,8 +37,10 @@
                     }
                 },
                 "TimeLimitedEvents-Shop-Enter": {
-                    "recognition": "Custom",
-                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-热寂悖论-Shop"
+                    ]
                 },
                 "TimeLimitedEvents-Daily-Start": {
                     "enabled": true,

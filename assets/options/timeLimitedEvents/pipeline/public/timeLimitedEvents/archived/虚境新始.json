@@ -17,16 +17,20 @@
     },
     "TimeLimitedEvents-虚境新始-Shop": {
         "doc": "虚境新始 活动商店入口（绿洲补给站）",
-        "recognition": "OCR",
-        "expected": [
-            "绿洲补给站"
-        ]
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "custom_recognition_param": {
+            "expected": [
+                "绿洲补给站"
+            ],
+            "order": "score"
+        }
     },
     "TimeLimitedEvents-虚境新始-Auto": {
-        "doc": "虚境新始(已结束) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "doc": "虚境新始 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
         "attach": {
-            "case": "虚境新始(已结束)",
-            "label": "$虚境新始(已结束)",
+            "case": "虚境新始",
+            "label": "$虚境新始",
             "overrides": {
                 "TimeLimitedEvents-Entry-Config": {
                     "attach": {

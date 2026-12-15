@@ -5,18 +5,19 @@
             "type": "large",
             "match": [
                 "静默突触"
-            ],
-            "shop_templates": [
-                "版本活动/突触网络.png"
             ]
         }
     },
     "TimeLimitedEvents-静默突触-Shop": {
         "doc": "静默突触 活动商店入口（突触网络）；各分篇共用",
-        "recognition": "OCR",
-        "expected": [
-            "突触网络"
-        ]
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "custom_recognition_param": {
+            "expected": [
+                "突触网络"
+            ],
+            "order": "score"
+        }
     },
     "TimeLimitedEvents-静默突触-初篇-Auto": {
         "doc": "静默突触·初篇(代理人) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
@@ -30,8 +31,10 @@
                     }
                 },
                 "TimeLimitedEvents-Shop-Enter": {
-                    "recognition": "Custom",
-                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-静默突触-Shop"
+                    ]
                 },
                 "TimeLimitedEvents-Chapter-Switch": {
                     "enabled": true
@@ -51,8 +54,10 @@
                     }
                 },
                 "TimeLimitedEvents-Shop-Enter": {
-                    "recognition": "Custom",
-                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-静默突触-Shop"
+                    ]
                 },
                 "TimeLimitedEvents-Chapter-Switch": {
                     "enabled": true

@@ -19,16 +19,14 @@
     },
     "TimeLimitedEvents-DreamboundNeverland-Shop": {
         "doc": "梦中的永无岛 活动商店入口(静浪宝匣)",
-        "recognition": "OCR",
-        "roi": [
-            107,
-            607,
-            238,
-            76
-        ],
-        "expected": [
-            "静浪宝匣"
-        ]
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "custom_recognition_param": {
+            "expected": [
+                "静浪宝匣"
+            ],
+            "order": "score"
+        }
     },
     "TimeLimitedEvents-DreamboundNeverland-Reward": {
         "doc": "梦中的永无岛 的活动任务奖励入口(永无秘藏)。由活动选择项通过 Or/any_of 引用 TimeLimitedEvents-RewardClaim-Enter，resource_en 覆盖英文",
@@ -52,8 +50,10 @@
             "label": "$梦中的永无岛(芙玲)",
             "overrides": {
                 "TimeLimitedEvents-Shop-Enter": {
-                    "recognition": "Custom",
-                    "custom_recognition": "timeLimitedEvents_shop_entry"
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-DreamboundNeverland-Shop"
+                    ]
                 },
                 "TimeLimitedEvents-RewardClaim-Enter": {
                     "enabled": true,
