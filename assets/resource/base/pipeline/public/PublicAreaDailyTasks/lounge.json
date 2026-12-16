@@ -2,7 +2,7 @@
     "enterLoungeAction": {
         "max_hit": 1,
         "focus": {
-            "Node.Action.Starting": "访问休息室"
+            "Node.Action.Starting": "[公共区日常]访问休息室"
         },
         "next": [
             "进入整备室",
@@ -37,6 +37,9 @@
             "姿态",
             "休息室"
         ],
+        "focus": {
+            "Node.Recognition.Succeeded": "[公共区日常]已进入休息室"
+        },
         "next": [
             "[JumpBack]loungeBackPage",
             "[JumpBack]loungeBackPageNotFound",

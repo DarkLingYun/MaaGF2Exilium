@@ -2,6 +2,9 @@
     "DispatchCenter-enterDispatchIncome": {
         "doc": "进入调度收益",
         "max_hit": 1,
+        "focus": {
+            "Node.Action.Starting": "[公共区日常]查看调度收益"
+        },
         "next": [
             "DispatchCenter-inDispatchIncome",
             "[JumpBack]DispatchCenter-enterDispatchIncomePage"
@@ -42,6 +45,9 @@
     "DispatchCenter-IntelligenceStorage": {
         "doc": "领取情报储备任务",
         "max_hit": 1,
+        "focus": {
+            "Node.Action.Starting": "[公共区日常]领取情报储备"
+        },
         "next": [
             "DispatchCenter-enterIntelligenceStoragePage"
         ]
@@ -61,6 +67,9 @@
         "recognition": "OCR",
         "expected": "取出$",
         "action": "Click",
+        "focus": {
+            "Node.Action.Succeeded": "[公共区日常]情报储备已取出"
+        },
         "post_wait_freezes": 1200,
         "next": [
             "DispatchCenter-inDispatchIncome",
@@ -70,6 +79,9 @@
     "DispatchCenter-ResourceProduction": {
         "doc": "领取资源生产任务",
         "max_hit": 1,
+        "focus": {
+            "Node.Action.Starting": "[公共区日常]领取资源生产"
+        },
         "next": [
             "DispatchCenter-enterResourceProductionPage"
         ]
@@ -85,10 +97,13 @@
         ]
     },
     "DispatchCenter-collectResourceProduction": {
-        "doc": "点击资源生产收取按钮",
+        "doc": "领取资源生产",
         "recognition": "OCR",
         "expected": "^收取$",
         "action": "Click",
+        "focus": {
+            "Node.Action.Succeeded": "[公共区日常]资源生产已收取"
+        },
         "post_wait_freezes": 1200,
         "next": [
             "DispatchCenter-inDispatchIncome",
