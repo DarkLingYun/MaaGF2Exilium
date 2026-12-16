@@ -1,6 +1,9 @@
 {
     "TimeLimitedEvents-Sweep": {
         "doc": "物资扫荡段的闸门。动作清掉推图翻页节点的滚动指纹，否则 scroll_end 会吃到上一段留下的旧状态；整段认不到时由 Done 命中收尾。",
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始物资扫荡"
+        },
         "max_hit": 1,
         "action": "Custom",
         "custom_action": "timeLimitedEvents_sweep_reset",

@@ -6,6 +6,9 @@
             "剧情[0-9]+%",
             "物资[0-9]+%"
         ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始推图"
+        },
         "max_hit": 1,
         "action": "Custom",
         "custom_action": "timeLimitedEvents_push_reset",

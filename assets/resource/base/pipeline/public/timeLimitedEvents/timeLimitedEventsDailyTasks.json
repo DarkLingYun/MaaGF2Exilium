@@ -1,6 +1,9 @@
 {
     "TimeLimitedEvents-Daily-Start": {
         "enabled": false,
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]领取每日留言"
+        },
         "max_hit": 1,
         "recognition": "OCR",
         "expected": "^每日留言$",
