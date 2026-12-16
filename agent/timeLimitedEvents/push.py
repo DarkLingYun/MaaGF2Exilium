@@ -45,6 +45,9 @@
     sweep       物资扫荡选关：返回视野里**最右**的已通关关卡，box 同样是代号中心。
                 推图用的 `pick` 是"最左的未通关"，物资全通关时必然返回空；扫荡恰恰
                 只能扫已通关的关，所以不能复用 `pick`。挑战模式不支持扫荡。
+                徽标窗口也和 `pick` 不同：扫荡已经滑到最右、没有下一次翻页，最右那块
+                牌子必然贴边、徽标又挂在牌子的右端，所以窗口右边界一直放到下一块牌子
+                的代号框（最右那块放到屏幕右缘），见 `_wide_badge_window`。
 
 面板、收集奖励这些单帧文本判断都是普通 OCR 节点，不在这里：
 
@@ -239,6 +242,25 @@ def _badge_window(box, settings, image):
     return x, y, width, height
 
 
+def _wide_badge_window(box, settings, image, right):
+    """扫荡用的徽标窗口：左缘和推图一样，右缘一直放到下一块牌子的代号框（最右那块放到屏幕右缘）。
+
+    徽标挂在关卡牌的右端，跟代号文字框之间还有一段空隙，而 `badge_roi_offset` 的
+    固定宽度 60 只够盖住徽标的左半边（文字框右缘 -20 起、到 +40 止）。推图可以等
+    翻页把整块牌子挪进视野重试，扫荡已经滑到最右、没有第二次机会，窗口盖不全就
+    等于这个关不存在。用下一块牌子的左缘当右边界既能一次盖全，又不会把邻牌的
+    徽标框进来。
+    """
+    offset_x, offset_y, _width, height = settings["roi_offset"]
+    x0 = max(box[0] + box[2] + offset_x, 0)
+    y0 = max(box[1] + offset_y, 0)
+    x1 = min(right, image.shape[1])
+    y1 = min(box[1] + offset_y + height, image.shape[0])
+    if x1 <= x0 or y1 <= y0:
+        return None
+    return x0, y0, x1 - x0, y1 - y0
+
+
 def _badge_found(context, image, window, settings):
     """徽标窗口里有没有徽标。
 
@@ -278,11 +300,14 @@ def _scan_codes(context, image, roi):
     return codes
 
 
-def _scan(context, image, roi, config, mode):
+def _scan(context, image, roi, config, mode, wide=False):
     """扫一遍关卡带，返回 ({代号: 框}, 已通关代号集合)。
 
     挑战模式只扫代号：通关与否要打开关卡面板看「特殊奖励」区块（见模块说明），
     列表帧里没有可信的信号，所以已通关集合返回空。
+
+    `wide` 只在扫荡段为 True：徽标窗口的右边界放到下一块牌子的代号框（见
+    `_wide_badge_window`），其余场景沿用固定宽度的 `_badge_window`。
     """
     codes = _scan_codes(context, image, roi)
     if mode == "challenge":
@@ -292,8 +317,17 @@ def _scan(context, image, roi, config, mode):
     # 已通关。窗口出界的牌子这一帧不判（见 _badge_window）。
     settings = _badge_settings(config)
     cleared = set()
-    for code, box in codes.items():
-        window = _badge_window(box, settings, image)
+    ordered = sorted(codes, key=lambda item: codes[item][0])
+    for index, code in enumerate(ordered):
+        if wide:
+            right = (
+                codes[ordered[index + 1]][0]
+                if index + 1 < len(ordered)
+                else image.shape[1]
+            )
+            window = _wide_badge_window(codes[code], settings, image, right)
+        else:
+            window = _badge_window(codes[code], settings, image)
         if window is not None and _badge_found(context, image, window, settings):
             cleared.add(code)
     return codes, cleared
@@ -393,7 +427,8 @@ class TimeLimitedEventsStageProgress(CustomRecognition):
 
         推图用的 `pick` 是"最左的未通关"，物资全通关时它会返回空；扫荡恰恰只能
         扫已通关的关，所以单独一个探针。关卡从左到右递增，最右那个就是等级最高的
-        已通关关。和 `pick` 一样，徽标窗口有一部分出界的牌子这一帧不选。
+        已通关关。徽标窗口用 `wide=True`：扫荡已经滑到最右，最右那块牌子必然贴边、
+        徽标又挂在牌子的右端，用推图那套固定宽度的窗口会两头都盖不全。
         """
         if mode not in ("story", "material"):
             utils.log(LOG, f"[{mode}] sweep is not supported for this mode")
@@ -402,13 +437,8 @@ class TimeLimitedEventsStageProgress(CustomRecognition):
             )
 
         config = _config(context)
-        codes, cleared = _scan(context, image, roi, config, mode)
-        settings = _badge_settings(config)
-        candidates = [
-            code
-            for code in cleared
-            if code in codes and _badge_window(codes[code], settings, image) is not None
-        ]
+        codes, cleared = _scan(context, image, roi, config, mode, wide=True)
+        candidates = sorted(cleared)
         if not candidates:
             utils.debug(LOG, f"[{mode}] no cleared stage to sweep in view: {sorted(codes)}")
             return CustomRecognition.AnalyzeResult(
