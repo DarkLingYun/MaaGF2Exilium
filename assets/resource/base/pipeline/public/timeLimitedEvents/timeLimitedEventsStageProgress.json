@@ -5,7 +5,7 @@
             "badge_roi_offset": [
                 -20,
                 -40,
-                60,
+                90,
                 64
             ],
             "badge_threshold": 0.7
