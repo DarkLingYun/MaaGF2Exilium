@@ -12,6 +12,9 @@
 剧情模式和物资模式共用一套关卡带：一条可以左右拖动的地图，关卡牌上写着
 `WA-1-3` 这样的代号（两个字母 + 两段数字，用 `-` 分隔）。
 
+- **代号截断**：最后一段会随节点动画闪烁、被 OCR 整段裁掉（实测下篇最左边的
+  `AS-2-1` 只有约 1/3 的帧能完整读出，其余是 `AS-2-`）。`_scan_codes` 会对这种
+  形态在框右侧补 8px 重识别一次，避免最左边的关卡从候选表里消失、改点后面锁住的关。
 - **已通关**：牌子右上角有一枚橙色勾选徽标（模板 `版本活动/已通关勾选.png`）。
   徽标偏在牌子右上，不在代号正上方，所以在代号框上加 `roi_offset` 取一个窗口去找它。
 - **未解锁**：点开右侧面板只有一块灰色的「需要完成前置关卡」，没有挑战/观看。
@@ -107,7 +110,7 @@ from maa.agent.agent_server import AgentServer
 from utils import scroll_end
 from maa.custom_action import CustomAction
 from maa.custom_recognition import CustomRecognition
-from maa.pipeline import JTemplateMatch
+from maa.pipeline import JOCR, JTemplateMatch
 
 LOG = "TimeLimitedEvents-StageProgress"
 
@@ -129,6 +132,8 @@ CONFIG_NODE = "TimeLimitedEvents-StageProgress-Config"
 # 关卡顶掉（伊利昂之围·上篇实测踩过）。OCR 会把数字认成形近字母（0/O、1/I 等），
 # 第二三段允许先匹配字母，再逐字符按 _DIGIT_FIX 归一化，归一化后不是数字就丢弃。
 _CODE_RE = re.compile(r"([A-Z]{2})-([0-9A-Z]{1,2})-([0-9A-Z]{1,2})")
+# OCR 把最后一段整个裁掉时的形态（如 AS-2-）。只用于补识别，不是正式代号。
+_TRUNCATED_CODE_RE = re.compile(r"([A-Z]{2})-([0-9A-Z]{1,2})-$")
 _DIGIT_FIX = {
     "O": "0", "Q": "0", "D": "0",
     "I": "1", "L": "1", "T": "1",
@@ -151,6 +156,14 @@ def _normalize_segment(segment):
     return "".join(_DIGIT_FIX.get(char, char) for char in segment)
 
 
+def _compact_code_text(text):
+    """把 OCR 文本归一成代号比较用的紧凑串（去空白、统一分隔符）。"""
+    compact = re.sub(r"\s+", "", (text or "").upper())
+    for separator in _SEPARATORS:
+        compact = compact.replace(separator, "-")
+    return re.sub(r"-{2,}", "-", compact)
+
+
 def _stage_code(text):
     """把一段 OCR 文字规范成关卡代号；不像关卡名就返回 None。
 
@@ -158,10 +171,7 @@ def _stage_code(text):
     `search` 而不是整串匹配；但左起第一个候选未必是关卡名（比如
     "THEMISWA-1-1" 里可能先匹到 "IS-WA-1"），所以要把所有候选都试一遍。
     """
-    compact = re.sub(r"\s+", "", (text or "").upper())
-    for separator in _SEPARATORS:
-        compact = compact.replace(separator, "-")
-    compact = re.sub(r"-{2,}", "-", compact)
+    compact = _compact_code_text(text)
 
     for match in _CODE_RE.finditer(compact):
         prefix, second, third = match.groups()
@@ -169,6 +179,35 @@ def _stage_code(text):
         third = _normalize_segment(third)
         if second.isdigit() and third.isdigit():
             return f"{prefix}-{second}-{third}"
+    return None
+
+
+def _recover_truncated_code(context, image, text, box):
+    """代号最后一段被 OCR 裁掉时（如 AS-2-），在框右侧补 8px 重识别一次。
+
+    关卡牌上的代号会随节点动画闪烁：实测最左边的 AS-2-1 只有 4/12 帧能完整读出，
+    其余帧只出 AS-2-，第一遍的检测框止于第二个连字符，整关就不在候选表里了。
+    `only_rec` 在补宽后的小框里直接识别整行，实测 20/20 帧补回
+    AS-2-1 / AE-2-1 / AA-2-1。补不出来返回 None，按原逻辑丢弃。
+    """
+    compact = _compact_code_text(text)
+    match = _TRUNCATED_CODE_RE.search(compact)
+    if not match:
+        return None
+    prefix = f"{match.group(1)}-{match.group(2)}-"
+    x, y, w, h = box
+    expanded = (max(0, x - 2), max(0, y - 2), w + 8, h + 4)
+    params = JOCR(roi=expanded, only_rec=True)
+    reco = context.run_recognition_direct("OCR", params, image)
+    if not reco:
+        return None
+    for result in getattr(reco, "all_results", None) or []:
+        code = _stage_code(getattr(result, "text", ""))
+        if code and code.startswith(prefix):
+            utils.debug(
+                LOG, f"recovered truncated code {compact!r} -> {code!r}"
+            )
+            return code
     return None
 
 
@@ -266,12 +305,18 @@ def _scan_codes(context, image, roi):
     """关卡带里所有关卡代号的框。
 
     同一个代号只保留最靠左的那次识别：牌子被屏幕边缘裁成两半时，OCR 可能
-    返回两段都能解析成同一代号的文字。
+    返回两段都能解析成同一代号的文字。第一遍只认出 AS-2- 这种缺最后一段的
+    形态时，用 `_recover_truncated_code` 在框右侧补识别，避免最左边的关卡
+    因为动画闪一下就从候选表里消失。
     """
     codes = {}
     for text, box in utils.ocr_words(context, image, roi):
+        if not box:
+            continue
         code = _stage_code(text)
-        if not code or not box:
+        if not code:
+            code = _recover_truncated_code(context, image, text, box)
+        if not code:
             continue
         if code not in codes or box[0] < codes[code][0]:
             codes[code] = box
@@ -462,7 +507,11 @@ class TimeLimitedEventsStageProgress(CustomRecognition):
             and state["hits"].get(code, 0) < MAX_ATTEMPTS
         ]
         if not candidates:
-            utils.debug(LOG, f"[{mode}] no stage to push in view: {sorted(codes)}")
+            utils.debug(
+                LOG,
+                f"[{mode}] no stage to push in view: codes={sorted(codes)} "
+                f"cleared={sorted(cleared)} blocked={sorted(state['blocked'])}",
+            )
             return CustomRecognition.AnalyzeResult(
                 box=None,
                 detail={"reason": "no stage to push in view", "stages": sorted(codes),
@@ -476,7 +525,8 @@ class TimeLimitedEventsStageProgress(CustomRecognition):
         utils.debug(
             LOG,
             f"[{mode}] picked {code} (attempt {state['hits'][code]}), "
-            f"cleared {sorted(cleared)}",
+            f"codes={sorted(codes)} cleared={sorted(cleared)} "
+            f"blocked={sorted(state['blocked'])}",
         )
         center_x, center_y = _center(codes[code])
         return CustomRecognition.AnalyzeResult(

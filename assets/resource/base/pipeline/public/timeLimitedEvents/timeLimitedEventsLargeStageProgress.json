@@ -47,6 +47,38 @@
     "TimeLimitedEvents-LargeStageProgress-StageLoopDone": {
         "doc": "阶段子任务的命中收尾：队列空了在这里结束，避免 [JumpBack] 子链以未命中结束。"
     },
+    "TimeLimitedEvents-LargeStageProgress-ReturnBeforeStageStory": {
+        "doc": "阶段剧情入口前的回主页闸门：上一个出口可能把页面留在地图/列表。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ReturnBeforeStageMaterial": {
+        "doc": "阶段物资入口前的回主页闸门：剧情段可能在关卡地图上收尾。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ReturnBeforeChallenge": {
+        "doc": "挑战段入口前的回主页闸门：阶段 loop 的各种出口可能把页面留在地图。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ReturnBeforeReward": {
+        "doc": "领奖段入口前的回主页闸门：挑战 loop 结束时可能停在挑战列表。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
     "TimeLimitedEvents-LargeStageProgress-CurrentStage": {
         "doc": "阶段入口轮次的推进点：从阶段入口队列 pop 一个，命中的框供后续 target 引用（引用不会重新执行，重试不会多消费）；队列空了未命中。",
         "recognition": "Custom",
@@ -64,7 +96,9 @@
         "custom_action_param": {
             "nodes": [
                 "TimeLimitedEvents-LargeStageProgress-StageStoryGate",
-                "TimeLimitedEvents-LargeStageProgress-StageMaterialGate"
+                "TimeLimitedEvents-LargeStageProgress-StageMaterialGate",
+                "TimeLimitedEvents-LargeStageProgress-ReturnBeforeStageStory",
+                "TimeLimitedEvents-LargeStageProgress-ReturnBeforeStageMaterial"
             ]
         },
         "next": [
@@ -84,6 +118,7 @@
         "doc": "当前阶段入口的剧情闸门，每个阶段只走一次；CurrentStage 换项时清零",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-ReturnBeforeStageStory",
             "TimeLimitedEvents-LargeStageProgress-EnterStory"
         ]
     },
@@ -145,18 +180,20 @@
         ]
     },
     "TimeLimitedEvents-LargeStageProgress-StoryMapOpen": {
-        "doc": "确认这次点击真的进了关卡地图（剧情模式或物资模式标题）；直接复用 StoryOnMap / MaterialOnMap 的识别配置，英文端只覆盖这两个节点的 expected 即可。",
+        "doc": "确认这次点击真的进了关卡地图（剧情模式或物资模式标题）；直接复用 StoryOnMap / MaterialOnMap 的识别配置，英文端只覆盖这两个节点的 expected 即可。进图就是剧情模式时先交 StoryOnMap 直接推图——剧情模式-only 地图（如下篇）没有剧情页签，点固定坐标会落到右下角的英雄难度。",
         "recognition": "Or",
         "any_of": [
             "TimeLimitedEvents-LargeStageProgress-StoryOnMap",
             "TimeLimitedEvents-LargeStageProgress-MaterialOnMap"
         ],
         "next": [
-            "TimeLimitedEvents-LargeStageProgress-StoryTab"
+            "TimeLimitedEvents-LargeStageProgress-StoryOnMap",
+            "TimeLimitedEvents-LargeStageProgress-StoryTab",
+            "TimeLimitedEvents-LargeStageProgress-StorySkip"
         ]
     },
     "TimeLimitedEvents-LargeStageProgress-StoryTab": {
-        "doc": "切到剧情页签。模拟器按右下角「剧情」文字点击；PC 端在 resource_pc 覆盖成固定坐标（实测 1280×720 下页签位置固定）。",
+        "doc": "切到剧情页签。按右下角「剧情」文字识别点击；剧情模式地图可能没有剧情页签（如下篇），找不到时由 StorySkip 收尾。",
         "recognition": "OCR",
         "expected": [
             "剧情"
@@ -205,6 +242,7 @@
         "doc": "当前阶段入口的物资闸门，每个阶段只走一次；CurrentStage 换项时清零",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-ReturnBeforeStageMaterial",
             "TimeLimitedEvents-LargeStageProgress-EnterMaterial"
         ]
     },
@@ -235,11 +273,13 @@
             "TimeLimitedEvents-LargeStageProgress-MaterialOnMap"
         ],
         "next": [
-            "TimeLimitedEvents-LargeStageProgress-MaterialTab"
+            "TimeLimitedEvents-LargeStageProgress-MaterialOnMap",
+            "TimeLimitedEvents-LargeStageProgress-MaterialTab",
+            "TimeLimitedEvents-LargeStageProgress-MaterialSkip"
         ]
     },
     "TimeLimitedEvents-LargeStageProgress-MaterialTab": {
-        "doc": "切到物资页签。模拟器识别「物资」文字；PC 在 resource_pc 覆盖成固定坐标。",
+        "doc": "切到物资页签。剧情模式地图可能没有物资页签，右下角同一位置是「英雄难度」，所以必须用 OCR 找「物资」，不能写死坐标。",
         "recognition": "OCR",
         "expected": [
             "物资"
@@ -288,6 +328,7 @@
         "doc": "挑战推图子任务的闸门。必须直接进 CurrentChallenge 而不是 ChallengeLoop：闸门是 DirectHit，没有 pop 出来的框时 EnterChallenge 的 target 取不到框，任务会 Failed。",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-ReturnBeforeChallenge",
             "TimeLimitedEvents-LargeStageProgress-CurrentChallenge",
             "TimeLimitedEvents-LargeStageProgress-ChallengeLoopDone"
         ]
@@ -413,6 +454,7 @@
         "doc": "活动奖励领取的闸门，领一次就消耗掉",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-LargeStageProgress-ReturnBeforeReward",
             "TimeLimitedEvents-LargeStageProgress-RewardLoop"
         ]
     },
