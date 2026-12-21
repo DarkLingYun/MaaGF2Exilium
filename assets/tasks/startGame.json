@@ -7,5 +7,63 @@
       "description": "$启动少女前线2说明",
       "default_check": true
     }
-  ]
+  ],
+  "pretask": {
+    "name": "StartGamePC",
+    "label": "$pretask.StartGamePC.label",
+    "description": "$pretask.StartGamePC.description",
+    "controller": ["桌面端-前台", "桌面端-后台"],
+    "exec": "python/python.exe",
+    "args": ["-u", "./agent/start_game_pc.py"],
+    "option": ["StartGamePCPath", "StartGamePCGameSetting"]
+  },
+  "option": {
+    "StartGamePCPath": {
+      "type": "input",
+      "label": "$option.StartGamePCPath.label",
+      "description": "$option.StartGamePCPath.description",
+      "inputs": [
+        {
+          "name": "GameExe",
+          "label": "$option.StartGamePCPath.GameExe.label",
+          "default": "",
+          "input_type": "file",
+          "pipeline_type": "string",
+          "verify": "^\"?.+[\\\\/][Gg][Ff]2_[Ee]xilium\\.exe\"?$",
+          "pattern_msg": "$option.StartGamePCPath.GameExe.pattern_msg"
+        }
+      ]
+    },
+    "StartGamePCGameSetting": {
+      "type": "switch",
+      "label": "$option.StartGamePCGameSetting.label",
+      "description": "$option.StartGamePCGameSetting.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "option": ["StartGamePCResolution"]
+        },
+        {
+          "name": "No"
+        }
+      ]
+    },
+    "StartGamePCResolution": {
+      "type": "select",
+      "label": "$option.StartGamePCResolution.label",
+      "default_case": "6",
+      "cases": [
+        { "name": "0", "label": "$option.StartGamePCResolution.case.fullscreen.label" },
+        { "name": "1", "label": "$option.StartGamePCResolution.case.maximized.label" },
+        { "name": "2", "label": "1680 x 1050" },
+        { "name": "3", "label": "1600 x 900" },
+        { "name": "4", "label": "1366 x 768" },
+        { "name": "5", "label": "1280 x 1024" },
+        { "name": "6", "label": "1280 x 720" },
+        { "name": "7", "label": "1024 x 768" },
+        { "name": "8", "label": "800 x 600" }
+      ]
+    }
+  }
 }
