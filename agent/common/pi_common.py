@@ -2,14 +2,34 @@
 """
 
 import json
+import os
 import re
 
 from maa.pipeline import JOCR
 
 
 def log(prefix, message):
-    """agent 的 stdout 会被 GUI 捕获显示，所以直接 print 并立刻 flush。"""
+    """用户需要看见的日志：失败、缺配置、预算用尽、关卡卡住、异常。
+
+    agent 的 stdout 会被 GUI 原样转发到日志面板，所有级别都显示成 INFO，
+    没有第二个通道。所以这里**只放用户值得知道的事件**——逐帧、逐次的常规进度
+    走 `debug()`，否则日志会被刷屏。
+
+    消息一律写英文：这里是开发者日志，没有语言通道。真正给用户看的文案
+    （任务名、`doc`、option 标签、配置节点 `attach`）走资源层多语言覆盖，
+    不要硬编码在 Python 里。
+    """
     print(f"[{prefix}] {message}", flush=True)
+
+
+def debug(prefix, message):
+    """排查用的明细日志：默认不打印，设 `MAA_AGENT_DEBUG=1` 才输出。
+
+    常规进度（第几次滑动、选了哪一关、读数是多少）走这里，这样 UI 日志里
+    只剩用户真正需要看见的事件。同样是英文。
+    """
+    if os.environ.get("MAA_AGENT_DEBUG"):
+        print(f"[{prefix}][DEBUG] {message}", flush=True)
 
 
 def load_param(raw):

@@ -1,0 +1,13 @@
+{
+    "TimeLimitedEvents-Chapter-Current": {
+        "doc": "EN: match the 'Supply x%' progress line only; entries that show just 'Story x%' (e.g. the unreleased next stage) have no Supply mode and must not be picked for sweeping",
+        "custom_recognition_param": {
+            "key": "chapter",
+            "expected": [
+                "Supply\\d+%"
+            ],
+            "match": "normalized",
+            "order": "right"
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "ShiningStarWish-Sweep-Try": {
+        "doc": "EN client: the boss page's Auto button (verified 2026-12-06 on the Global client).",
+        "expected": [
+            "^Auto$"
+        ]
+    },
+    "ShiningStarWish-Sweep-TryAfterBattle": {
+        "doc": "EN client: the boss page's Auto button (verified 2026-12-06 on the Global client).",
+        "expected": [
+            "^Auto$"
+        ]
+    },
+    "ShiningStarWish-Sweep-TicketShopCancel": {
+        "doc": "EN client: the ticket shop dialog's Cancel button (verified 2026-12-06).",
+        "expected": [
+            "^Cancel$"
+        ]
+    },
+    "ShiningStarWish-AfterBattle": {
+        "doc": "EN client: bottom-left 'Supported Doll' label on the boss page (verified 2026-12-06).",
+        "expected": [
+            "Supported Doll"
+        ]
+    }
+}

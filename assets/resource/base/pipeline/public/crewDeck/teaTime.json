@@ -1,0 +1,457 @@
+{
+    "CrewDeck-TeaTime-Start": {
+        "doc": "茶歇一刻子任务入口：已有饮用效果时跳过，否则走向饮品台",
+        "max_hit": 1,
+        "next": [
+            "[JumpBack]CrewDeck-TeaTime-GoToLounge",
+            "CrewDeck-TeaTime-DrinkEffectActive",
+            "CrewDeck-TeaTime-Unlocked",
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-TeaTime-GoToLounge": {
+        "doc": "先传送到休憩大厅",
+        "max_hit": 1,
+        "next": [
+            "CrewDeck-GoToLounge"
+        ]
+    },
+    "CrewDeck-TeaTime-DrinkEffectActive": {
+        "doc": "左下角已有饮用效果图标，说明今天已经喝过",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/BottomLeft-DrinkEffect.png",
+        "green_mask": true,
+        "roi": [
+            12,
+            612,
+            178,
+            94
+        ]
+    },
+    "CrewDeck-TeaTime-Unlocked": {
+        "doc": "接近饮品台：茶杯图标可见或已识别到等级文字",
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "template": "CrewDeck/TeaTime.png",
+                "roi": [
+                    533,
+                    131,
+                    731,
+                    573
+                ],
+                "green_mask": true
+            },
+            {
+                "doc": "有时候茶杯图标会被挡，识别等级够高也行",
+                "recognition": "OCR",
+                "expected": "Lv\\.\\d{2,}"
+            }
+        ],
+        "next": [
+            "CrewDeck-TeaTime-ClimbStairs"
+        ]
+    },
+    "CrewDeck-TeaTime-ClimbStairs": {
+        "doc": "按住台阶上移，把角色送到吧台层",
+        "action": "Swipe",
+        "begin": [
+            190,
+            538
+        ],
+        "end": [
+            170,
+            518
+        ],
+        "end_hold": 6500,
+        "next": [
+            "CrewDeck-TeaTime-WalkToCounter"
+        ]
+    },
+    "CrewDeck-TeaTime-WalkToCounter": {
+        "doc": "微调靠近吧台，直到出现「茶歇一刻」交互提示",
+        "action": "Swipe",
+        "begin": [
+            190,
+            538
+        ],
+        "end": [
+            210,
+            525
+        ],
+        "end_hold": 500,
+        "max_hit": 30,
+        "next": [
+            "CrewDeck-TeaTime-EnterArea",
+            "CrewDeck-TeaTime-WalkToCounter",
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-TeaTime-EnterArea": {
+        "doc": "点击吧台交互点进入点单页",
+        "recognition": "OCR",
+        "expected": "茶歇一刻",
+        "action": "Click",
+        "next": [
+            "CrewDeck-TeaTime-EnterArea",
+            "CrewDeck-TeaTime-ConfirmEnter"
+        ]
+    },
+    "CrewDeck-TeaTime-ConfirmEnter": {
+        "doc": "确认点单页已打开（左侧出现饮品分类）",
+        "recognition": "OCR",
+        "expected": [
+            "经典饮品",
+            "当期特饮"
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-TeaTime-AlreadyDrankToday",
+            "CrewDeck-TeaTime-ScrollToSpecial",
+            "CrewDeck-TeaTime-SelectDrink",
+            "CrewDeck-TeaTime-ScrollDrinkList",
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-TeaTime-AlreadyDrankToday": {
+        "doc": "点单页显示「今日已饮用」",
+        "recognition": "OCR",
+        "expected": "今日已饮用",
+        "next": [
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-TeaTime-SelectDrink": {
+        "doc": "roi只覆盖左侧饮品卡牌区，避开右侧动态背景和底部居中的收藏星标按钮",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Star.png",
+        "roi": [
+            30,
+            75,
+            370,
+            545
+        ],
+        "action": "Click",
+        "order_by": "Score",
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-TeaTime-MakeDrink"
+        ]
+    },
+    "CrewDeck-TeaTime-ScrollDrinkList": {
+        "doc": "星标不在当前屏时下滑查找；roi避开右侧动态背景，画面不再变化即到底",
+        "recognition": "Custom",
+        "custom_recognition": "scroll_end",
+        "custom_recognition_param": {
+            "roi": [
+                30,
+                100,
+                280,
+                460
+            ],
+            "max_scroll": 15,
+            "probe_on_same": true
+        },
+        "action": "Swipe",
+        "begin": [
+            175,
+            550
+        ],
+        "end": [
+            175,
+            260
+        ],
+        "duration": 600,
+        "end_hold": 400,
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                30,
+                100,
+                280,
+                460
+            ],
+            "timeout": 3000
+        },
+        "max_hit": 24,
+        "next": [
+            "CrewDeck-TeaTime-SelectDrink",
+            "CrewDeck-TeaTime-ScrollDrinkList",
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-TeaTime-MakeDrink": {
+        "doc": "点「制作」开始制作饮品",
+        "recognition": "OCR",
+        "expected": "^制作$",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmMake"
+        ]
+    },
+    "CrewDeck-TeaTime-ConfirmMake": {
+        "doc": "制作确认框的「确认」；取最下方一个，避开页面其他确认按钮",
+        "recognition": "OCR",
+        "expected": "确认",
+        "order_by": "Vertical",
+        "index": -1,
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "timeout": 60000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult",
+            "CrewDeck-TeaTime-TopicsShown",
+            "CrewDeck-TeaTime-TurnOnAuto",
+            "CrewDeck-TeaTime-SkipAnimation"
+        ]
+    },
+    "CrewDeck-TeaTime-SkipAnimation": {
+        "doc": "跳过制作动画",
+        "recognition": "OCR",
+        "expected": [
+            "跳过动画",
+            "跳过"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult",
+            "CrewDeck-TeaTime-SkipAnimation"
+        ]
+    },
+    "CrewDeck-TeaTime-ConfirmResult": {
+        "doc": "制作结果弹窗的「确认」",
+        "recognition": "OCR",
+        "expected": "确认",
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 500,
+            "target": [
+                0,
+                0,
+                438,
+                212
+            ]
+        },
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult",
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-TeaTime-ScrollToSpecial": {
+        "doc": "Today's Special option: nudge the drink grid down a little at a time until the special can be selected",
+        "enabled": false,
+        "action": "Swipe",
+        "begin": [
+            200,
+            550
+        ],
+        "end": [
+            200,
+            400
+        ],
+        "duration": 600,
+        "end_hold": 400,
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                35,
+                70,
+                345,
+                620
+            ]
+        },
+        "max_hit": 3,
+        "next": [
+            "CrewDeck-TeaTime-SpecialHeader",
+            "CrewDeck-TeaTime-ScrollToSpecial",
+            "CrewDeck-TeaTime-BackToStarredDrink"
+        ]
+    },
+    "CrewDeck-TeaTime-SpecialHeader": {
+        "doc": "The 当期特饮 (Today's Special) header; the week's special is always the first card below it",
+        "recognition": "OCR",
+        "expected": "当期特饮",
+        "roi": [
+            35,
+            40,
+            345,
+            640
+        ],
+        "next": [
+            "CrewDeck-TeaTime-SelectSpecialDrink",
+            "CrewDeck-TeaTime-ScrollToSpecial",
+            "CrewDeck-TeaTime-BackToStarredDrink"
+        ]
+    },
+    "CrewDeck-TeaTime-SelectSpecialDrink": {
+        "doc": "First card below the header, only if it is yellow (a locked special is dark)",
+        "recognition": "ColorMatch",
+        "roi": "CrewDeck-TeaTime-SpecialHeader",
+        "roi_offset": [
+            -10,
+            20,
+            30,
+            136
+        ],
+        "lower": [
+            200,
+            165,
+            105
+        ],
+        "upper": [
+            250,
+            225,
+            185
+        ],
+        "count": 3000,
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-TeaTime-MakeDrink"
+        ]
+    },
+    "CrewDeck-TeaTime-BackToStarredDrink": {
+        "doc": "The special is locked or missing: scroll back up and make the starred drink instead",
+        "action": "Swipe",
+        "begin": [
+            200,
+            150
+        ],
+        "end": [
+            200,
+            680
+        ],
+        "duration": 500,
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                35,
+                70,
+                345,
+                620
+            ]
+        },
+        "max_hit": 3,
+        "next": [
+            "CrewDeck-TeaTime-SelectDrink",
+            "CrewDeck-TeaTime-BackToStarredDrink",
+            "CrewDeck-TeaTime-ScrollDrinkList"
+        ]
+    },
+    "CrewDeck-TeaTime-TurnOnAuto": {
+        "doc": "Topic option: the Auto toggle is white while off and yellow while on, so tap it only while it is white",
+        "enabled": false,
+        "recognition": "ColorMatch",
+        "roi": [
+            1000,
+            20,
+            140,
+            40
+        ],
+        "lower": [
+            215,
+            215,
+            215
+        ],
+        "upper": [
+            255,
+            255,
+            255
+        ],
+        "count": 100,
+        "action": "Click",
+        "post_delay": 800,
+        "max_hit": 10,
+        "timeout": 60000,
+        "next": [
+            "CrewDeck-TeaTime-TopicsShown",
+            "CrewDeck-TeaTime-TurnOnAuto"
+        ]
+    },
+    "CrewDeck-TeaTime-TopicsShown": {
+        "doc": "Topic option: any topic icon is showing (the default match method ignores brightness, so read and unread both count); wait for the slide-in to finish",
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Topic-Unread.png",
+        "threshold": 0.8,
+        "roi": [
+            50,
+            195,
+            1130,
+            310
+        ],
+        "post_wait_freezes": {
+            "time": 500,
+            "target": [
+                50,
+                195,
+                410,
+                320
+            ]
+        },
+        "next": [
+            "CrewDeck-TeaTime-PickSpecialTopic",
+            "CrewDeck-TeaTime-PickUnreadTopic",
+            "CrewDeck-TeaTime-PickAnyTopic"
+        ]
+    },
+    "CrewDeck-TeaTime-PickSpecialTopic": {
+        "doc": "The 6th topic (orange icon) only appears after drinking the week's special, so pick it first. Method 10001 compares brightness: read topics are faded and score lower",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Topic-Special.png",
+        "method": 10001,
+        "threshold": 0.97,
+        "roi": [
+            50,
+            195,
+            1130,
+            310
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 120000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult"
+        ]
+    },
+    "CrewDeck-TeaTime-PickUnreadTopic": {
+        "doc": "First unread topic (dark icon). Method 10001: unread scores about 0.99, read about 0.92",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Topic-Unread.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "roi": [
+            50,
+            195,
+            1130,
+            310
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 120000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult"
+        ]
+    },
+    "CrewDeck-TeaTime-PickAnyTopic": {
+        "doc": "Every topic is already read: pick any, so the day still counts",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Topic-Unread.png",
+        "threshold": 0.8,
+        "roi": [
+            50,
+            195,
+            1130,
+            310
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 120000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult"
+        ]
+    }
+}

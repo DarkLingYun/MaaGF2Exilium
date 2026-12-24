@@ -1,0 +1,8 @@
+{
+    "TimeLimitedEvents-Entry-Config": {
+        "doc": "活动入口配置指针。活动选择项写 activity（活动 Info 节点名，如 TimeLimitedEvents-Iliad-Info）；agent 通过 context.get_node_data 读取 attach，再到 Info 节点取挑战/领奖/商店页签的文案和版面。大型活动的当前阶段由 agent 打开活动主页后按布局自动识别，不再由选项指定。activity 为空表示该活动尚未迁移到活动资源包，agent 回落到节点自己的 custom_action_param。本节点只做数据载体，不进任何 next",
+        "attach": {
+            "activity": ""
+        }
+    }
+}

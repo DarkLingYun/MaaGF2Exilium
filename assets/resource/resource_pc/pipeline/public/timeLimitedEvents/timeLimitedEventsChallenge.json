@@ -1,0 +1,24 @@
+{
+    "TimeLimitedEvents-Challenge-Gate": {
+        "doc": "挑战列表的版面参数按模拟器 1280×720 量的，PC 端窗口也是 1280×720 但游戏内 UI 比模拟器小一号（关卡牌更窄，约 180px）。通关判定已经不认牌子上的勾（改成面板里的「特殊奖励」区块，见 base 的 RewardPending / MarkCleared），所以这里不再需要 PC 尺寸的徽标模板和偏移；列表标题 ROI 沿用剧情/物资地图的 PC 值。PC 端实测过忒弥斯棋局和梦中的永无岛两个活动的挑战列表，可以正常进入、跳过已通关关、识别前置/倒计时锁并退出",
+        "enabled": true
+    },
+    "TimeLimitedEvents-Challenge-ListIdle": {
+        "doc": "挑战列表标题「挑战模式」。PC 端标题栏位置和模拟器不同，沿用剧情/物资地图标题的 PC ROI",
+        "roi": [
+            500,
+            20,
+            300,
+            70
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ExitToActivity": {
+        "doc": "同 ListIdle，标题栏 ROI",
+        "roi": [
+            500,
+            20,
+            300,
+            70
+        ]
+    }
+}

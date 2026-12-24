@@ -1,0 +1,25 @@
+{
+    "CrewDeck-TeaTime-AlreadyDrankToday": {
+        "doc": "Tea Time already drunk today: the order button reads Drunk today",
+        "expected": [
+            "Drunk today"
+        ]
+    },
+    "CrewDeck-TeaTime-ConfirmEnter": {
+        "doc": "EN: both section headers wrap onto two lines ('Classic' / 'Drink', 'Today's' / 'Special'); match the first line of either in the left column",
+        "expected": [
+            "^Classic$",
+            "^Today.s$"
+        ],
+        "roi": [
+            30,
+            60,
+            200,
+            600
+        ]
+    },
+    "CrewDeck-TeaTime-SpecialHeader": {
+        "doc": "EN: the header wraps ('Today's' / 'Special'); anchor on the second line, which stays in view longer",
+        "expected": "^Special$"
+    }
+}

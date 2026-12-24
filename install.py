@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import shutil
+import subprocess
 import sys
 import json
 import os
@@ -93,8 +94,24 @@ def install_resource():
     with open(install_path / "interface.json", "r", encoding="utf-8") as f:
         interface = json.load(f)
 
+    # 先由生成器整份重写仓库里的两份生成物：手动列表
+    # （assets/options/timeLimitedEventsModes.json）和活动资源包里的自动注册表
+    # （options/timeLimitedEvents/.../autoRegistry.json）。
+    generate_activity_options()
+
+    # 活动入口节点按活动拆在 options/timeLimitedEvents 下，它同时是 resource.path
+    # 里的一个额外资源包；import 只复制单个 PI 片段，这里把整个目录带过去
+    # （生成好的 autoRegistry.json 也随目录一起复制）。
+    event_bundle = working_dir / "assets" / "options" / "timeLimitedEvents"
+    if event_bundle.exists():
+        shutil.copytree(
+            event_bundle,
+            install_path / "options" / "timeLimitedEvents",
+            dirs_exist_ok=True,
+        )
+
     # 复制 interface.json 通过 import 引入的 task / option / preset 片段，
-    # 保持相对路径，否则发行包里会只剩一个空的 task 列表。
+    # 保持相对路径，否则发行包里会只剩一个空的 task 列表。生成好的手动列表也在这步复制。
     copy_interface_imports(interface, working_dir / "assets", install_path)
 
     # 复制 ProjectInterface V2 的多语言词条文件（interface.json 中 $key 显示字段依赖它们）
@@ -121,6 +138,22 @@ def install_resource():
 
     with open(install_path / "interface.json", "w", encoding="utf-8") as f:
         json.dump(interface, f, ensure_ascii=False, indent=4)
+
+
+def generate_activity_options():
+    """把活动文件汇总成手动选项列表与自动识别注册表。
+
+    生成器自己是个 CLI（`scripts/gen_activity_options.py`），这里只负责在正确的时机调它：
+    它整份重写仓库里的 `assets/options/timeLimitedEventsModes.json` 和活动资源包里的
+    `autoRegistry.json`；随后的 import 复制和资源包目录复制再把两份生成物带进 install。
+    """
+    subprocess.run(
+        [
+            sys.executable,
+            str(working_dir / "scripts" / "gen_activity_options.py"),
+        ],
+        check=True,
+    )
 
 
 def install_chores():

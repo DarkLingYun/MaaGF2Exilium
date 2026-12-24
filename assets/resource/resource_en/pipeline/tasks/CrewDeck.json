@@ -1,0 +1,8 @@
+{
+    "CrewDeck-LevelUp": {
+        "doc": "Crew Deck level-up toast",
+        "expected": [
+            "Crew Deck Level Up"
+        ]
+    }
+}

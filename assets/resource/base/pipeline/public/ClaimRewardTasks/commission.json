@@ -87,7 +87,7 @@
         ]
     },
     "enterJourneyWitnessTab": {
-        "doc": "进入危途见证",
+        "doc": "进入危途见证，该页面加载十分缓慢，这里只等待8秒，不领取其实也不会有损失",
         "recognition": "OCR",
         "roi": [
             516,
@@ -97,6 +97,7 @@
         ],
         "expected": "危途见证",
         "action": "Click",
+        "post_delay": 8000,
         "next": [
             "claimJourneyWitnessReward",
             "enterJourneyMileStoneTab"

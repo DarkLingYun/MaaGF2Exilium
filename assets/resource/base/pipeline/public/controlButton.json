@@ -8,7 +8,7 @@
             "[JumpBack]clickBackButton",
             "[JumpBack]点击空白处关闭-通用",
             "[JumpBack]指挥官等级提升-通用",
-            "[JumpBack]退出活动层-活动层通用",
+            "[JumpBack]CrewDeck-Exit",
             "[JumpBack]StartGame"
         ]
     },
@@ -35,7 +35,9 @@
         "template": [
             "公用按钮组件/关闭按钮_gray.png",
             "公用按钮组件/关闭按钮_black.png",
-            "公用按钮组件/智能导航光屏关闭按钮_gray.png"
+            "公用按钮组件/关闭按钮_black_v2.png",
+            "公用按钮组件/智能导航光屏关闭按钮_gray.png",
+            "公用按钮组件/关闭按钮_格琳喵喵封物资窗口.png"
         ],
         "action": "Click",
         "green_mask": true,
@@ -46,6 +48,7 @@
     "clickBackButton": {
         "recognition": "TemplateMatch",
         "template": [
+            "公用按钮组件/返回上一页_white_v2.png",
             "公用按钮组件/返回上一页_gray_v2.png",
             "公用按钮组件/返回上一页_black_v2.png"
         ],

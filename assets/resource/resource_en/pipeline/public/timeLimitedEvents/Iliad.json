@@ -1,0 +1,13 @@
+{
+    "TimeLimitedEvents-Iliad-Shop": {
+        "doc": "EN: 'Legacy of Troy' may wrap into two lines",
+        "custom_recognition_param": {
+            "expected": [
+                "Legacy of Troy",
+                "Legacy",
+                "Troy"
+            ],
+            "order": "score"
+        }
+    }
+}

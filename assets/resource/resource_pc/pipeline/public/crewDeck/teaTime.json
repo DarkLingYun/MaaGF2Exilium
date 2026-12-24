@@ -1,0 +1,297 @@
+{
+    "CrewDeck-TeaTime-Unlocked": {
+        "doc": "PC 端接近饮品台后开始转向吧台",
+        "next": [
+            "CrewDeck-TeaTime-TurnCoarse"
+        ]
+    },
+    "CrewDeck-TeaTime-TurnCoarse": {
+        "doc": "粗调转向：杯子图标还没进入画面右侧就从下一项开始，进入右带后转细调。roi 左边界 840 意味着图标必须完整落在 840 右侧（中心 x >= 870）才命中",
+        "next": [
+            "CrewDeck-TeaTime-AtFineBand",
+            "CrewDeck-TeaTime-TurnCoarseOnce"
+        ]
+    },
+    "CrewDeck-TeaTime-AtFineBand": {
+        "doc": "杯子图标完整落在 roi 内即认为接近目标朝向。模板用CrewDeck/TeaTime-Ring/ 下的多尺度模板（文件名即像素宽）",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/TeaTime-Ring/54.png",
+            "CrewDeck/TeaTime-Ring/57.png",
+            "CrewDeck/TeaTime-Ring/60.png",
+            "CrewDeck/TeaTime-Ring/63.png",
+            "CrewDeck/TeaTime-Ring/66.png",
+            "CrewDeck/TeaTime-Ring/69.png",
+            "CrewDeck/TeaTime-Ring/72.png"
+        ],
+        "green_mask": true,
+        "roi": [
+            840,
+            80,
+            440,
+            420
+        ],
+        "next": [
+            "CrewDeck-TeaTime-TurnFine"
+        ]
+    },
+    "CrewDeck-TeaTime-TurnCoarseOnce": {
+        "doc": "左方向键按 250ms（200~300ms 小步，人物不会一步冲过头，也留出识别时间）",
+        "action": "LongPressKey",
+        "key": 37,
+        "duration": 250,
+        "max_hit": 8,
+        "next": [
+            "CrewDeck-TeaTime-TurnCoarse"
+        ]
+    },
+    "CrewDeck-TeaTime-TurnFine": {
+        "doc": "细调转向：杯子中心 x >= 950（roi 左边界 920 + 图标半宽）就该停了。10 次 120ms 盲转用完还没对齐就直接上台阶——上台阶后的 BarAlign 会重新用吧台图标闭环，比起直接失败更划算",
+        "next": [
+            "CrewDeck-TeaTime-Aligned",
+            "CrewDeck-TeaTime-TurnFineOnce",
+            "CrewDeck-TeaTime-Climb"
+        ]
+    },
+    "CrewDeck-TeaTime-Aligned": {
+        "doc": "朝向对齐：杯子图标完全进入 roi 左边界 920 之后。此时位置与旧版闭环停车点（cx >= 950）一致",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/TeaTime-Ring/54.png",
+            "CrewDeck/TeaTime-Ring/57.png",
+            "CrewDeck/TeaTime-Ring/60.png",
+            "CrewDeck/TeaTime-Ring/63.png",
+            "CrewDeck/TeaTime-Ring/66.png",
+            "CrewDeck/TeaTime-Ring/69.png",
+            "CrewDeck/TeaTime-Ring/72.png"
+        ],
+        "green_mask": true,
+        "roi": [
+            920,
+            80,
+            360,
+            420
+        ],
+        "next": [
+            "CrewDeck-TeaTime-Climb"
+        ]
+    },
+    "CrewDeck-TeaTime-TurnFineOnce": {
+        "doc": "细调左转 120ms，靠近目标时只走一小步",
+        "action": "LongPressKey",
+        "key": 37,
+        "duration": 120,
+        "max_hit": 10,
+        "next": [
+            "CrewDeck-TeaTime-TurnFine"
+        ]
+    },
+    "CrewDeck-TeaTime-Climb": {
+        "doc": "上台阶：W 小步走 3 次（不同身高角色需要的步数不同，没走到位的由 CrewDeck-TeaTime-Recover 兜底）",
+        "action": "LongPressKey",
+        "key": 87,
+        "duration": 250,
+        "max_hit": 3,
+        "next": [
+            "CrewDeck-TeaTime-Climb",
+            "CrewDeck-TeaTime-BarAlign"
+        ]
+    },
+    "CrewDeck-TeaTime-BarAlign": {
+        "doc": "上完台阶后用吧台茶杯图标闭环对准朝向：左转图标在屏幕上右移、右转图标左移。只保留 250ms 步长（120ms 有加速段，实际只转 30~70px，收敛太慢）。三段 roi 互相重叠、没有空档：中线带覆盖中心约 430~890（与历史成功落点 457~846 对齐），两侧各 250ms 转一步即可落回带内，所以最多两轮就收敛",
+        "next": [
+            "CrewDeck-TeaTime-BarCentered",
+            "CrewDeck-TeaTime-BarFarRight",
+            "CrewDeck-TeaTime-BarFarLeft",
+            "CrewDeck-TeaTime-BarNudge"
+        ]
+    },
+    "CrewDeck-TeaTime-BarCentered": {
+        "doc": "茶杯图标落在中线容差带内（按图标左边 x 落在 400~920 算，折合中心约 430~890）。历史成功落点 457~846，取宽一点避免 250ms 步长在两段空档间来回跳。模板用CrewDeck/TeaTime-Bar/ 下从生产视角裁的杯子阶梯（54~99），阈值 0.8：实测真命中 ≥0.90、贴边被裁掉一半 ≈0.75、MENU 图标和杂项 ≤0.60",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/TeaTime-Bar/Cup54.png",
+            "CrewDeck/TeaTime-Bar/Cup57.png",
+            "CrewDeck/TeaTime-Bar/Cup60.png",
+            "CrewDeck/TeaTime-Bar/Cup63.png",
+            "CrewDeck/TeaTime-Bar/Cup66.png",
+            "CrewDeck/TeaTime-Bar/Cup69.png",
+            "CrewDeck/TeaTime-Bar/Cup72.png",
+            "CrewDeck/TeaTime-Bar/Cup75.png",
+            "CrewDeck/TeaTime-Bar/Cup78.png",
+            "CrewDeck/TeaTime-Bar/Cup81.png",
+            "CrewDeck/TeaTime-Bar/Cup84.png",
+            "CrewDeck/TeaTime-Bar/Cup87.png",
+            "CrewDeck/TeaTime-Bar/Cup90.png",
+            "CrewDeck/TeaTime-Bar/Cup93.png",
+            "CrewDeck/TeaTime-Bar/Cup96.png",
+            "CrewDeck/TeaTime-Bar/Cup99.png"
+        ],
+        "green_mask": true,
+        "roi": [
+            400,
+            80,
+            520,
+            220
+        ],
+        "next": [
+            "CrewDeck-TeaTime-Walk"
+        ]
+    },
+    "CrewDeck-TeaTime-BarFarLeft": {
+        "doc": "图标明显偏左（中心约 470 以左）：左方向键 250ms，图标右移约 244px 回带。roi 右边界 520 与中线带左边界有重叠，不留空档",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/TeaTime-Bar/Cup54.png",
+            "CrewDeck/TeaTime-Bar/Cup57.png",
+            "CrewDeck/TeaTime-Bar/Cup60.png",
+            "CrewDeck/TeaTime-Bar/Cup63.png",
+            "CrewDeck/TeaTime-Bar/Cup66.png",
+            "CrewDeck/TeaTime-Bar/Cup69.png",
+            "CrewDeck/TeaTime-Bar/Cup72.png",
+            "CrewDeck/TeaTime-Bar/Cup75.png",
+            "CrewDeck/TeaTime-Bar/Cup78.png",
+            "CrewDeck/TeaTime-Bar/Cup81.png",
+            "CrewDeck/TeaTime-Bar/Cup84.png",
+            "CrewDeck/TeaTime-Bar/Cup87.png",
+            "CrewDeck/TeaTime-Bar/Cup90.png",
+            "CrewDeck/TeaTime-Bar/Cup93.png",
+            "CrewDeck/TeaTime-Bar/Cup96.png",
+            "CrewDeck/TeaTime-Bar/Cup99.png"
+        ],
+        "green_mask": true,
+        "roi": [
+            0,
+            80,
+            520,
+            220
+        ],
+        "action": "LongPressKey",
+        "key": 37,
+        "duration": 250,
+        "max_hit": 6,
+        "next": [
+            "CrewDeck-TeaTime-BarAlign"
+        ]
+    },
+    "CrewDeck-TeaTime-BarFarRight": {
+        "doc": "图标明显偏右（中心约 850 以右）：右方向键 250ms，图标左移约 244px 回带。roi 左边界 800 与中线带右边界有重叠，不留空档",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/TeaTime-Bar/Cup54.png",
+            "CrewDeck/TeaTime-Bar/Cup57.png",
+            "CrewDeck/TeaTime-Bar/Cup60.png",
+            "CrewDeck/TeaTime-Bar/Cup63.png",
+            "CrewDeck/TeaTime-Bar/Cup66.png",
+            "CrewDeck/TeaTime-Bar/Cup69.png",
+            "CrewDeck/TeaTime-Bar/Cup72.png",
+            "CrewDeck/TeaTime-Bar/Cup75.png",
+            "CrewDeck/TeaTime-Bar/Cup78.png",
+            "CrewDeck/TeaTime-Bar/Cup81.png",
+            "CrewDeck/TeaTime-Bar/Cup84.png",
+            "CrewDeck/TeaTime-Bar/Cup87.png",
+            "CrewDeck/TeaTime-Bar/Cup90.png",
+            "CrewDeck/TeaTime-Bar/Cup93.png",
+            "CrewDeck/TeaTime-Bar/Cup96.png",
+            "CrewDeck/TeaTime-Bar/Cup99.png"
+        ],
+        "green_mask": true,
+        "roi": [
+            800,
+            80,
+            480,
+            220
+        ],
+        "action": "LongPressKey",
+        "key": 39,
+        "duration": 250,
+        "max_hit": 6,
+        "next": [
+            "CrewDeck-TeaTime-BarAlign"
+        ]
+    },
+    "CrewDeck-TeaTime-BarNudge": {
+        "doc": "兜底：图标在画面外或贴着右边缘被裁掉（阈值 0.8 匹配不上，实测只露一半 ≈0.75）时右转 250ms 再找，最多 6 次",
+        "action": "LongPressKey",
+        "key": 39,
+        "duration": 250,
+        "max_hit": 6,
+        "next": [
+            "CrewDeck-TeaTime-BarAlign"
+        ]
+    },
+    "CrewDeck-TeaTime-Walk": {
+        "doc": "先看交互提示：出现了就按 F 进入；没有就再走一小步；4 步走完还没有，就去兜底重试",
+        "next": [
+            "CrewDeck-TeaTime-EnterArea",
+            "CrewDeck-TeaTime-Step",
+            "CrewDeck-TeaTime-RecoverLeft"
+        ]
+    },
+    "CrewDeck-TeaTime-Step": {
+        "doc": "W 小步前进 250ms，走一步就回头重新识别提示",
+        "action": "LongPressKey",
+        "key": 87,
+        "duration": 250,
+        "max_hit": 4,
+        "next": [
+            "CrewDeck-TeaTime-Walk"
+        ]
+    },
+    "CrewDeck-TeaTime-RecoverLeft": {
+        "doc": "兜底重试第一步：左转 3 次回正（离开吧台/栏杆的阻挡）",
+        "action": "LongPressKey",
+        "key": 37,
+        "duration": 250,
+        "max_hit": 3,
+        "next": [
+            "CrewDeck-TeaTime-RecoverLeft",
+            "CrewDeck-TeaTime-RecoverStep"
+        ]
+    },
+    "CrewDeck-TeaTime-RecoverStep": {
+        "doc": "兜底重试第二步：补上 W，走完身高差出来的那一级台阶",
+        "action": "LongPressKey",
+        "key": 87,
+        "duration": 250,
+        "max_hit": 1,
+        "next": [
+            "CrewDeck-TeaTime-RecoverStep",
+            "CrewDeck-TeaTime-RecoverRight"
+        ]
+    },
+    "CrewDeck-TeaTime-RecoverRight": {
+        "doc": "兜底重试第三步：右转 3 次重新对准吧台，然后继续小步前进找提示",
+        "action": "LongPressKey",
+        "key": 39,
+        "duration": 250,
+        "max_hit": 3,
+        "next": [
+            "CrewDeck-TeaTime-RecoverRight",
+            "CrewDeck-TeaTime-WalkRetry"
+        ]
+    },
+    "CrewDeck-TeaTime-WalkRetry": {
+        "doc": "重试后多走几步再找提示；仍然找不到就返回活动层，避免卡在原地",
+        "next": [
+            "CrewDeck-TeaTime-EnterArea",
+            "CrewDeck-TeaTime-StepRetry",
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-TeaTime-StepRetry": {
+        "doc": "重试阶段的小步前进，预算放宽到 8 步",
+        "action": "LongPressKey",
+        "key": 87,
+        "duration": 250,
+        "max_hit": 8,
+        "next": [
+            "CrewDeck-TeaTime-WalkRetry"
+        ]
+    },
+    "CrewDeck-TeaTime-EnterArea": {
+        "doc": "按 F 进入茶歇一刻",
+        "action": "ClickKey",
+        "key": 70
+    }
+}

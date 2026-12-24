@@ -1,0 +1,72 @@
+{
+    "TimeLimitedEvents-Challenge-Enter": {
+        "doc": "活动主页底部卡片和挑战列表的页面标题都叫 Challenge（实测帧：活动页卡片 (480,596)，列表标题 (572,50)），所以两个都收。已经在列表里时点标题不会触发任何操作",
+        "expected": [
+            "^Challenge$",
+            "^Challenge Mode$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-Challenge": {
+        "doc": "关卡面板底部的 Challenge 按钮（面板开在右侧，按钮区 ROI 与 base 相同）",
+        "expected": [
+            "^Challenge$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-RewardPending": {
+        "doc": "面板里的奖励区块：还在就说明这一关没通关（通关时自动领取、区块消失）。英文客户端实测文案是 Exclusive Rewards（2026-11-27 PC 英文帧），不是「特殊奖励」的字面翻译；Special Reward 留作别的活动可能用的写法",
+        "expected": [
+            "Exclusive Rewards",
+            "Special Reward"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ClickChallenge": {
+        "doc": "面板底部的 Challenge 按钮，点它进作战部署；识别区与 Challenge 节点相同",
+        "expected": [
+            "^Challenge$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-Locked": {
+        "doc": "关卡面板底部的锁提示：前置关未完成是 Complete the preceding stage（实测整行 (912,647)），每日解锁倒计时是 3 hours 45 minutes 这种格式。两段文案都只出现在面板按钮区，误判风险低",
+        "expected": [
+            "Complete the preceding stage",
+            "hour",
+            "minute"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ListIdle": {
+        "doc": "挑战列表标题：实测英文客户端就是 Challenge（正上方还有一行 Themis' Game 之类的活动名，不匹配）",
+        "expected": [
+            "^Challenge$",
+            "^Challenge Mode$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ExitToActivity": {
+        "doc": "同 ListIdle，标题栏 Challenge",
+        "expected": [
+            "^Challenge$",
+            "^Challenge Mode$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ActivityPage": {
+        "doc": "活动主页。小型活动是三张模式卡片（Challenge / Supply / Story，实测坐标 (480,596) / (698,595) / (916,594)）；大型活动是阶段入口下面的进度行（Story 100% / Supply 100%），所以还要认带百分号的进度文案，否则退出挑战列表时会一路退到主菜单（2026-11-27 PC 英文实测）",
+        "expected": [
+            "^Story$",
+            "^Supply$",
+            "Story\\s*[0-9]+%",
+            "Supply\\s*[0-9]+%"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-BackToLoop": {
+        "doc": "Back to the challenge list after a battle. EN title is Challenge / Challenge Mode",
+        "expected": [
+            "^Challenge$",
+            "^Challenge Mode$"
+        ],
+        "roi": [
+            450,
+            10,
+            380,
+            100
+        ]
+    }
+}

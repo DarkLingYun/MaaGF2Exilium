@@ -1,0 +1,302 @@
+{
+    "CrewDeck-Start": {
+        "doc": "活动层任务入口：依次执行各子任务后退出活动层",
+        "next": [
+            "[JumpBack]CrewDeck-EnsureEntered",
+            "[JumpBack]CrewDeck-SwitchToCommander",
+            "[JumpBack]CrewDeck-DeliciousCuisine-Start",
+            "[JumpBack]CrewDeck-TeaTime-Start",
+            "[JumpBack]CrewDeck-RecreationPoint-Start",
+            "[JumpBack]CrewDeck-Plant-Start",
+            "CrewDeck-Exit"
+        ]
+    },
+    "CrewDeck-LevelUp": {
+        "doc": "活动层升级提示，点空白关闭",
+        "recognition": "OCR",
+        "expected": [
+            "活动层等级提升",
+            "等级提升"
+        ],
+        "next": [
+            "点击空白处关闭-通用"
+        ]
+    },
+    "CrewDeck-Entered": {
+        "doc": "已进入活动层：左上角退出按钮可见",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/ControlButton-Exit.png",
+        "green_mask": true,
+        "post_wait_freezes": 800
+    },
+    "CrewDeck-EnsureEntered": {
+        "doc": "任务开始前确保处于活动层（只执行一次）",
+        "max_hit": 1,
+        "next": [
+            "CrewDeck-Enter"
+        ]
+    },
+    "CrewDeck-EnterFromHome": {
+        "doc": "首页点击「活动层」入口",
+        "recognition": "OCR",
+        "expected": [
+            "^活动层$"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 600,
+        "next": [
+            "CrewDeck-Entered",
+            "[JumpBack]CrewDeck-Loading",
+            "CrewDeck-EnterFromHome"
+        ]
+    },
+    "CrewDeck-Loading": {
+        "doc": "活动层传送/切换中的加载遮罩",
+        "recognition": "OCR",
+        "expected": [
+            "移动中"
+        ],
+        "post_delay": 1000
+    },
+    "CrewDeck-Enter": {
+        "doc": "从任意界面进入活动层，同时处理首页入口和升级弹窗",
+        "next": [
+            "CrewDeck-Entered",
+            "[JumpBack]CrewDeck-LevelUp",
+            "CrewDeck-EnterFromHome",
+            "[JumpBack]returnToHomePage"
+        ]
+    },
+    "CrewDeck-GoToLounge": {
+        "doc": "前往休憩大厅：传送列表已开时直接点，否则打开地图快捷前往",
+        "next": [
+            "CrewDeck-LoungeTeleport",
+            "[JumpBack]CrewDeck-OpenMap",
+            "[JumpBack]CrewDeck-Enter"
+        ]
+    },
+    "CrewDeck-OpenMap": {
+        "doc": "点击左上角地图进入快速导航",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/ControlButton-Map.png",
+        "green_mask": true,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                0,
+                576,
+                1280,
+                144
+            ]
+        },
+        "next": [
+            "CrewDeck-OpenMap",
+            "CrewDeck-OpenFastTravel"
+        ]
+    },
+    "CrewDeck-OpenFastTravel": {
+        "doc": "点击地图右下角的「快捷前往」",
+        "recognition": "OCR",
+        "expected": "快捷前往",
+        "action": "Click",
+        "post_delay": 500
+    },
+    "CrewDeck-ScrollFastTravel": {
+        "doc": "下滑快捷前往列表，查找休憩大厅",
+        "action": "Swipe",
+        "begin": [
+            892,
+            685,
+            347,
+            13
+        ],
+        "end": [
+            892,
+            25,
+            347,
+            13
+        ],
+        "end_hold": 800
+    },
+    "CrewDeck-LoungeTeleport": {
+        "doc": "快捷前往列表中的「休憩大厅」条目",
+        "recognition": "OCR",
+        "expected": "休憩大厅",
+        "next": [
+            "CrewDeck-ClickTeleport"
+        ]
+    },
+    "CrewDeck-ClickTeleport": {
+        "doc": "点休憩大厅条目旁的传送按钮；按钮随列表行移动，用上一节点的识别框加偏移定位",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/Map-TeleportButton.png"
+        ],
+        "roi": "CrewDeck-LoungeTeleport",
+        "roi_offset": [
+            77,
+            -23,
+            230,
+            44
+        ],
+        "action": "Click",
+        "next": [
+            "[JumpBack]CrewDeck-Loading",
+            "CrewDeck-Entered",
+            "CrewDeck-ClickTeleport"
+        ]
+    },
+    "CrewDeck-SwitchToCommander": {
+        "doc": "把活动层形象切换为指挥官（只执行一次）",
+        "max_hit": 1,
+        "next": [
+            "CrewDeck-OpenImageManagement"
+        ]
+    },
+    "CrewDeck-OpenImageManagement": {
+        "doc": "点击左上角的形象管理按钮",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/ControlButton-ImageManagement.png",
+        "green_mask": true,
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-ImageManagementOpened",
+            "CrewDeck-OpenImageManagement"
+        ]
+    },
+    "CrewDeck-ImageManagementOpened": {
+        "doc": "形象管理面板已打开",
+        "recognition": "OCR",
+        "expected": [
+            "形象管理"
+        ],
+        "next": [
+            "CrewDeck-CheckCommander"
+        ]
+    },
+    "CrewDeck-CheckCommander": {
+        "doc": "确认当前形象是否为指挥官（或海伦娜）",
+        "recognition": "OCR",
+        "expected": [
+            "指挥官",
+            "海伦娜"
+        ],
+        "next": [
+            "CrewDeck-CommanderSelected",
+            "CrewDeck-ClickCommander"
+        ]
+    },
+    "CrewDeck-CommanderSelected": {
+        "doc": "确认指挥官形象上已有选中勾",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/ImageManagement-Selected.png"
+        ],
+        "roi": "CrewDeck-CheckCommander",
+        "roi_offset": [
+            8,
+            -124,
+            45,
+            98
+        ],
+        "next": [
+            "CrewDeck-ExitImageManagement"
+        ]
+    },
+    "CrewDeck-ClickCommander": {
+        "doc": "点击指挥官形象卡",
+        "recognition": "OCR",
+        "expected": [
+            "指挥官",
+            "海伦娜"
+        ],
+        "action": "Click",
+        "next": [
+            "[JumpBack]CrewDeck-ConfirmSwitch",
+            "CrewDeck-OpenImageManagement"
+        ]
+    },
+    "CrewDeck-ConfirmSwitch": {
+        "doc": "点击切换形象的「确认选择」",
+        "recognition": "OCR",
+        "expected": [
+            "确认选择"
+        ],
+        "action": "Click"
+    },
+    "CrewDeck-CloseWindow": {
+        "doc": "点击活动层 2D 面板/确认框右上角的 X；面板渲染有差异，按三档面板图和确认框图分别匹配",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/CloseButton-RecreationPoint.png",
+            "CrewDeck/CloseButton-Plant.png",
+            "CrewDeck/CloseButton-ImageManagement.png",
+            "CrewDeck/CloseButton-Dialog.png"
+        ],
+        "green_mask": true,
+        "order_by": "Score",
+        "action": "Click",
+        "post_wait_freezes": 800
+    },
+    "CrewDeck-Back": {
+        "doc": "点击活动层 2D 页面左上角的 <；roi 限定左上角，避免和页面内其他箭头混淆",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/BackButton-Dark.png",
+            "CrewDeck/BackButton-Light.png"
+        ],
+        "roi": [
+            0,
+            0,
+            320,
+            140
+        ],
+        "green_mask": true,
+        "order_by": "Score",
+        "action": "Click",
+        "post_wait_freezes": 800
+    },
+    "CrewDeck-ExitImageManagement": {
+        "doc": "收起形象管理面板",
+        "next": [
+            "[JumpBack]CrewDeck-CloseWindow",
+            "CrewDeck-Entered"
+        ]
+    },
+    "CrewDeck-ReturnToDeck": {
+        "doc": "从 2D 面板或子页面退回活动层 3D 场景",
+        "next": [
+            "[JumpBack]CrewDeck-CloseWindow",
+            "[JumpBack]CrewDeck-Back",
+            "[JumpBack]CrewDeck-LevelUp",
+            "CrewDeck-Enter"
+        ]
+    },
+    "CrewDeck-Exit": {
+        "doc": "点击左上角的退出按钮",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/ControlButton-Exit.png",
+        "green_mask": true,
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "next": [
+            "CrewDeck-ConfirmExit",
+            "CrewDeck-Exit"
+        ]
+    },
+    "CrewDeck-ConfirmExit": {
+        "doc": "退出活动层确认框的「确认」",
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "next": [
+            "[JumpBack]CrewDeck-Loading",
+            "HomePage",
+            "CrewDeck-ConfirmExit"
+        ]
+    }
+}

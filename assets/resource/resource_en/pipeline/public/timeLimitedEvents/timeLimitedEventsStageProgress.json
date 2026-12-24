@@ -1,0 +1,59 @@
+{
+    "TimeLimitedEvents-StageProgress-AllStagesCleared": {
+        "doc": "The collection-reward box shows 'All chapter rewards have been claimed': every stage is cleared. The English sentence often wraps into two boxes, so match a short fragment instead of the whole sentence",
+        "expected": [
+            "claimed",
+            "Claimed"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryStuck": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: a story stage is still not cleared after several attempts (the battle may have failed). Later stages stay locked, so the task has stopped; please handle it manually.</span>"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-MaterialStuck": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: a supply stage is still not cleared after several attempts (the battle may have failed or tickets ran out); supply stage pushing has been skipped.</span>"
+        }
+    },
+    "TimeLimitedEvents-StageProgress": {
+        "doc": "Small event entry: the two mode cards are Story / Supply on the EN client",
+        "expected": [
+            "^Story$",
+            "^Supply$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
+        "doc": "Heroic Mode button on the story stage map (EN label 'Heroic Mode').",
+        "expected": [
+            "^Heroic Mode$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
+        "doc": "The Heroic Mode dialog shows 'Active': the switch is to the right of the status text.",
+        "expected": [
+            "^Active$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOff": {
+        "doc": "The Heroic Mode dialog shows 'Inactive': the close button is the top-right X of the dialog.",
+        "expected": [
+            "^Inactive$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ClaimAvailable": {
+        "doc": "Red reminder marker beside the bottom-left collection-reward counter: shown only when at least one tier is claimable."
+    },
+    "TimeLimitedEvents-StageProgress-WaitClaimPage": {
+        "doc": "Collection-reward panel title; only visible after the open animation.",
+        "expected": [
+            "^Collection Count$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyStuck": {
+        "doc": "The Heroic Mode switch was clicked but the status did not become 'Inactive': heroic mode lowers the auto-battle clear rate.",
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: the Heroic Mode switch could not be turned off, so the task has stopped. Please turn it off manually and run again.</span>"
+        }
+    }
+}

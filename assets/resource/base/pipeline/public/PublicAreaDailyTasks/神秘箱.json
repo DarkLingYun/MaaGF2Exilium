@@ -2,6 +2,9 @@
     "DispatchCenter-mysteryBox": {
         "doc": "神秘箱任务",
         "max_hit": 1,
+        "focus": {
+            "Node.Action.Starting": "[公共区日常]收取神秘箱"
+        },
         "next": [
             "DispatchCenter-enterMysteryBoxPage"
         ]
@@ -44,6 +47,9 @@
         "expected": [
             "本周剩余次数[：:]0/100"
         ],
+        "focus": {
+            "Node.Recognition.Succeeded": "[公共区日常]神秘箱本周次数已用尽"
+        },
         "post_wait_freezes": {
             "time": 500,
             "target": [
@@ -173,6 +179,9 @@
         ]
     },
     "神秘箱任务结束": {
+        "focus": {
+            "Node.Action.Starting": "[公共区日常]公共区日常执行完毕，返回主页"
+        },
         "next": [
             "returnToHomePage"
         ]

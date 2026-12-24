@@ -1,0 +1,13 @@
+{
+    "CrewDeck-DeliciousCuisine-WalkToArea": {
+        "doc": "S 后退",
+        "action": "LongPressKey",
+        "key": 83,
+        "duration": 500
+    },
+    "CrewDeck-DeliciousCuisine-EnterArea": {
+        "doc": "按 F 进入美味烹调",
+        "action": "ClickKey",
+        "key": 70
+    }
+}

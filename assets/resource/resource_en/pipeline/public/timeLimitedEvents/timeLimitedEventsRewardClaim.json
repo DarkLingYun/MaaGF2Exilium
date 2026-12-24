@@ -1,0 +1,15 @@
+{
+    "TimeLimitedEvents-RewardClaim-Enter": {
+        "doc": "Entry to the event's commission/reward page on the left of the event home. The label is two lines on the EN client (\"Commission\" / \"Settlement\"), so match either line. This is only the default: an activity override in the event's -Auto node that sets `expected` for this node (e.g. the Themis case, surfaced in the generated manual option cases) is applied at task start and shadows this layer, so the EN aliases must also be listed there",
+        "expected": [
+            "Commission",
+            "Settlement"
+        ]
+    },
+    "TimeLimitedEvents-RewardClaim-OneKey": {
+        "doc": "One key claim. The button claims the Story/Supply/Challenge tabs at once, and disappears (rather than greying out) once nothing is claimable, so a miss means there is nothing left to take. `Claim All` is the text already verified for this button on the EN client elsewhere in the resource",
+        "expected": [
+            "Claim All"
+        ]
+    }
+}

@@ -6,6 +6,7 @@ using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Diagnostics;
@@ -105,7 +106,7 @@ public static class CommunityDailyHelper
                 return data.Account.Token;
             }
 
-            throw new ArgumentException($"用户名或密码错误. 请检查 `config/secret.json` 是否正确填写. `config/secret.json` 要填入三个字段: account_name 对应账户名称, passwd 对应密码密文, source 对应账户类型(mail或phone).");
+            throw new ArgumentException($"用户名或密码错误. 请检查 `config/secret.json` 是否正确填写. `config/secret.json` 要填入两个字段: account_name 对应账户名称(明文), passwd 对应密码(明文). 账号类型会根据格式自动识别.");
         }
         catch (Exception ex)
         {
@@ -150,7 +151,7 @@ public static class CommunityDailyHelper
         try
         {
             using var httpClient = new HttpClient();
-            var url = "https://gf2-bbs-api.exiliumgf.com/community/task/sign_in";
+            var url = "https://gf2-bbs-api.exiliumgf.com/community/task/common_sign_in";
 
             var request = new HttpRequestMessage(HttpMethod.Post, url)
             {
@@ -311,6 +312,54 @@ public static class PasswordHelper
     }
 }
 
+public static class AccountCryptoHelper
+{
+    // 与社区前端一致的固定密钥，同时用作 IV
+    private const string AES_KEY = "a86a86^oH$04r6A1";
+
+    public static string EncryptAccount(string account)
+    {
+        return AesEncrypt(account);
+    }
+
+    public static string EncryptPassword(string password)
+    {
+        // 密码先做小写十六进制 MD5，再 AES-CBC 加密
+        return AesEncrypt(PasswordHelper.GetMD5HashedPassword(password));
+    }
+
+    public static string DetectSource(string account)
+    {
+        if (Regex.IsMatch(account, @"^1[3456789]\d{9}$"))
+        {
+            return "phone";
+        }
+        if (Regex.IsMatch(account, @"^[a-z0-9A-Z]+[- | a-z0-9A-Z . _]+@([a-z0-9A-Z]+(-[a-z0-9A-Z]+)?\.)+[a-z]{2,}$"))
+        {
+            return "mail";
+        }
+        throw new ArgumentException("账号格式无法识别. account_name 应为手机号或邮箱. 请检查 `config/secret.json`.");
+    }
+
+    private static string AesEncrypt(string plaintext)
+    {
+        byte[] key = Encoding.UTF8.GetBytes(AES_KEY);
+        using var aes = Aes.Create();
+        aes.Key = key;
+        aes.IV = key;
+        aes.Mode = CipherMode.CBC;
+        aes.Padding = PaddingMode.PKCS7;
+
+        byte[] input = Encoding.UTF8.GetBytes(plaintext);
+        using var encryptor = aes.CreateEncryptor();
+        byte[] output = encryptor.TransformFinalBlock(input, 0, input.Length);
+
+        string base64 = Convert.ToBase64String(output);
+        // base64url：+ -> -，/ -> _，去掉末尾 =
+        return base64.Replace("+", "-").Replace("/", "_").TrimEnd('=');
+    }
+}
+
 public class CommunityDailyAction : IMaaCustomAction
 {
     public string Name { get; set; } = nameof(CommunityDailyAction);
@@ -331,15 +380,14 @@ public class CommunityDailyAction : IMaaCustomAction
                 Directory.CreateDirectory(secretDir);
                 var initialContent = new
                 {
-                    account_name = "密文",
-                    passwd = "密码密文",
-                    source = "phone或mail 根据登录的账号类型填写"
+                    account_name = "手机号或邮箱（明文）",
+                    passwd = "密码（明文）"
                 };
                 string json = JsonSerializer.Serialize(initialContent, new JsonSerializerOptions
                 {
                     WriteIndented = true
                 });
-                json = System.Text.RegularExpressions.Regex.Unescape(json);
+                json = Regex.Unescape(json);
                 File.WriteAllText(secretFilePath, json);
             }
 
@@ -351,14 +399,25 @@ public class CommunityDailyAction : IMaaCustomAction
             LoginPayload payload = JsonSerializer.Deserialize<LoginPayload>(jsonContent, options)
                 ?? throw new InvalidDataException("反序列化结果为 null");
 
-            // 校验 source 字段
-            if (string.IsNullOrEmpty(payload.Source) || 
-                (payload.Source != "mail" && payload.Source != "phone"))
+            if (string.IsNullOrEmpty(payload.AccountName) || string.IsNullOrEmpty(payload.Password))
             {
-                throw new ArgumentException($"source 字段值无效. 请检查 `config/secret.json` 中 source 字段只能为 `mail` 或 `phone`.");
+                throw new ArgumentException("account_name 或 passwd 字段不能为空. 请检查 `config/secret.json` 是否正确填写.");
             }
 
-            // 用户已填写密文密码，不再加密
+            // source 可省略，按账号格式自动识别；填写时校验取值
+            if (string.IsNullOrEmpty(payload.Source))
+            {
+                payload.Source = AccountCryptoHelper.DetectSource(payload.AccountName);
+            }
+            else if (payload.Source != "mail" && payload.Source != "phone")
+            {
+                throw new ArgumentException("source 字段值无效. 请检查 `config/secret.json` 中 source 字段只能为 `mail` 或 `phone`.");
+            }
+
+            // 用户填写的是明文，这里按社区现行规则加密后再请求登录
+            payload.AccountName = AccountCryptoHelper.EncryptAccount(payload.AccountName);
+            payload.Password = AccountCryptoHelper.EncryptPassword(payload.Password);
+
             CommunityDailyHelper.ExecuteDailyTaskAsync(payload).GetAwaiter().GetResult();
 
             LoggerHelper.Info("社区每日操作: 执行成功");

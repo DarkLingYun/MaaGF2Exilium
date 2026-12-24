@@ -55,21 +55,16 @@ If something is unclear, you want a feature added, you'd like to help develop, o
 > [!NOTE]
 > Before using this feature, make sure you can log in to the [GF2: Exilium community](https://gf2-bbs.exiliumgf.com/) with your account and password.
 
-Once you've confirmed you can log in, create a file named `secret.json` in the program's `config` directory to use the `Community daily operations` feature. Open it with Notepad (or similar), paste the content below, and save. See the image for how to obtain the ciphertext:
-
-<p align="center">
-  <img alt="logo2" src="./imgs/密文获取方式.png" width="500"/>
-  <br>
-  <span>How to obtain the ciphertext</span>
-</p>
+Once you've confirmed you can log in, create a file named `secret.json` in the program's `config` directory to use the `Community daily operations` feature. Open it with Notepad (or similar), paste the content below, and save (just fill in the **plaintext** account and password — no manual encryption needed):
 
 ```json
 {
-  "account_name": "phone-number or email ciphertext",
-  "passwd": "password ciphertext",
-  "source": "phone"
+  "account_name": "phone-number or email (plaintext)",
+  "passwd": "password (plaintext)"
 }
 ```
+
+You don't need to specify the account type (phone/email): the script detects it from the account format and performs the encryption locally following the community's current rules before logging in.
 
 Then enable the feature in the program.
 

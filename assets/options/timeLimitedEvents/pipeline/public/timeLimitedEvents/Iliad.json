@@ -1,0 +1,46 @@
+{
+    "TimeLimitedEvents-Iliad-Info": {
+        "doc": "伊利昂之围 的活动信息载体：大型活动。attach.type 只作类型说明；attach.match 是首页左栏的识别文案（中英文都写，OCR 截断/错字交给 best_fuzzy），手动模式的用例由生成器把它复制成 TimeLimitedEvents-Pick-Click（通用 fuzzy_ocr）的 expected；自动注册表也读同一份",
+        "attach": {
+            "type": "large",
+            "match": [
+                "伊利昂之围",
+                "Iliad"
+            ]
+        }
+    },
+    "TimeLimitedEvents-Iliad-Shop": {
+        "doc": "伊利昂之围 活动商店入口（特洛伊遗产）。-Auto.overrides 把 Shop-Enter 指向本节点（Or any_of），识别用 fuzzy_ocr 按最高分取行；文案由 resource_en 覆盖成英文",
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "custom_recognition_param": {
+            "expected": [
+                "特洛伊遗产"
+            ],
+            "order": "score"
+        }
+    },
+    "TimeLimitedEvents-Iliad-Auto": {
+        "doc": "伊利昂之围 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
+        "attach": {
+            "case": "伊利昂之围",
+            "label": "$伊利昂之围",
+            "overrides": {
+                "TimeLimitedEvents-Entry-Config": {
+                    "attach": {
+                        "activity": "TimeLimitedEvents-Iliad-Info"
+                    }
+                },
+                "TimeLimitedEvents-Shop-Enter": {
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-Iliad-Shop"
+                    ]
+                },
+                "TimeLimitedEvents-Chapter-Switch": {
+                    "enabled": true
+                }
+            }
+        }
+    }
+}

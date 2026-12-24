@@ -2,6 +2,9 @@
     "DispatchCenter-enterDispatchCenter": {
         "doc": "进入调度室",
         "max_hit": 1,
+        "focus": {
+            "Node.Action.Starting": "[公共区日常]前往调度室"
+        },
         "next": [
             "DispatchCenter-inDispatchCenter",
             "[JumpBack]DispatchCenter-enterCommissionPage",
@@ -71,6 +74,9 @@
     "DispatchCenter-dailyDispatch": {
         "doc": "处理每日派遣",
         "max_hit": 1,
+        "focus": {
+            "Node.Action.Starting": "[公共区日常]处理每日派遣"
+        },
         "next": [
             "DispatchCenter-dispatchFinishReward",
             "DispatchCenter-dispatchProgressing",
@@ -88,13 +94,16 @@
             532,
             171,
             43
-        ]
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "[公共区日常]派遣仍在进行中，跳过本次派遣"
+        }
     },
     "DispatchCenter-sendDispatchNotification": {
         "doc": "发送手动处理派遣的通知",
         "focus": {
-            "Node.Action.Starting": "<span style=\"color: red;\">公共区调度室未完全派遣，请手动处理</span>",
-            "toast": "公共区调度室未完全派遣，请手动处理"
+            "Node.Action.Starting": "<span style=\"color: red;\">[公共区日常]调度室未完全派遣，请手动处理</span>",
+            "toast": "[公共区日常]调度室未完全派遣，请手动处理"
         }
     },
     "DispatchCenter-dispatchFinishReward": {
@@ -133,6 +142,9 @@
     "DispatchCenter-dispatchCountReward": {
         "doc": "领取调度室派遣次数奖励",
         "max_hit": 1,
+        "focus": {
+            "Node.Action.Starting": "[公共区日常]领取派遣次数奖励"
+        },
         "next": [
             "DispatchCenter-claimDispatchCountReward",
             "DispatchCenter-inDispatchCenter"

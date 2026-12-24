@@ -24,23 +24,7 @@
         "action": "Click",
         "post_delay": 2500,
         "next": [
-            "combatExerciseWeeklySettlement",
-            "领取周期奖励-实兵演习",
-            "[JumpBack]点击空白处关闭-通用"
-        ]
-    },
-    "combatExerciseWeeklySettlement": {
-        "doc": "实兵演习每周结算",
-        "recognition": "OCR",
-        "expected": [
-            "点击空白处关闭",
-            "点击任意位置继续",
-            "点击屏幕任意位置继续"
-        ],
-        "action": "Click",
-        "post_delay": 2500,
-        "next": [
-            "combatExerciseWeeklySettlement",
+            "[JumpBack]点击空白处关闭-通用",
             "领取周期奖励-实兵演习"
         ]
     },
@@ -67,6 +51,7 @@
         "recognition": "OCR",
         "expected": "键领取",
         "action": "Click",
+        "post_wait_freezes": 800,
         "next": [
             "切换到参与奖励标签页-实兵演习",
             "[JumpBack]点击空白处关闭-通用"
@@ -76,31 +61,19 @@
         "recognition": "OCR",
         "expected": "参与奖励",
         "action": "Click",
+        "post_wait_freezes": 800,
         "next": [
-            "领取参与奖励-实兵演习",
-            "关闭排名奖励-实兵演习",
-            "[JumpBack]点击空白处关闭-通用"
+            "[JumpBack]领取参与奖励-实兵演习",
+            "[JumpBack]点击空白处关闭-通用",
+            "[JumpBack]clickCloseWindowButton",
+            "exitCombatExercisePage"
         ]
     },
     "领取参与奖励-实兵演习": {
         "recognition": "OCR",
         "expected": "键领取",
         "action": "Click",
-        "next": [
-            "关闭排名奖励-实兵演习",
-            "[JumpBack]点击空白处关闭-通用"
-        ]
-    },
-    "关闭排名奖励-实兵演习": {
-        "recognition": "TemplateMatch",
-        "template": [
-            "公用按钮组件/关闭按钮_gray.png",
-            "公用按钮组件/关闭按钮_black.png"
-        ],
-        "action": "Click",
-        "next": [
-            "exitCombatExercisePage"
-        ]
+        "post_wait_freezes": 800
     },
     "exitCombatExercisePage": {
         "next": [

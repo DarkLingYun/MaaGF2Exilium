@@ -1,0 +1,317 @@
+{
+    "TimeLimitedEvents-Challenge": {
+        "doc": "挑战模式推图的起点（调用前已进入挑战列表）。挑战关的队伍用整备室配置，进图后的战斗交给通用战斗节点。",
+        "next": [
+            "[JumpBack]TimeLimitedEvents-Challenge-ScrollStart",
+            "TimeLimitedEvents-Challenge-Loop"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ScrollStart": {
+        "doc": "从列表滑到最左边，关卡代号的位置不再变化即到最左端。文字模式用于背景一直在动的活动列表；scroll_end 的 box 是 1×1 占位，post_wait_freezes 必须显式写 target 等画面停稳。",
+        "recognition": "Custom",
+        "custom_recognition": "scroll_end",
+        "custom_recognition_param": {
+            "roi": [
+                0,
+                160,
+                1280,
+                400
+            ],
+            "max_scroll": 10,
+            "mode": "text"
+        },
+        "action": "Swipe",
+        "begin": [
+            200,
+            350
+        ],
+        "end": [
+            1150,
+            350
+        ],
+        "end_hold": 1000,
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                0,
+                160,
+                1280,
+                400
+            ]
+        }
+    },
+    "TimeLimitedEvents-Challenge-Loop": {
+        "doc": "挑战模式推图主循环。关面板必须排在选关前：选关不判断面板，残留面板会让点击落在面板上。ActivityPage 必须排在 Scroll 前：scroll_end 只看灰度差，活动主页的远景光效会被判成「还能滑」，实测会一直空滑。timeout 60s：战斗结束回列表前有一段全屏无文字的过场（实测最长约 16s），默认 20s 会把任务判超时。",
+        "timeout": 60000,
+        "next": [
+            "[JumpBack]TimeLimitedEvents-Challenge-ClosePanel",
+            "[JumpBack]TimeLimitedEvents-Challenge-Select",
+            "TimeLimitedEvents-Challenge-ActivityPage",
+            "[JumpBack]TimeLimitedEvents-Challenge-Scroll",
+            "TimeLimitedEvents-Challenge-ExitToActivity"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-Select": {
+        "doc": "选出下一个要打的挑战关卡并点开右侧面板。已确认通关的关卡由 agent 状态跳过（通关判定在面板里做，见 RewardPending / MarkCleared），列表帧里不看牌子上的勾；面板没弹出来时停在列表上结束本段。",
+        "recognition": "Custom",
+        "custom_recognition": "timeLimitedEvents_push",
+        "custom_recognition_param": {
+            "mode": "challenge",
+            "roi": [
+                0,
+                160,
+                1280,
+                400
+            ]
+        },
+        "action": "Click",
+        "next": [
+            "TimeLimitedEvents-Challenge-Challenge",
+            "TimeLimitedEvents-Challenge-Locked"
+        ],
+        "on_error": [
+            "TimeLimitedEvents-Challenge-ListIdle"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-Challenge": {
+        "doc": "挑战关卡面板底部的「挑战」按钮：按钮在只说明这一关已解锁，区分不了是否通关（通关后仍能重打），所以只判解锁、不点。锁定面板没有这个按钮，会被 Locked 先接走。英文客户端按钮是 Challenge（resource_en 覆盖）。",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战$"
+        ],
+        "roi": [
+            860,
+            620,
+            420,
+            70
+        ],
+        "next": [
+            "TimeLimitedEvents-Challenge-RewardPending",
+            "TimeLimitedEvents-Challenge-MarkCleared"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-RewardPending": {
+        "doc": "面板里的「特殊奖励」区块还在，说明这一关还没通关：首次通关奖励会自动领取，区块当场消失。识别区取面板正文（标题栏以下、按钮区以上），敌方单位行数不同会让区块上下移动，所以留足高度。",
+        "recognition": "OCR",
+        "expected": [
+            "特殊奖励"
+        ],
+        "roi": [
+            860,
+            190,
+            420,
+            430
+        ],
+        "next": [
+            "TimeLimitedEvents-Challenge-ClickChallenge"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ClickChallenge": {
+        "doc": "点面板底部的「挑战」按钮进作战部署。单独成节点是为了复用 OCR 识别框当点击坐标：面板在右侧，写死坐标在 PC 端（UI 按窗口缩放）会点偏。",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战$"
+        ],
+        "roi": [
+            860,
+            620,
+            420,
+            70
+        ],
+        "action": "Click",
+        "next": [
+            "通用战斗任务开始"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-MarkCleared": {
+        "doc": "「挑战」按钮还在、但「特殊奖励」区块已经没了：这一关通关过（通关时奖励自动领取），记成已通关后选关不再点它，并点空白关面板。DirectHit 仅在「面板开着且解锁」时执行：它是 Challenge 的子节点、排在 RewardPending 之后，锁定面板到不了 Challenge。",
+        "action": "Custom",
+        "custom_action": "timeLimitedEvents_push_cleared",
+        "next": [
+            "TimeLimitedEvents-Challenge-ClosePanelClick"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-Locked": {
+        "doc": "挑战关卡面板底部的红字锁提示：「需要完成前置关卡」或每日解锁倒计时（「4小时20分」），两种都只说明这一关现在不能打。",
+        "recognition": "OCR",
+        "expected": [
+            "需要完成前置关卡",
+            "小时",
+            "分"
+        ],
+        "roi": [
+            860,
+            620,
+            420,
+            70
+        ],
+        "next": [
+            "TimeLimitedEvents-Challenge-MarkUnavailable"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-MarkUnavailable": {
+        "doc": "把刚选中的关卡记成阻塞（agent 状态），下次选关时跳过，直到它解锁。锁住的关卡没进战斗，不占用重试次数",
+        "action": "Custom",
+        "custom_action": "timeLimitedEvents_push_skip",
+        "next": [
+            "TimeLimitedEvents-Challenge-ClosePanelClick"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ClosePanelClick": {
+        "doc": "面板还开着时点空白处关掉。无条件点击：走到这里时面板一定开着（刚点开的锁提示面板）。坐标取标题栏和关卡带之间的空白（600,135）：挑战列表的卡片铺满 y≈180~620，(450,560) 会点到隔壁卡片上，面板关不掉。",
+        "action": "Click",
+        "target": [
+            600,
+            135
+        ],
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                860,
+                615,
+                420,
+                90
+            ]
+        }
+    },
+    "TimeLimitedEvents-Challenge-ClosePanel": {
+        "doc": "面板还开着就点空白处关掉；没开就不命中，避免每轮空点。识别区同 Locked：面板底部是「挑战」或锁提示。",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战$",
+            "需要完成前置关卡",
+            "小时",
+            "分"
+        ],
+        "roi": [
+            860,
+            620,
+            420,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            600,
+            135
+        ],
+        "post_wait_freezes": 800
+    },
+    "TimeLimitedEvents-Challenge-Scroll": {
+        "doc": "挑战列表往后翻，关卡代号的位置不再变化即到头。文字模式同 ScrollStart；scroll_end 的 box 是 1×1 占位，post_wait_freezes 必须显式写 target 等画面停稳。",
+        "recognition": "Custom",
+        "custom_recognition": "scroll_end",
+        "custom_recognition_param": {
+            "roi": [
+                0,
+                160,
+                1280,
+                400
+            ],
+            "max_scroll": 20,
+            "mode": "text"
+        },
+        "action": "Swipe",
+        "begin": [
+            1050,
+            350
+        ],
+        "end": [
+            250,
+            350
+        ],
+        "end_hold": 1000,
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                0,
+                160,
+                1280,
+                400
+            ]
+        }
+    },
+    "TimeLimitedEvents-Challenge-ListIdle": {
+        "doc": "停在挑战列表上（没有面板）时的命中收尾。大型活动的挑战标题可能带「·上篇/下篇」，一并认。",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战模式$",
+            "^挑战模式.*篇$"
+        ],
+        "roi": [
+            450,
+            30,
+            380,
+            60
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ExitToActivity": {
+        "doc": "还在挑战列表上时的命中判定，点击由 ClickBack 用模板匹配定位返回箭头完成。大型活动的挑战标题可能带「·上篇/下篇」，一并认。",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战模式$",
+            "^挑战模式.*篇$"
+        ],
+        "roi": [
+            450,
+            30,
+            380,
+            60
+        ],
+        "next": [
+            "TimeLimitedEvents-Challenge-ActivityPage",
+            "[JumpBack]TimeLimitedEvents-Challenge-ClickBack",
+            "TimeLimitedEvents-Challenge-ExitDone"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ClickBack": {
+        "doc": "点左上角的返回箭头（模板匹配定位，不写死坐标）。",
+        "recognition": "TemplateMatch",
+        "template": [
+            "公用按钮组件/返回上一页_white_v2.png",
+            "公用按钮组件/返回上一页_gray_v2.png",
+            "公用按钮组件/返回上一页_black_v2.png"
+        ],
+        "green_mask": true,
+        "order_by": "Score",
+        "threshold": 0.8,
+        "action": "Click",
+        "roi": [
+            0,
+            0,
+            185,
+            90
+        ],
+        "max_hit": 4,
+        "post_wait_freezes": 500
+    },
+    "TimeLimitedEvents-Challenge-ActivityPage": {
+        "doc": "活动主页判定：小型活动是剧情/物资两张模式卡片都在，大型活动是阶段入口下面的剧情x%/物资x% 进度。",
+        "recognition": "OCR",
+        "expected": [
+            "^剧情模式$",
+            "^物资模式$",
+            "剧情[0-9]+%",
+            "物资[0-9]+%"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-BackToLoop": {
+        "doc": "战斗结束回到挑战列表时的回环判定：小型活动标题是「挑战模式」，大型活动可能带「·上篇/下篇」，两种都认；只认标题栏。",
+        "recognition": "OCR",
+        "expected": [
+            "^挑战模式$",
+            "^挑战模式.*篇$"
+        ],
+        "roi": [
+            450,
+            10,
+            380,
+            100
+        ],
+        "next": [
+            "TimeLimitedEvents-Challenge-Loop"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ExitDone": {
+        "doc": "退出挑战列表时的命中收尾：活动主页判定和返回都没成功，也要以命中结束，避免链条一直重试到超时"
+    }
+}

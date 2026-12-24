@@ -1,0 +1,144 @@
+{
+    "CrewDeck-DeliciousCuisine-Start": {
+        "doc": "美味烹调子任务入口：已有用餐效果时跳过，否则走向厨区",
+        "max_hit": 1,
+        "next": [
+            "[JumpBack]CrewDeck-DeliciousCuisine-GoToLounge",
+            "CrewDeck-DeliciousCuisine-FoodEffectActive",
+            "CrewDeck-DeliciousCuisine-WalkToArea"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-GoToLounge": {
+        "doc": "先传送到休憩大厅",
+        "max_hit": 1,
+        "next": [
+            "CrewDeck-GoToLounge"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-FoodEffectActive": {
+        "doc": "左下角已有用餐效果图标，说明今天已经吃过",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/BottomLeft-FoodEffect.png",
+        "green_mask": true,
+        "roi": [
+            12,
+            612,
+            178,
+            94
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-WalkToArea": {
+        "doc": "后退靠近厨区，直到出现「美味烹调」交互提示",
+        "action": "Swipe",
+        "begin": [
+            190,
+            538
+        ],
+        "end": [
+            190,
+            578
+        ],
+        "end_hold": 500,
+        "max_hit": 20,
+        "next": [
+            "CrewDeck-DeliciousCuisine-EnterArea",
+            "CrewDeck-DeliciousCuisine-WalkToArea",
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-EnterArea": {
+        "doc": "点击厨区交互点进入烹饪页面",
+        "recognition": "OCR",
+        "expected": "美味烹调",
+        "action": "Click",
+        "post_wait_freezes": 3000,
+        "next": [
+            "CrewDeck-DeliciousCuisine-EnterArea",
+            "[JumpBack]CrewDeck-DeliciousCuisine-SelectStandardDish",
+            "CrewDeck-DeliciousCuisine-StandardDishSelected"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-SelectStandardDish": {
+        "doc": "点击「常规菜品」页签",
+        "recognition": "TemplateMatch",
+        "action": "Click",
+        "template": [
+            "CrewDeck/DeliciousCuisine-StandardDishes.png"
+        ],
+        "post_wait_freezes": 1000
+    },
+    "CrewDeck-DeliciousCuisine-StandardDishSelected": {
+        "doc": "确认「常规菜品」页签已选中",
+        "recognition": "TemplateMatch",
+        "template": [
+            "CrewDeck/DeliciousCuisine-StandardDishes-Selected.png"
+        ],
+        "next": [
+            "CrewDeck-DeliciousCuisine-DailyFree",
+            "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-DailyFree": {
+        "doc": "检查是否每日首次",
+        "recognition": "OCR",
+        "expected": "每日首次免费",
+        "next": [
+            "CrewDeck-DeliciousCuisine-InviteDoll"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-InviteDoll": {
+        "doc": "点「下一步」进入邀请人形步骤",
+        "recognition": "OCR",
+        "expected": [
+            "^下一步$",
+            "^下一$"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-DeliciousCuisine-ConfirmInvite"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-ConfirmInvite": {
+        "doc": "确认邀请人形",
+        "recognition": "OCR",
+        "expected": "确认邀请",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-DeliciousCuisine-ConfirmInvite",
+            "CrewDeck-DeliciousCuisine-ConfirmResult",
+            "CrewDeck-DeliciousCuisine-SkipAnimation"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-SkipAnimation": {
+        "doc": "跳过烹饪动画；白色按钮 OCR 不稳，固定点右上角",
+        "recognition": "OCR",
+        "expected": [
+            "跳过动画",
+            "跳过"
+        ],
+        "action": "Click",
+        "target": [
+            1205,
+            32,
+            17,
+            15
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-DeliciousCuisine-ConfirmResult",
+            "CrewDeck-DeliciousCuisine-SkipAnimation"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-ConfirmResult": {
+        "doc": "烹饪结果弹窗的「确认」",
+        "recognition": "OCR",
+        "expected": "确认",
+        "action": "Click",
+        "next": [
+            "CrewDeck-DeliciousCuisine-ConfirmResult",
+            "CrewDeck-ReturnToDeck"
+        ]
+    }
+}
