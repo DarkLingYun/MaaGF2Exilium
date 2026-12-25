@@ -8,11 +8,11 @@
                 90,
                 64
             ],
-            "badge_threshold": 0.7
+            "badge_threshold": 0.6
         }
     },
     "TimeLimitedEvents-StageProgress-AllStagesCleared": {
-        "doc": "关卡地图左下角的收集奖励盒显示「章节奖励已全部领取」：这个模式已全部通关、没有可推的关卡了。可领取不在这里判，由 ClaimAvailable 的红点决定。",
+        "doc": "关卡地图左下角的收集奖励盒显示「章节奖励已全部领取」：这个模式已全部通关、没有可推的关卡了。命中收尾，页面由下一个入口 gate 的 Page-Return 带回活动主页。可领取不在这里判，由 ClaimAvailable 的红点决定。",
         "recognition": "OCR",
         "expected": [
             "已全部领取"
@@ -22,10 +22,6 @@
             610,
             560,
             100
-        ],
-        "next": [
-            "TimeLimitedEvents-StageProgress-BackToActivity",
-            "TimeLimitedEvents-Page-Activity"
         ]
     },
     "TimeLimitedEvents-StageProgress-StoryScrollStart": {
@@ -527,13 +523,11 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-ClaimLoop": {
-        "doc": "收集奖励面板的领奖循环：领奖、关获得道具弹窗。面板入口已由 WaitClaimPage 确认，本节点不再重复识别。",
+        "doc": "收集奖励面板的领奖循环：领奖、关获得道具弹窗；领完后由 ClaimDone 命中收尾，页面由下一个入口 gate 的 Page-Return 带回活动主页。面板入口已由 WaitClaimPage 确认，本节点不再重复识别。",
         "next": [
             "[JumpBack]点击空白处关闭-通用",
             "[JumpBack]TimeLimitedEvents-StageProgress-ClaimButton",
             "[JumpBack]clickCloseWindowButton",
-            "[JumpBack]TimeLimitedEvents-StageProgress-BackToActivity",
-            "TimeLimitedEvents-Page-Activity",
             "TimeLimitedEvents-StageProgress-ClaimDone"
         ]
     },
@@ -559,26 +553,6 @@
             ]
         }
     },
-    "TimeLimitedEvents-StageProgress-BackToActivity": {
-        "doc": "还在关卡地图（标题是活动剧情/剧情模式/物资模式）时的返回判定，点击交给公用 clickBackButton（模板匹配定位，不写死坐标）。ActivityPage 必须排在本节点前面：[JumpBack] 返回后列表从头重扫，先点返回箭头会从展开的活动主页再退一层到游戏大厅，两个识别都失败会把任务判超时。",
-        "recognition": "OCR",
-        "expected": [
-            "^活动剧情$",
-            "^剧情模式$",
-            "^物资模式$"
-        ],
-        "roi": [
-            500,
-            45,
-            300,
-            45
-        ],
-        "max_hit": 4,
-        "next": [
-            "TimeLimitedEvents-Page-Activity",
-            "[JumpBack]clickBackButton"
-        ]
-    },
     "TimeLimitedEvents-StageProgress-Story": {
         "doc": "剧情推图的起点（调用前已站在剧情关卡地图上）；第一项 ActivityPage 兜住「入口点击失败、其实还在活动主页」的情况。英雄难度会降低自动战斗通关率，通关标记也和普通难度不同。",
         "next": [
@@ -590,16 +564,16 @@
         ]
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
-        "doc": "剧情关卡地图右下角的「英雄难度」入口。max_hit 1：从 [JumpBack] 回来后不重复打开。",
+        "doc": "剧情地图右下角的「英雄难度」入口。入口位置随版面变化，ROI 取右下半条覆盖两种版面，PC/模拟器共用。max_hit 1：避免 [JumpBack] 返回后重开。",
         "recognition": "OCR",
         "expected": [
             "^英雄难度$"
         ],
         "roi": [
-            720,
             640,
-            200,
-            55
+            620,
+            640,
+            100
         ],
         "action": "Click",
         "post_wait_freezes": 800,
@@ -719,6 +693,6 @@
         "doc": "战斗收尾的兜底：从地图/列表都认不出回到哪儿时，以命中结束，保持原来「战斗结束就收尾」的行为"
     },
     "TimeLimitedEvents-StageProgress-ClaimDone": {
-        "doc": "收集奖励面板的命中收尾：领完/关面板/回主页都没命中时在此结束，避免链条空转到超时"
+        "doc": "收集奖励面板的命中收尾：领完/关面板后在此结束，避免链条空转；页面由下一个入口 gate 的 Page-Return 带回活动主页。"
     }
 }

@@ -58,23 +58,6 @@
             70
         ]
     },
-    "TimeLimitedEvents-StageProgress-BackToActivity": {
-        "roi": [
-            500,
-            20,
-            300,
-            70
-        ]
-    },
-    "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
-        "doc": "PC 端入口在地图右下角，位置与模拟器不同（1280×720 实测）",
-        "roi": [
-            840,
-            645,
-            170,
-            50
-        ]
-    },
     "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
         "doc": "PC 端状态文字与开关在同一行，开关在文字右侧",
         "roi": [
@@ -118,25 +101,5 @@
                 450
             ]
         }
-    },
-    "TimeLimitedEvents-LargeStageProgress-StoryTab": {
-        "doc": "PC 端右下角剧情/物资页签位置固定（1280×720 实测），改成固定坐标点击，不再 OCR 页签文字",
-        "recognition": "DirectHit",
-        "target": [
-            1050,
-            660,
-            60,
-            30
-        ]
-    },
-    "TimeLimitedEvents-LargeStageProgress-MaterialTab": {
-        "doc": "同 StoryTab，物资页签固定坐标",
-        "recognition": "DirectHit",
-        "target": [
-            1175,
-            660,
-            60,
-            30
-        ]
     }
 }

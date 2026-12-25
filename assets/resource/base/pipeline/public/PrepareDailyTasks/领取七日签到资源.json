@@ -19,24 +19,58 @@
         ]
     },
     "点击七日签到资源标签页": {
-        "recognition": "OCR",
-        "action": "Click",
-        "expected": [
-            "^战前补给$",
-            "超心选速递"
+        "doc": "优先按活动列表里的日历+勾图标定位七日签到活动（活动名随版本变化：战前补给/超心选速递/回响计划）；图标换样时用 OCR 活动名兜底",
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "template": [
+                    "活动/七天签到活动/七天签到活动_light.png"
+                ],
+                "green_mask": true
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^战前补给$",
+                    "超心选速递",
+                    "回响计划"
+                ]
+            }
         ],
+        "action": "Click",
         "next": [
             "已进入七日签到资源标签页",
             "点击七日签到资源标签页"
         ]
     },
     "已进入七日签到资源标签页": {
-        "recognition": "OCR",
-        "expected": [
-            "^战前补给$",
-            "超心选速递"
+        "doc": "活动列表里的日历+勾图标变为选中态（dark），或右侧内容区出现七日签到活动标题即视为进入；OCR 限定在内容区避开侧边栏活动名",
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "template": [
+                    "活动/七天签到活动/七天签到活动_dark.png"
+                ],
+                "green_mask": true
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^战前补给$",
+                    "超心选速递",
+                    "回响计划"
+                ],
+                "roi": [
+                    300,
+                    105,
+                    980,
+                    515
+                ]
+            }
         ],
-        "post_wait_freezes": 800,
+        "post_wait_freezes": 1200,
         "next": [
             "[JumpBack]点击空白处关闭-通用",
             "[JumpBack]领取七日签到资源-领取七日签到资源",
@@ -48,6 +82,7 @@
         "expected": [
             "^领取$"
         ],
-        "action": "Click"
+        "action": "Click",
+        "post_wait_freezes": 1200
     }
 }

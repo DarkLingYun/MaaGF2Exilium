@@ -30,6 +30,7 @@
         "doc": "剧情模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；卡片没认到时由 StorySkip 命中收尾，子链不会以未命中结束。",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeStory",
             "TimeLimitedEvents-StageProgress-EnterStory",
             "TimeLimitedEvents-StageProgress-StorySkip"
         ]
@@ -48,6 +49,7 @@
         "doc": "物资模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；卡片没认到时由 MaterialSkip 命中收尾，子链不会以未命中结束。",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeMaterial",
             "TimeLimitedEvents-StageProgress-EnterMaterial",
             "TimeLimitedEvents-StageProgress-MaterialSkip"
         ]
@@ -66,6 +68,7 @@
         "doc": "挑战模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；活动没有挑战模式时 Enter 识别不到，本段直接结束，不影响后面的领奖。",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeChallenge",
             "TimeLimitedEvents-Challenge-Enter",
             "TimeLimitedEvents-Challenge-Skip"
         ]
@@ -97,6 +100,7 @@
         },
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-RewardClaim-ReturnBefore",
             "TimeLimitedEvents-RewardClaim-Enter",
             "TimeLimitedEvents-RewardClaim-Skip"
         ]
@@ -126,6 +130,38 @@
     },
     "TimeLimitedEvents-StageProgress-Done": {
         "doc": "小型活动总入口的收尾：活动主页判定没命中时也以命中结束，避免链条以未命中收尾"
+    },
+    "TimeLimitedEvents-StageProgress-ReturnBeforeStory": {
+        "doc": "剧情卡片入口前的回主页闸门：上一个出口可能把页面留在地图。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ReturnBeforeMaterial": {
+        "doc": "物资卡片入口前的回主页闸门：剧情段可能在地图上收尾。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ReturnBeforeChallenge": {
+        "doc": "挑战入口前的回主页闸门：物资段可能在地图上收尾。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-RewardClaim-ReturnBefore": {
+        "doc": "领奖入口前的回主页闸门：挑战 loop 结束时可能停在挑战列表。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
     },
     "TimeLimitedEvents-StageProgress-StorySkip": {
         "doc": "剧情卡片没认到（活动没有剧情模式）：命中收尾。"
