@@ -108,6 +108,7 @@
         "post_wait_freezes": 1000,
         "next": [
             "CrewDeck-TeaTime-AlreadyDrankToday",
+            "CrewDeck-TeaTime-ScrollToSpecial",
             "CrewDeck-TeaTime-SelectDrink",
             "CrewDeck-TeaTime-ScrollDrinkList",
             "CrewDeck-ReturnToDeck"
@@ -198,8 +199,11 @@
         "index": -1,
         "action": "Click",
         "post_wait_freezes": 1000,
+        "timeout": 60000,
         "next": [
             "CrewDeck-TeaTime-ConfirmResult",
+            "CrewDeck-TeaTime-TopicsShown",
+            "CrewDeck-TeaTime-TurnOnAuto",
             "CrewDeck-TeaTime-SkipAnimation"
         ]
     },
@@ -234,6 +238,220 @@
         "next": [
             "CrewDeck-TeaTime-ConfirmResult",
             "CrewDeck-ReturnToDeck"
+        ]
+    },
+    "CrewDeck-TeaTime-ScrollToSpecial": {
+        "doc": "Today's Special option: nudge the drink grid down a little at a time until the special can be selected",
+        "enabled": false,
+        "action": "Swipe",
+        "begin": [
+            200,
+            550
+        ],
+        "end": [
+            200,
+            400
+        ],
+        "duration": 600,
+        "end_hold": 400,
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                35,
+                70,
+                345,
+                620
+            ]
+        },
+        "max_hit": 3,
+        "next": [
+            "CrewDeck-TeaTime-SpecialHeader",
+            "CrewDeck-TeaTime-ScrollToSpecial",
+            "CrewDeck-TeaTime-BackToStarredDrink"
+        ]
+    },
+    "CrewDeck-TeaTime-SpecialHeader": {
+        "doc": "The 当期特饮 (Today's Special) header; the week's special is always the first card below it",
+        "recognition": "OCR",
+        "expected": "当期特饮",
+        "roi": [
+            35,
+            40,
+            345,
+            640
+        ],
+        "next": [
+            "CrewDeck-TeaTime-SelectSpecialDrink",
+            "CrewDeck-TeaTime-ScrollToSpecial",
+            "CrewDeck-TeaTime-BackToStarredDrink"
+        ]
+    },
+    "CrewDeck-TeaTime-SelectSpecialDrink": {
+        "doc": "First card below the header, only if it is yellow (a locked special is dark)",
+        "recognition": "ColorMatch",
+        "roi": "CrewDeck-TeaTime-SpecialHeader",
+        "roi_offset": [
+            -10,
+            20,
+            30,
+            136
+        ],
+        "lower": [
+            200,
+            165,
+            105
+        ],
+        "upper": [
+            250,
+            225,
+            185
+        ],
+        "count": 3000,
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "CrewDeck-TeaTime-MakeDrink"
+        ]
+    },
+    "CrewDeck-TeaTime-BackToStarredDrink": {
+        "doc": "The special is locked or missing: scroll back up and make the starred drink instead",
+        "action": "Swipe",
+        "begin": [
+            200,
+            150
+        ],
+        "end": [
+            200,
+            680
+        ],
+        "duration": 500,
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [
+                35,
+                70,
+                345,
+                620
+            ]
+        },
+        "max_hit": 3,
+        "next": [
+            "CrewDeck-TeaTime-SelectDrink",
+            "CrewDeck-TeaTime-BackToStarredDrink",
+            "CrewDeck-TeaTime-ScrollDrinkList"
+        ]
+    },
+    "CrewDeck-TeaTime-TurnOnAuto": {
+        "doc": "Topic option: the Auto toggle is white while off and yellow while on, so tap it only while it is white",
+        "enabled": false,
+        "recognition": "ColorMatch",
+        "roi": [
+            1000,
+            20,
+            140,
+            40
+        ],
+        "lower": [
+            215,
+            215,
+            215
+        ],
+        "upper": [
+            255,
+            255,
+            255
+        ],
+        "count": 100,
+        "action": "Click",
+        "post_delay": 800,
+        "max_hit": 10,
+        "timeout": 60000,
+        "next": [
+            "CrewDeck-TeaTime-TopicsShown",
+            "CrewDeck-TeaTime-TurnOnAuto"
+        ]
+    },
+    "CrewDeck-TeaTime-TopicsShown": {
+        "doc": "Topic option: any topic icon is showing (the default match method ignores brightness, so read and unread both count); wait for the slide-in to finish",
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Topic-Unread.png",
+        "threshold": 0.8,
+        "roi": [
+            50,
+            195,
+            1130,
+            310
+        ],
+        "post_wait_freezes": {
+            "time": 500,
+            "target": [
+                50,
+                195,
+                410,
+                320
+            ]
+        },
+        "next": [
+            "CrewDeck-TeaTime-PickSpecialTopic",
+            "CrewDeck-TeaTime-PickUnreadTopic",
+            "CrewDeck-TeaTime-PickAnyTopic"
+        ]
+    },
+    "CrewDeck-TeaTime-PickSpecialTopic": {
+        "doc": "The 6th topic (orange icon) only appears after drinking the week's special, so pick it first. Method 10001 compares brightness: read topics are faded and score lower",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Topic-Special.png",
+        "method": 10001,
+        "threshold": 0.97,
+        "roi": [
+            50,
+            195,
+            1130,
+            310
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 120000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult"
+        ]
+    },
+    "CrewDeck-TeaTime-PickUnreadTopic": {
+        "doc": "First unread topic (dark icon). Method 10001: unread scores about 0.99, read about 0.92",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Topic-Unread.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "roi": [
+            50,
+            195,
+            1130,
+            310
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 120000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult"
+        ]
+    },
+    "CrewDeck-TeaTime-PickAnyTopic": {
+        "doc": "Every topic is already read: pick any, so the day still counts",
+        "recognition": "TemplateMatch",
+        "template": "CrewDeck/TeaTime-Topic-Unread.png",
+        "threshold": 0.8,
+        "roi": [
+            50,
+            195,
+            1130,
+            310
+        ],
+        "action": "Click",
+        "post_delay": 1000,
+        "timeout": 120000,
+        "next": [
+            "CrewDeck-TeaTime-ConfirmResult"
         ]
     }
 }

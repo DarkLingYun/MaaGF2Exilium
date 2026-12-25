@@ -867,12 +867,6 @@
     "CrewDeck-TeaTime-EnterArea": {
         "expected": "Tea Time"
     },
-    "CrewDeck-TeaTime-ConfirmEnter": {
-        "expected": [
-            "Classic Drink",
-            "Today.s Special"
-        ]
-    },
     "CrewDeck-TeaTime-MakeDrink": {
         "expected": "^Make$"
     },
