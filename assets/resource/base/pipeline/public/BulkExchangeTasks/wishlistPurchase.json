@@ -55,8 +55,10 @@
         ],
         "action": "Click",
         "max_hit": 3,
+        "post_wait_freezes": 800,
         "next": [
-            "WishlistPurchase-VerifyStoreList"
+            "WishlistPurchase-VerifyStoreList",
+            "WishlistPurchase-EnterWishlist"
         ]
     },
     "WishlistPurchase-VerifyStoreList": {

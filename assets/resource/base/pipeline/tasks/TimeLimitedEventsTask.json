@@ -101,7 +101,10 @@
         "post_wait_freezes": 5000,
         "next": [
             "TimeLimitedEvents-AfterPick"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]选择活动"
+        }
     },
     "TimeLimitedEvents-Pick-Auto": {
         "doc": "自动模式的页签选择：agent 只 OCR 当前帧、选最靠上的未执行活动并套该活动的覆盖，返回页签框。默认 disabled，由「自动选择活动」开关打开；手动模式走 TimeLimitedEvents-Pick-Click。扫描区用本节点的 roi；PC 端在 resource_pc 覆盖两个节点的 roi",
@@ -115,10 +118,16 @@
             414
         ],
         "action": "Click",
-        "post_wait_freezes": 5000,
+        "post_wait_freezes": {
+            "time": 5000,
+            "timeout": 10000
+        },
         "next": [
             "TimeLimitedEvents-AfterPick"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]选择活动"
+        }
     },
     "TimeLimitedEvents-Page-Activity": {
         "doc": "活动主页判定，版本活动任务各段公用的收尾终点：小型活动是剧情/物资两张模式卡片，大型活动是阶段入口下面的「剧情x%」「物资x%」进度。只扫标题栏以下、右侧页签以左的区域——关卡地图的标题在 y<160，大型活动地图的剧情/物资页签在 x>1000，都会被排除；命中后没有 next，链条以命中结束，控制权逐层弹回 AfterPick 的闸门列表。",
@@ -181,7 +190,10 @@
         "enabled": false,
         "next": [
             "TimeLimitedEvents-Pick-ResetScroll"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]自动切换下一个活动"
+        }
     },
     "TimeLimitedEvents-Chapter-Switch": {
         "doc": "进入大型活动的当前阶段地图（扫荡前用），默认false，活动 case 打开。名字是历史遗留——它点的是阶段入口，不是页签。现在从阶段入口队列最右（最新）开始逐个尝试：点进去用顶部标题确认，最多 3 次进不去就换下一个，进图后命中收尾交回扫荡段。队列由大型活动入口统一重置",
