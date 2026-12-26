@@ -416,7 +416,7 @@ def build_auto_switch() -> dict:
                     SCROLL_NODE: {
                         "custom_recognition_param": {
                             **scroll_param,
-                            "max_scroll": 40,
+                            "max_scroll": 20,
                         }
                     },
                 },
