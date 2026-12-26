@@ -1,0 +1,11 @@
+{
+    "CommonCombat-WaitDeployPage": {
+        "doc": "PC 端 UI 小一号，原 roi [575,15,80,35] 会把「4/4」拆成「4」「7」「作」导致正则匹配不到；收紧到人数区域，expected 保持 base 不变",
+        "roi": [
+            573,
+            17,
+            55,
+            30
+        ]
+    }
+}
