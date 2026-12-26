@@ -1,0 +1,27 @@
+{
+  "CloseGamePC": {
+    "doc": "关闭游戏（PC）：结束 GF2_Exilium.exe 及其子进程并确认完全退出",
+    "action": "Custom",
+    "custom_action": "close_game_pc",
+    "next": [
+      "CloseGamePC-SetResolution",
+      "CloseGamePC-Done"
+    ]
+  },
+  "CloseGamePC-SetResolution": {
+    "doc": "关闭后设置分辨率（默认禁用）",
+    "enabled": false,
+    "action": "Custom",
+    "custom_action": "set_resolution",
+    "custom_action_param": {
+      "mode": 0
+    },
+    "next": [
+      "CloseGamePC-Done"
+    ]
+  },
+  "CloseGamePC-Done": {
+    "doc": "关闭游戏任务完成",
+    "next": []
+  }
+}

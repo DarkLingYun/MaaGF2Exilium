@@ -12,6 +12,9 @@ from utils import clear_hit_count, fuzzy_ocr, ocr_queue, scroll_end
 import timeLimitedEvents.entry
 import timeLimitedEvents.push
 
+if sys.platform == "win32":
+    import close_game_pc
+
 def main():
     Toolkit.init_option("./")
 
