@@ -107,7 +107,23 @@
         "post_wait_freezes": 1200,
         "next": [
             "DispatchCenter-inDispatchIncome",
-            "[JumpBack]点击空白处关闭-通用"
+            "[JumpBack]DispatchCenter-CloseResourceResult"
         ]
+    },
+    "DispatchCenter-CloseResourceResult": {
+        "doc": "资源生产收取后的「获得道具」结果页关闭。结果页关掉后，原「点击空白处关闭」文字框所在的小 ROI 仍持续变化（实测模板相似度约 0.65），按默认 target=true 会一直等不到静止直到 20s 超时；改为等待全屏静止、阈值 0.9、上限 5s，不影响其它任务共用的「点击空白处关闭-通用」",
+        "recognition": "OCR",
+        "expected": [
+            "点击空白处关闭",
+            "点击任意位置继续",
+            "点击屏幕任意位置继续"
+        ],
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 800,
+            "target": [0, 0, 0, 0],
+            "threshold": 0.9,
+            "timeout": 5000
+        }
     }
 }

@@ -1,6 +1,7 @@
 {
     "TimeLimitedEvents-StageProgress": {
-        "doc": "小型活动推图总入口：识别到「剧情模式/物资模式」卡片才生效（大型活动走 TimeLimitedEvents-LargeStageProgress）。roi 必须收在标题栏以下、右侧页签以左：关卡地图的标题也叫「剧情模式」，不收 roi 会在被 TimeLimitedEvents-Chapter-Switch 带进地图后误判成小型活动主页。",
+        "doc": "小型活动推图总入口：识别到「剧情模式/物资模式」卡片才生效（大型活动走 TimeLimitedEvents-LargeStageProgress）。roi 必须收在标题栏以下、右侧页签以左：关卡地图的标题也叫「剧情模式」，不收 roi 会在被 TimeLimitedEvents-Chapter-Switch 带进地图后误判成小型活动主页。默认关闭，三个推图选项任一为 Yes 时打开；内部三个闸门各自受对应选项控制。",
+        "enabled": false,
         "recognition": "OCR",
         "roi": [
             0,
@@ -30,9 +31,13 @@
         "doc": "剧情模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；卡片没认到时由 StorySkip 命中收尾，子链不会以未命中结束。",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeStory",
             "TimeLimitedEvents-StageProgress-EnterStory",
             "TimeLimitedEvents-StageProgress-StorySkip"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始剧情推图"
+        }
     },
     "TimeLimitedEvents-StageProgress-EnterStory": {
         "doc": "点开剧情模式卡片进入关卡地图。卡片位置随活动不同，整屏识别不划 ROI。",
@@ -48,9 +53,13 @@
         "doc": "物资模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；卡片没认到时由 MaterialSkip 命中收尾，子链不会以未命中结束。",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeMaterial",
             "TimeLimitedEvents-StageProgress-EnterMaterial",
             "TimeLimitedEvents-StageProgress-MaterialSkip"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始物资推图"
+        }
     },
     "TimeLimitedEvents-StageProgress-EnterMaterial": {
         "doc": "点开物资模式卡片进入关卡地图。卡片位置随活动不同，整屏识别不划 ROI。",
@@ -66,9 +75,13 @@
         "doc": "挑战模式推图的闸门，推完一次就消耗掉，避免总入口反复进入；活动没有挑战模式时 Enter 识别不到，本段直接结束，不影响后面的领奖。",
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeChallenge",
             "TimeLimitedEvents-Challenge-Enter",
             "TimeLimitedEvents-Challenge-Skip"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始挑战推图"
+        }
     },
     "TimeLimitedEvents-Challenge-Enter": {
         "doc": "活动主页底部的「挑战模式」卡片。点开后等列表加载，列表内的推图流程在 TimeLimitedEvents-Challenge",
@@ -91,12 +104,14 @@
         ]
     },
     "TimeLimitedEvents-RewardClaim": {
-        "doc": "版本活动任务奖励领取的总入口。入口名每个活动不一样（忒弥斯棋局叫「委托结算」），靠选项里对 TimeLimitedEvents-RewardClaim-Enter 的覆盖提供；没覆盖到的活动识别不到，本段空转，不影响扫荡和兑换。",
+        "doc": "版本活动任务奖励领取的总入口。入口名每个活动不一样（忒弥斯棋局叫「委托结算」），靠选项里对 TimeLimitedEvents-RewardClaim-Enter 的覆盖提供；没覆盖到的活动识别不到，本段空转，不影响扫荡和兑换。默认关闭，由「领取活动任务奖励」开关单独控制。",
+        "enabled": false,
         "focus": {
             "Node.Action.Starting": "[版本活动日常]领取任务奖励"
         },
         "max_hit": 1,
         "next": [
+            "[JumpBack]TimeLimitedEvents-RewardClaim-ReturnBefore",
             "TimeLimitedEvents-RewardClaim-Enter",
             "TimeLimitedEvents-RewardClaim-Skip"
         ]
@@ -126,6 +141,38 @@
     },
     "TimeLimitedEvents-StageProgress-Done": {
         "doc": "小型活动总入口的收尾：活动主页判定没命中时也以命中结束，避免链条以未命中收尾"
+    },
+    "TimeLimitedEvents-StageProgress-ReturnBeforeStory": {
+        "doc": "剧情卡片入口前的回主页闸门：上一个出口可能把页面留在地图。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ReturnBeforeMaterial": {
+        "doc": "物资卡片入口前的回主页闸门：剧情段可能在地图上收尾。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ReturnBeforeChallenge": {
+        "doc": "挑战入口前的回主页闸门：物资段可能在地图上收尾。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
+    },
+    "TimeLimitedEvents-RewardClaim-ReturnBefore": {
+        "doc": "领奖入口前的回主页闸门：挑战 loop 结束时可能停在挑战列表。",
+        "max_hit": 1,
+        "next": [
+            "TimeLimitedEvents-Page-Activity",
+            "TimeLimitedEvents-Page-Return"
+        ]
     },
     "TimeLimitedEvents-StageProgress-StorySkip": {
         "doc": "剧情卡片没认到（活动没有剧情模式）：命中收尾。"
