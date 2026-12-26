@@ -131,9 +131,12 @@
         ],
         "action": "Click",
         "target": [
-            1110,
-            72
+            926,
+            79,
+            293,
+            28
         ],
+        "target_method": "Center",
         "post_delay": 1000,
         "timeout": 10000,
         "on_error": [
@@ -150,9 +153,9 @@
             "整备室配置"
         ],
         "roi": [
-            990,
-            95,
-            290,
+            950,
+            125,
+            220,
             45
         ],
         "action": "Click",
