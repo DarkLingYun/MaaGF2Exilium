@@ -1,6 +1,7 @@
 {
     "TimeLimitedEvents-StageProgress": {
-        "doc": "小型活动推图总入口：识别到「剧情模式/物资模式」卡片才生效（大型活动走 TimeLimitedEvents-LargeStageProgress）。roi 必须收在标题栏以下、右侧页签以左：关卡地图的标题也叫「剧情模式」，不收 roi 会在被 TimeLimitedEvents-Chapter-Switch 带进地图后误判成小型活动主页。",
+        "doc": "小型活动推图总入口：识别到「剧情模式/物资模式」卡片才生效（大型活动走 TimeLimitedEvents-LargeStageProgress）。roi 必须收在标题栏以下、右侧页签以左：关卡地图的标题也叫「剧情模式」，不收 roi 会在被 TimeLimitedEvents-Chapter-Switch 带进地图后误判成小型活动主页。默认关闭，三个推图选项任一为 Yes 时打开；内部三个闸门各自受对应选项控制。",
+        "enabled": false,
         "recognition": "OCR",
         "roi": [
             0,
@@ -33,7 +34,10 @@
             "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeStory",
             "TimeLimitedEvents-StageProgress-EnterStory",
             "TimeLimitedEvents-StageProgress-StorySkip"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始剧情推图"
+        }
     },
     "TimeLimitedEvents-StageProgress-EnterStory": {
         "doc": "点开剧情模式卡片进入关卡地图。卡片位置随活动不同，整屏识别不划 ROI。",
@@ -52,7 +56,10 @@
             "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeMaterial",
             "TimeLimitedEvents-StageProgress-EnterMaterial",
             "TimeLimitedEvents-StageProgress-MaterialSkip"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始物资推图"
+        }
     },
     "TimeLimitedEvents-StageProgress-EnterMaterial": {
         "doc": "点开物资模式卡片进入关卡地图。卡片位置随活动不同，整屏识别不划 ROI。",
@@ -71,7 +78,10 @@
             "[JumpBack]TimeLimitedEvents-StageProgress-ReturnBeforeChallenge",
             "TimeLimitedEvents-Challenge-Enter",
             "TimeLimitedEvents-Challenge-Skip"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始挑战推图"
+        }
     },
     "TimeLimitedEvents-Challenge-Enter": {
         "doc": "活动主页底部的「挑战模式」卡片。点开后等列表加载，列表内的推图流程在 TimeLimitedEvents-Challenge",
@@ -94,7 +104,8 @@
         ]
     },
     "TimeLimitedEvents-RewardClaim": {
-        "doc": "版本活动任务奖励领取的总入口。入口名每个活动不一样（忒弥斯棋局叫「委托结算」），靠选项里对 TimeLimitedEvents-RewardClaim-Enter 的覆盖提供；没覆盖到的活动识别不到，本段空转，不影响扫荡和兑换。",
+        "doc": "版本活动任务奖励领取的总入口。入口名每个活动不一样（忒弥斯棋局叫「委托结算」），靠选项里对 TimeLimitedEvents-RewardClaim-Enter 的覆盖提供；没覆盖到的活动识别不到，本段空转，不影响扫荡和兑换。默认关闭，由「领取活动任务奖励」开关单独控制。",
+        "enabled": false,
         "focus": {
             "Node.Action.Starting": "[版本活动日常]领取任务奖励"
         },

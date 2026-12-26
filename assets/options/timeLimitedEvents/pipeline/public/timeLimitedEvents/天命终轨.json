@@ -19,8 +19,19 @@
             "order": "score"
         }
     },
+    "TimeLimitedEvents-天命终轨-Reward": {
+        "doc": "天命终轨 活动主页左上的任务奖励入口「奠基纪行」，由 -Auto 通过 Or/any_of 覆盖 LargeStageProgress-EnterReward；resource_en 可覆盖英文文案",
+        "recognition": "Custom",
+        "custom_recognition": "fuzzy_ocr",
+        "custom_recognition_param": {
+            "expected": [
+                "奠基纪行"
+            ],
+            "order": "score"
+        }
+    },
     "TimeLimitedEvents-天命终轨-Auto": {
-        "doc": "天命终轨 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop 节点里，resource_en 才能逐语言覆盖",
+        "doc": "天命终轨 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop / -Reward 节点里，resource_en 才能逐语言覆盖",
         "attach": {
             "case": "天命终轨",
             "label": "$天命终轨",
@@ -34,6 +45,12 @@
                     "recognition": "Or",
                     "any_of": [
                         "TimeLimitedEvents-天命终轨-Shop"
+                    ]
+                },
+                "TimeLimitedEvents-LargeStageProgress-EnterReward": {
+                    "recognition": "Or",
+                    "any_of": [
+                        "TimeLimitedEvents-天命终轨-Reward"
                     ]
                 },
                 "TimeLimitedEvents-Chapter-Switch": {

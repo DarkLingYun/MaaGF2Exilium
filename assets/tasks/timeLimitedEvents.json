@@ -6,11 +6,15 @@
             "entry": "TimeLimitedEventsTask",
             "option": [
                 "自动选择活动",
-                "物资商品兑换",
-                "版本活动推图"
+                "剧情关卡推图（未通关）",
+                "物资关卡推图（未通关）",
+                "挑战关卡推图",
+                "领取活动任务奖励",
+                "物资关卡自律扫荡",
+                "物资商品兑换"
             ],
             "default_check": true,
-            "description": "$物资模式说明"
+            "description": "$版本活动日常说明"
         }
     ],
     "option": {
@@ -72,9 +76,9 @@
                 }
             ]
         },
-        "版本活动推图": {
+        "剧情关卡推图（未通关）": {
             "type": "switch",
-            "label": "$版本活动推图",
+            "label": "$剧情关卡推图（未通关）",
             "default_case": "No",
             "cases": [
                 {
@@ -83,10 +87,16 @@
                         "TimeLimitedEvents-StageProgress": {
                             "enabled": true
                         },
-                        "TimeLimitedEvents-RewardClaim": {
+                        "TimeLimitedEvents-LargeStageProgress": {
                             "enabled": true
                         },
-                        "TimeLimitedEvents-LargeStageProgress": {
+                        "TimeLimitedEvents-StageProgress-StoryGate": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-LargeStageProgress-StageLoopGate": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-LargeStageProgress-StageStoryGate": {
                             "enabled": true
                         },
                         "确认任务完成或失败-通用战斗": {
@@ -115,18 +125,181 @@
                 {
                     "name": "No",
                     "pipeline_override": {
-                        "TimeLimitedEvents-StageProgress": {
+                        "TimeLimitedEvents-StageProgress-StoryGate": {
                             "enabled": false
                         },
-                        "TimeLimitedEvents-RewardClaim": {
-                            "enabled": false
-                        },
-                        "TimeLimitedEvents-LargeStageProgress": {
+                        "TimeLimitedEvents-LargeStageProgress-StageStoryGate": {
                             "enabled": false
                         }
                     }
                 }
-            ]
+            ],
+            "description": "$剧情推图说明"
+        },
+        "物资关卡推图（未通关）": {
+            "type": "switch",
+            "label": "$物资关卡推图（未通关）",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-StageProgress": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-LargeStageProgress": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-StageProgress-MaterialGate": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-LargeStageProgress-StageLoopGate": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-LargeStageProgress-StageMaterialGate": {
+                            "enabled": true
+                        },
+                        "确认任务完成或失败-通用战斗": {
+                            "next": [
+                                "退出战斗资源加载中-通用战斗",
+                                "确认任务完成或失败-通用战斗",
+                                "[JumpBack]实兵演习等级晋级-通用战斗",
+                                "[JumpBack]跳过动画-通用",
+                                "[JumpBack]确认跳过动画-通用",
+                                "TimeLimitedEvents-StageProgress-StoryBackToLoop",
+                                "TimeLimitedEvents-StageProgress-MaterialBackToLoop",
+                                "TimeLimitedEvents-Challenge-BackToLoop",
+                                "TimeLimitedEvents-StageProgress-BattleDone"
+                            ]
+                        },
+                        "通用战斗任务结束": {
+                            "next": [
+                                "TimeLimitedEvents-StageProgress-StoryBackToLoop",
+                                "TimeLimitedEvents-StageProgress-MaterialBackToLoop",
+                                "TimeLimitedEvents-Challenge-BackToLoop",
+                                "TimeLimitedEvents-StageProgress-BattleDone"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-StageProgress-MaterialGate": {
+                            "enabled": false
+                        },
+                        "TimeLimitedEvents-LargeStageProgress-StageMaterialGate": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ],
+            "description": "$物资推图说明"
+        },
+        "挑战关卡推图": {
+            "type": "switch",
+            "label": "$挑战关卡推图",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-StageProgress": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-LargeStageProgress": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-Challenge-Gate": {
+                            "enabled": true
+                        },
+                        "TimeLimitedEvents-LargeStageProgress-ChallengeLoopGate": {
+                            "enabled": true
+                        },
+                        "确认任务完成或失败-通用战斗": {
+                            "next": [
+                                "退出战斗资源加载中-通用战斗",
+                                "确认任务完成或失败-通用战斗",
+                                "[JumpBack]实兵演习等级晋级-通用战斗",
+                                "[JumpBack]跳过动画-通用",
+                                "[JumpBack]确认跳过动画-通用",
+                                "TimeLimitedEvents-StageProgress-StoryBackToLoop",
+                                "TimeLimitedEvents-StageProgress-MaterialBackToLoop",
+                                "TimeLimitedEvents-Challenge-BackToLoop",
+                                "TimeLimitedEvents-StageProgress-BattleDone"
+                            ]
+                        },
+                        "通用战斗任务结束": {
+                            "next": [
+                                "TimeLimitedEvents-StageProgress-StoryBackToLoop",
+                                "TimeLimitedEvents-StageProgress-MaterialBackToLoop",
+                                "TimeLimitedEvents-Challenge-BackToLoop",
+                                "TimeLimitedEvents-StageProgress-BattleDone"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-Challenge-Gate": {
+                            "enabled": false
+                        },
+                        "TimeLimitedEvents-LargeStageProgress-ChallengeLoopGate": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ],
+            "description": "$挑战推图说明"
+        },
+        "物资关卡自律扫荡": {
+            "type": "switch",
+            "label": "$物资关卡自律扫荡",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-Sweep": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-Sweep": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ],
+            "description": "$物资扫荡说明"
+        },
+        "领取活动任务奖励": {
+            "type": "switch",
+            "label": "$领取活动任务奖励",
+            "default_case": "Yes",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-RewardClaim": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "TimeLimitedEvents-RewardClaim": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ],
+            "description": "$领取任务奖励说明"
         }
     }
 }

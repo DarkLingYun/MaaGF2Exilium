@@ -1,6 +1,7 @@
 {
     "TimeLimitedEvents-LargeStageProgress": {
-        "doc": "大型活动推图总入口：识别到阶段入口下面的「剧情x%」「物资x%」进度才生效（小型活动走 TimeLimitedEvents-StageProgress）。",
+        "doc": "大型活动推图总入口：识别到阶段入口下面的「剧情x%」「物资x%」进度才生效（小型活动走 TimeLimitedEvents-StageProgress）。默认关闭，三个推图选项任一为 Yes 时打开；阶段/挑战两个子闸门各自受对应选项控制。",
+        "enabled": false,
         "recognition": "OCR",
         "expected": [
             "剧情[0-9]+%",
@@ -37,12 +38,16 @@
         ]
     },
     "TimeLimitedEvents-LargeStageProgress-StageLoopGate": {
-        "doc": "阶段推图子任务的闸门。必须直接进 CurrentStage 而不是 StageLoop：闸门是 DirectHit，没有 pop 出来的框时 EnterStory 的 target 取不到框，任务会 Failed。",
+        "doc": "阶段推图子任务的闸门。必须直接进 CurrentStage 而不是 StageLoop：闸门是 DirectHit，没有 pop 出来的框时 EnterStory 的 target 取不到框，任务会 Failed。默认关闭，「剧情关卡推图（未通关）」「物资关卡推图（未通关）」任一为 Yes 时打开——两个模式的闸门在 StageLoop 内部再分，两个都关时本闸门不开，避免空转 pop 掉阶段队列。",
+        "enabled": false,
         "max_hit": 1,
         "next": [
             "TimeLimitedEvents-LargeStageProgress-CurrentStage",
             "TimeLimitedEvents-LargeStageProgress-StageLoopDone"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始阶段推图"
+        }
     },
     "TimeLimitedEvents-LargeStageProgress-StageLoopDone": {
         "doc": "阶段子任务的命中收尾：队列空了在这里结束，避免 [JumpBack] 子链以未命中结束。"
@@ -120,7 +125,10 @@
         "next": [
             "[JumpBack]TimeLimitedEvents-LargeStageProgress-ReturnBeforeStageStory",
             "TimeLimitedEvents-LargeStageProgress-EnterStory"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始剧情推图"
+        }
     },
     "TimeLimitedEvents-LargeStageProgress-EnterStory": {
         "doc": "点当前阶段入口（target 引用 CurrentStage），最多 3 次；顶部出现「剧情模式/物资模式」才进图。post_wait_freezes 不能省：入口到标题渲染有延迟。",
@@ -244,7 +252,10 @@
         "next": [
             "[JumpBack]TimeLimitedEvents-LargeStageProgress-ReturnBeforeStageMaterial",
             "TimeLimitedEvents-LargeStageProgress-EnterMaterial"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始物资推图"
+        }
     },
     "TimeLimitedEvents-LargeStageProgress-EnterMaterial": {
         "doc": "用同一个阶段入口框进物资：剧情闸门刚打开过这张卡，这里只点一次，没进图就跳过。开放卡片重试意义不大，未开启卡片重试只会多一次 toast。",
@@ -331,7 +342,10 @@
             "[JumpBack]TimeLimitedEvents-LargeStageProgress-ReturnBeforeChallenge",
             "TimeLimitedEvents-LargeStageProgress-CurrentChallenge",
             "TimeLimitedEvents-LargeStageProgress-ChallengeLoopDone"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]开始挑战推图"
+        }
     },
     "TimeLimitedEvents-LargeStageProgress-ChallengeLoop": {
         "doc": "挑战推图主循环：CurrentChallenge 从挑战入口队列 pop 一个并换下一项，全部推完落 ChallengeLoopDone。挑战入口没有进度文案，用通用「挑战模式」找，未开启同样靠点 3 次进不去来判；只能经 CurrentChallenge 进入——ChallengeGate 是 DirectHit，没有框就点不了。",
@@ -456,7 +470,10 @@
         "next": [
             "[JumpBack]TimeLimitedEvents-LargeStageProgress-ReturnBeforeReward",
             "TimeLimitedEvents-LargeStageProgress-RewardLoop"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活动日常]领取活动收集奖励"
+        }
     },
     "TimeLimitedEvents-LargeStageProgress-RewardLoop": {
         "doc": "领奖入口轮次：还认得到领奖入口就继续点，认不到说明已经进了领奖页。领奖入口没有未开启状态，不做 closed 判断。",
