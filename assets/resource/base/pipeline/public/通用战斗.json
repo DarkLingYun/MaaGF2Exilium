@@ -138,10 +138,6 @@
         ],
         "target_method": "Center",
         "post_delay": 1000,
-        "timeout": 10000,
-        "on_error": [
-            "点击作战开始按钮-通用战斗"
-        ],
         "next": [
             "整备室选择编队-通用战斗"
         ]
