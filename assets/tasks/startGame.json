@@ -15,9 +15,33 @@
     "controller": ["桌面端-前台", "桌面端-后台"],
     "exec": "python/python.exe",
     "args": ["-u", "./agent/start_game_pc.py"],
-    "option": ["StartGamePCPath", "StartGamePCGameSetting"]
+    "option": ["StartGamePCServer", "StartGamePCPath", "StartGamePCGameSetting"]
   },
   "option": {
+    "StartGamePCServer": {
+      "type": "select",
+      "label": "$option.StartGamePCServer.label",
+      "description": "$option.StartGamePCServer.description",
+      "default_case": "cn_official",
+      "cases": [
+        {
+          "name": "cn_official",
+          "label": "$option.StartGamePCServer.case.cn_official.label"
+        },
+        {
+          "name": "cn_bilibili",
+          "label": "$option.StartGamePCServer.case.cn_bilibili.label"
+        },
+        {
+          "name": "global_official",
+          "label": "$option.StartGamePCServer.case.global_official.label"
+        },
+        {
+          "name": "global_haoplay",
+          "label": "$option.StartGamePCServer.case.global_haoplay.label"
+        }
+      ]
+    },
     "StartGamePCPath": {
       "type": "input",
       "label": "$option.StartGamePCPath.label",
@@ -52,17 +76,11 @@
     "StartGamePCResolution": {
       "type": "select",
       "label": "$option.StartGamePCResolution.label",
-      "default_case": "6",
+      "default_case": "1280x720",
       "cases": [
-        { "name": "0", "label": "$option.StartGamePCResolution.case.fullscreen.label" },
-        { "name": "1", "label": "$option.StartGamePCResolution.case.maximized.label" },
-        { "name": "2", "label": "1680 x 1050" },
-        { "name": "3", "label": "1600 x 900" },
-        { "name": "4", "label": "1366 x 768" },
-        { "name": "5", "label": "1280 x 1024" },
-        { "name": "6", "label": "1280 x 720" },
-        { "name": "7", "label": "1024 x 768" },
-        { "name": "8", "label": "800 x 600" }
+        { "name": "fullscreen", "label": "$option.StartGamePCResolution.case.fullscreen.label" },
+        { "name": "1600x900", "label": "1600 x 900" },
+        { "name": "1280x720", "label": "1280 x 720" }
       ]
     }
   }

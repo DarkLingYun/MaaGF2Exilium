@@ -14,10 +14,39 @@
       "description": "$task.CloseGamePC.description",
       "controller": ["桌面端-前台", "桌面端-后台"],
       "default_check": false,
-      "option": ["CloseGamePCGameSetting"]
+      "option": ["CloseGamePCServer", "CloseGamePCGameSetting"]
     }
   ],
   "option": {
+    "CloseGamePCServer": {
+      "type": "select",
+      "label": "$option.CloseGamePCServer.label",
+      "default_case": "cn",
+      "cases": [
+        {
+          "name": "cn",
+          "label": "$option.CloseGamePCServer.case.cn.label",
+          "pipeline_override": {
+            "CloseGamePC": {
+              "attach": {
+                "Server": "cn"
+              }
+            }
+          }
+        },
+        {
+          "name": "global",
+          "label": "$option.CloseGamePCServer.case.global.label",
+          "pipeline_override": {
+            "CloseGamePC": {
+              "attach": {
+                "Server": "global"
+              }
+            }
+          }
+        }
+      ]
+    },
     "CloseGamePCGameSetting": {
       "type": "switch",
       "label": "$option.CloseGamePCGameSetting.label",
@@ -27,16 +56,20 @@
           "name": "Yes",
           "option": ["CloseGamePCResolution"],
           "pipeline_override": {
-            "CloseGamePC-SetResolution": {
-              "enabled": true
+            "CloseGamePC": {
+              "attach": {
+                "ApplyGameSetting": true
+              }
             }
           }
         },
         {
           "name": "No",
           "pipeline_override": {
-            "CloseGamePC-SetResolution": {
-              "enabled": false
+            "CloseGamePC": {
+              "attach": {
+                "ApplyGameSetting": false
+              }
             }
           }
         }
@@ -45,17 +78,17 @@
     "CloseGamePCResolution": {
       "type": "select",
       "label": "$option.CloseGamePCResolution.label",
-      "default_case": "0",
+      "default_case": "fullscreen",
       "cases": [
-        { "name": "0", "label": "$option.CloseGamePCResolution.case.fullscreen.label", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 0 } } } },
-        { "name": "1", "label": "$option.CloseGamePCResolution.case.maximized.label", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 1 } } } },
-        { "name": "2", "label": "1680 x 1050", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 2 } } } },
-        { "name": "3", "label": "1600 x 900", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 3 } } } },
-        { "name": "4", "label": "1366 x 768", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 4 } } } },
-        { "name": "5", "label": "1280 x 1024", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 5 } } } },
-        { "name": "6", "label": "1280 x 720", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 6 } } } },
-        { "name": "7", "label": "1024 x 768", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 7 } } } },
-        { "name": "8", "label": "800 x 600", "pipeline_override": { "CloseGamePC-SetResolution": { "custom_action_param": { "mode": 8 } } } }
+        { "name": "fullscreen", "label": "$option.CloseGamePCResolution.case.fullscreen.label", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "fullscreen" } } } },
+        { "name": "maximized", "label": "$option.CloseGamePCResolution.case.maximized.label", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "maximized" } } } },
+        { "name": "1680x1050", "label": "1680 x 1050", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "1680x1050" } } } },
+        { "name": "1600x900", "label": "1600 x 900", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "1600x900" } } } },
+        { "name": "1366x768", "label": "1366 x 768", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "1366x768" } } } },
+        { "name": "1280x1024", "label": "1280 x 1024", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "1280x1024" } } } },
+        { "name": "1280x720", "label": "1280 x 720", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "1280x720" } } } },
+        { "name": "1024x768", "label": "1024 x 768", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "1024x768" } } } },
+        { "name": "800x600", "label": "800 x 600", "pipeline_override": { "CloseGamePC": { "attach": { "Resolution": "800x600" } } } }
       ]
     }
   }
