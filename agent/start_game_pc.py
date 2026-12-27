@@ -15,6 +15,8 @@ from common import pi_common as utils   # noqa: E402
 
 
 LOG = proc_utils.LOG_START
+SUPPORTED_SERVER = "cn_official"
+
 
 def parse_options(args: list[str]) -> Optional[dict]:
     if not args:
@@ -32,10 +34,16 @@ def main() -> int:
         utils.log(LOG, f"args is not valid JSON: {sys.argv[1:]!r}")
         return 2
 
+    server = str(options.get("StartGamePCServer") or SUPPORTED_SERVER)
+    if server != SUPPORTED_SERVER:
+        utils.log(LOG, f"server {server!r} is not supported yet; "
+                       f"only {SUPPORTED_SERVER} is supported. Abort launch.")
+        return 1
+
     exe_opt = options.get("StartGamePCPath") or {}
     game_exe = str(exe_opt.get("GameExe") or "").strip()
     enable_settings = str(options.get("StartGamePCGameSetting") or "No").lower() in ("yes", "y", "true")
-    mode_str = options.get("StartGamePCResolution", "6")
+    resolution = str(options.get("StartGamePCResolution") or "1280x720").strip()
 
     # 判断游戏是否已经运行
     running = proc_utils.find_game_pids()
@@ -51,12 +59,7 @@ def main() -> int:
         return 1
 
     if enable_settings:
-        try:
-            mode = int(mode_str)
-        except (TypeError, ValueError):
-            utils.log(LOG, f"invalid resolution value from option: {mode_str!r}")
-            return 1
-        if not proc_utils.set_resolution_mode(mode):
+        if not proc_utils.set_resolution_value(resolution, server="cn"):
             utils.log(LOG, "pre-launch resolution failed, abort launch")
             return 1
     else:

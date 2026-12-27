@@ -12,9 +12,49 @@ from common import pi_common as utils
 
 EXE_NAME = "GF2_Exilium.exe"
 REGISTRY_KEY_CN = r"SOFTWARE\SunBorn\少女前线2：追放"
+REGISTRY_KEY_Global = r"SOFTWARE\SunBorn\EXILIUM"
+
+# Unity PlayerPrefs 值名为「键名_h + djb2-xor(键名)」，哈希只取决于键名，各机器一致。
+VALUE_NAMES = {
+    "ResolutionValue": "facilitySetting_eResolutionValue_h590125033",
+}
+
+# 各区服的注册表设置：
+#   registry_key:       注册表路径（HKCU 下）
+#   resolution_values:  分辨率选项名 -> 注册表 DWORD 值（国际服尚未实测，暂与国服相同）
+SERVER_SETTINGS = {
+    "cn": {
+        "registry_key": REGISTRY_KEY_CN,
+        "resolution_values": {
+            "fullscreen": 0,
+            "maximized": 1,
+            "1680x1050": 2,
+            "1600x900": 3,
+            "1366x768": 4,
+            "1280x1024": 5,
+            "1280x720": 6,
+            "1024x768": 7,
+            "800x600": 8,
+        },
+    },
+    "global": {
+        "registry_key": REGISTRY_KEY_Global,
+        "resolution_values": {
+            "fullscreen": 0,
+            "maximized": 1,
+            "1680x1050": 2,
+            "1600x900": 3,
+            "1366x768": 4,
+            "1280x1024": 5,
+            "1280x720": 6,
+            "1024x768": 7,
+            "800x600": 8,
+        },
+    },
+}
 
 
-STARTUP_TIMEOUT = 10.0
+STARTUP_TIMEOUT = 3.0
 CLOSE_TIMEOUT = 10.0
 CLOSE_ATTEMPTS = 2
 
@@ -23,14 +63,9 @@ LOG_START = 'StartGamePC'
 LOG_CLOSE = 'CloseGamePC'
 
 
-_VALUE_NAMES = {
-    "facilitySetting_eResolutionValue" : "facilitySetting_eResolutionValue_h590125033",
-}
-
-
 # ---- 未启用（用于生成 VALUE_NAME） ----
 def djb2_xor_hash(name: str) -> int:
-    """使用 Unity 常用的 djb2哈希来计算注册表后缀哈希值"""
+    """使用 Unity 常用的 djb2-xor 哈希来计算注册表后缀哈希值"""
     hash_value = 5381
     for char in name:
         hash_value = (hash_value * 33 ^ ord(char)) & 0xFFFFFFFF
@@ -58,11 +93,26 @@ def get_registry_path(game_exe_path: str | Path) -> Optional[str]:
     return None
 
 
-def set_resolution_mode(mode: int = 6,
-                        registry_key_path: str = REGISTRY_KEY_CN
-                        ) -> bool:
-    """ 通过注册表设置 windows 端游戏分辨率, 默认 6 为 1280x720 """
-    value_name = _VALUE_NAMES["facilitySetting_eResolutionValue"]
+def resolve_server_setting(server: str) -> Optional[dict]:
+    """按区服返回注册表设置；未知区服返回 None。"""
+    return SERVER_SETTINGS.get(str(server or "").strip().lower())
+
+
+def set_resolution_value(resolution: str = "1280x720", server: str = "cn") -> bool:
+    """通过注册表设置 Windows 端游戏分辨率。
+    resolution: 分辨率选项.
+    server: 服务器类型"""
+    setting = resolve_server_setting(server)
+    if setting is None:
+        utils.log(LOG_SET, f'unknown server for registry setting: {server!r}')
+        return False
+    resolution_name = str(resolution or "").strip().lower()
+    value = setting["resolution_values"].get(resolution_name)
+    if value is None:
+        utils.log(LOG_SET, f'unsupported resolution option {resolution!r} for server {server!r}')
+        return False
+    value_name = VALUE_NAMES["ResolutionValue"]
+    registry_key_path = setting["registry_key"]
     try:
         with winreg.OpenKey(
                 winreg.HKEY_CURRENT_USER,
@@ -70,9 +120,9 @@ def set_resolution_mode(mode: int = 6,
                 0,
                 winreg.KEY_READ | winreg.KEY_WRITE
         ) as key:
-            winreg.SetValueEx(key, value_name, 0, winreg.REG_DWORD, mode)
+            winreg.SetValueEx(key, value_name, 0, winreg.REG_DWORD, value)
             utils.log(LOG_SET,
-                      f'Set resolution mode to {value_name} ({mode})')
+                      f'Set resolution value to {value_name} ({value}), server={server!r}')
             return True
     except FileNotFoundError:
         utils.log(LOG_SET,
