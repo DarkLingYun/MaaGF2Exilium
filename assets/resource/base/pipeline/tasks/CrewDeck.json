@@ -163,7 +163,10 @@
         "post_wait_freezes": 1000,
         "next": [
             "CrewDeck-ImageManagementOpened",
-            "CrewDeck-OpenImageManagement"
+            "[JumpBack]clickCloseWindowButton",
+            "[JumpBack]点击空白处关闭-通用",
+            "CrewDeck-OpenImageManagement",
+            "[JumpBack]closeResultPage"
         ]
     },
     "CrewDeck-ImageManagementOpened": {
