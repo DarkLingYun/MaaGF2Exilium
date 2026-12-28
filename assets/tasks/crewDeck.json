@@ -197,8 +197,18 @@
               "template": "CrewDeck/TeaTime-Star.png"
             }
           }
+        },
+        {
+          "name": "今日特饮",
+          "label": "$今日特饮",
+          "pipeline_override": {
+            "CrewDeck-TeaTime-ScrollToSpecial": {
+              "enabled": true
+            }
+          }
         }
-      ]
+      ],
+      "description": "$饮品加成说明"
     },
     "茶歇一刻": {
       "type": "switch",
@@ -207,7 +217,8 @@
         {
           "name": "Yes",
           "option": [
-            "饮品加成"
+            "饮品加成",
+            "茶歇一刻对话"
           ],
           "pipeline_override": {
             "CrewDeck-TeaTime-Start": {
@@ -242,6 +253,42 @@
           "pipeline_override": {
             "CrewDeck-DeliciousCuisine-Start": {
               "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    "茶歇一刻对话": {
+      "label": "$茶歇一刻对话",
+      "description": "$茶歇一刻对话说明",
+      "cases": [
+        {
+          "name": "跳过对话",
+          "label": "$跳过对话",
+          "pipeline_override": {
+            "CrewDeck-TeaTime-SkipAnimation": {
+              "enabled": true
+            },
+            "CrewDeck-TeaTime-TurnOnAuto": {
+              "enabled": false
+            },
+            "CrewDeck-TeaTime-TopicsShown": {
+              "enabled": false
+            }
+          }
+        },
+        {
+          "name": "选择未读话题",
+          "label": "$选择未读话题",
+          "pipeline_override": {
+            "CrewDeck-TeaTime-SkipAnimation": {
+              "enabled": false
+            },
+            "CrewDeck-TeaTime-TurnOnAuto": {
+              "enabled": true
+            },
+            "CrewDeck-TeaTime-TopicsShown": {
+              "enabled": true
             }
           }
         }
