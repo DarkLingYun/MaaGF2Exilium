@@ -43,6 +43,7 @@
     "边界推进委托领取": {
       "type": "switch",
       "label": "$边界推进委托领取",
+      "default_case": "No",
       "cases": [
         {
           "name": "Yes",

@@ -59,8 +59,23 @@
         "next": [
             "开始执行循环任务",
             "退出循环任务排序",
+            "[JumpBack]循环结束弹窗确认后继续",
             "进入循环助手页面"
         ]
+    },
+    "循环结束弹窗确认后继续": {
+        "doc": "进入循环助手后残留「循环结束·循环失败·确认」弹窗：点确认清掉后经 JumpBack 重扫 next，重新找开始执行循环任务",
+        "recognition": "OCR",
+        "expected": [
+            "确认"
+        ],
+        "action": "Click",
+        "order_by": "Horizontal",
+        "index": -1,
+        "max_hit": 3,
+        "focus": {
+            "Node.Action.Succeeded": "关闭上次未完成的循环弹窗，继续本次循环"
+        }
     },
     "退出循环任务排序": {
         "recognition": "OCR",

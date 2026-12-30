@@ -1,7 +1,7 @@
 {
     "边界推进委托领取": {
         "max_hit": 1,
-        "enabled": true,
+        "enabled": false,
         "next": [
             "[JumpBack]返回首页-边界推进委托领取",
             "enterBoundaryAdvanceAction"
@@ -26,8 +26,28 @@
             "Node.Action.Starting": "边界推进委托领取"
         },
         "next": [
+            "边界推进已完成-危区探遗",
             "clickBoundaryAdvanceTagButton",
             "enterBoundaryAdvanceAction"
+        ]
+    },
+    "边界推进已完成-危区探遗": {
+        "doc": "新版限时开启页面以「危区探遗」替代「推进」，识别到即默认边界推进任务已完成",
+        "recognition": "OCR",
+        "expected": [
+            "危区探遗"
+        ],
+        "roi": [
+            1085,
+            154,
+            136,
+            54
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "边界推进任务已完成（新版入口：危区探遗）"
+        },
+        "next": [
+            "exitBoundaryAdvance"
         ]
     },
     "clickBoundaryAdvanceTagButton": {
