@@ -32,7 +32,8 @@ CHAQUOPY_INDEXES = {"3.13": "https://chaquo.com/pypi-13.1/"}
 # 将 MaaFramework 固定到 Aliothmoon/MaaAgentCoreAndroid 已发布对应 agent core 的版本。
 # MaaFramework 发版总是先于 agent core，若这里追 latest，会在两者未对齐的窗口期
 # 让 APK 构建下载 404 直接失败。升级时两者一起 bump。
-MAAFW_TAG = "v5.16.0"
+# 与 Android/MaaFwApp 子模块 tag v0.4.2 对应（该版本要求 MaaFramework >= v6.0.0）。
+MAAFW_TAG = "v6.0.0"
 
 
 def validate_core(bundle, abi, python_version, framework_version):
