@@ -359,6 +359,48 @@
     "closeMindSurveyResultsPage": {
         "expected": "點擊空白處關閉"
     },
+    "AdvAttachment-DisassemblyEntered": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "AdvAttachment-Empty": {
+        "expected": "暫無武器配件"
+    },
+    "AdvAttachment-LowSelectLevel": {
+        "expected": "及以下未培養"
+    },
+    "AdvAttachment-LowChooseLevel": {
+        "expected": "工業級及以下未培養"
+    },
+    "AdvAttachment-LowQuickSelect": {
+        "expected": "快捷選擇"
+    },
+    "AdvAttachment-LowHasItems": {
+        "expected": "共選"
+    },
+    "AdvAttachment-LowConfirm": {
+        "expected": "是否確認拆解"
+    },
+    "AdvAttachment-LowConfirmBtn": {
+        "expected": "^確認$"
+    },
+    "AdvAttachment-LowCloseBlank": {
+        "expected": "點擊空白處關閉"
+    },
+    "AdvAttachment-LowResultClosed": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "AdvAttachment-ConfirmDisassemble": {
+        "expected": "是否確認拆解"
+    },
+    "AdvAttachment-ConfirmBtn": {
+        "expected": "^確認$"
+    },
+    "AdvAttachment-CloseResult": {
+        "expected": "點擊空白處關閉"
+    },
+    "AdvAttachment-Exit": {
+        "expected": "倉庫"
+    },
     "flowerDisassemblyPageEntered": {
         "expected": "請選擇要拆解的道具"
     },
@@ -1961,6 +2003,15 @@
     },
     "确认缺员作战-通用战斗": {
         "expected": "^確認$"
+    },
+    "advancedOrganizeStoreroom": {
+        "expected": "戰役推進"
+    },
+    "AdvStoreroom-EnterStoreroom": {
+        "expected": "倉庫"
+    },
+    "AdvStoreroom-Entered": {
+        "expected": "資源"
     },
     "enterAutoSweepBattleTask": {
         "expected": "戰役推進"

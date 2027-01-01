@@ -123,6 +123,7 @@
     "tasks/timeLimitedEvents.json",
     "tasks/shopExchange.json",
     "tasks/storeroom.json",
+    "tasks/advancedStoreroom.json",
     "tasks/claimDailyRewards.json",
     "tasks/events.json",
     "tasks/misc.json",

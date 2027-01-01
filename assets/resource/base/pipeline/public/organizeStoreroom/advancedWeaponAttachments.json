@@ -1,0 +1,312 @@
+{
+    "AdvAttachment-Entry": {
+        "doc": "进阶武器配件拆解入口",
+        "enabled": true,
+        "next": [
+            "AdvAttachment-EnterDisassembly"
+        ]
+    },
+    "AdvAttachment-EnterDisassembly": {
+        "doc": "进入拆解界面",
+        "recognition": "OCR",
+        "expected": "拆解",
+        "roi": [
+            686,
+            9,
+            574,
+            67
+        ],
+        "action": "Click",
+        "next": [
+            "AdvAttachment-DisassemblyEntered",
+            "AdvAttachment-EnterDisassembly"
+        ]
+    },
+    "AdvAttachment-DisassemblyEntered": {
+        "doc": "已进入拆解界面",
+        "recognition": "OCR",
+        "expected": "请选择要拆解的道具",
+        "next": [
+            "AdvAttachment-SelectTab"
+        ]
+    },
+    "AdvAttachment-SelectTab": {
+        "doc": "选择武器配件标签页",
+        "recognition": "TemplateMatch",
+        "template": [
+            "仓库/武器配件亮.png",
+            "仓库/武器配件暗.png"
+        ],
+        "roi": [
+            0,
+            0,
+            300,
+            300
+        ],
+        "action": "Click",
+        "next": [
+            "AdvAttachment-TabSelected"
+        ]
+    },
+    "AdvAttachment-TabSelected": {
+        "doc": "武器配件标签页已选中",
+        "recognition": "OCR",
+        "expected": "武器配件",
+        "next": [
+            "AdvAttachment-Empty",
+            "AdvAttachment-LowLevelGate",
+            "AdvAttachment-PrecisionGate",
+            "AdvAttachment-Exit"
+        ]
+    },
+    "AdvAttachment-Empty": {
+        "recognition": "OCR",
+        "expected": "暂无武器配件",
+        "next": [
+            "AdvAttachment-Exit"
+        ]
+    },
+    "AdvAttachment-LowLevelGate": {
+        "doc": "可选低阶配件快捷拆解闸门",
+        "enabled": true,
+        "max_hit": 1,
+        "next": [
+            "AdvAttachment-LowSelectLevel"
+        ]
+    },
+    "AdvAttachment-LowSelectLevel": {
+        "doc": "展开配件等级下拉框",
+        "recognition": "OCR",
+        "expected": "及以下未培养",
+        "action": "Click",
+        "target": true,
+        "next": [
+            "AdvAttachment-LowChooseLevel"
+        ]
+    },
+    "AdvAttachment-LowChooseLevel": {
+        "doc": "选择低阶拆解级别",
+        "recognition": "OCR",
+        "expected": "工业级及以下未培养",
+        "action": "Click",
+        "target": true,
+        "next": [
+            "AdvAttachment-LowQuickSelect"
+        ]
+    },
+    "AdvAttachment-LowQuickSelect": {
+        "doc": "低阶快捷选择",
+        "recognition": "OCR",
+        "expected": "快捷选择",
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "AdvAttachment-LowHasItems",
+            "AdvAttachment-PrecisionGate",
+            "AdvAttachment-Exit"
+        ]
+    },
+    "AdvAttachment-LowHasItems": {
+        "recognition": "OCR",
+        "expected": "共选",
+        "post_delay": 400,
+        "next": [
+            "AdvAttachment-LowClickDisassemble"
+        ]
+    },
+    "AdvAttachment-LowClickDisassemble": {
+        "doc": "点击低阶拆解键",
+        "recognition": "TemplateMatch",
+        "template": [
+            "仓库/拆解按钮.png"
+        ],
+        "roi": [
+            860,
+            620,
+            400,
+            120
+        ],
+        "green_mask": true,
+        "order_by": "Score",
+        "action": "Click",
+        "post_wait_freezes": 2000,
+        "next": [
+            "AdvAttachment-LowConfirm",
+            "AdvAttachment-LowCloseBlank",
+            "AdvAttachment-LowResultClosed"
+        ]
+    },
+    "AdvAttachment-LowConfirm": {
+        "recognition": "OCR",
+        "expected": "是否确认拆解",
+        "next": [
+            "AdvAttachment-LowConfirmBtn"
+        ]
+    },
+    "AdvAttachment-LowConfirmBtn": {
+        "recognition": "OCR",
+        "expected": "^确认$",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "AdvAttachment-LowCloseBlank",
+            "AdvAttachment-LowResultClosed"
+        ]
+    },
+    "AdvAttachment-LowCloseBlank": {
+        "recognition": "OCR",
+        "expected": "点击空白处关闭",
+        "action": "Click",
+        "next": [
+            "AdvAttachment-LowResultClosed"
+        ]
+    },
+    "AdvAttachment-LowResultClosed": {
+        "recognition": "OCR",
+        "expected": "请选择要拆解的道具",
+        "next": [
+            "AdvAttachment-Empty",
+            "AdvAttachment-LowQuickSelect"
+        ]
+    },
+    "AdvAttachment-Locale": {
+        "doc": "配件筛选日志语系标记（由各语系资源包覆写）",
+        "attach": {
+            "locale": "zh_cn"
+        }
+    },
+    "AdvancedStoreroom-AttachmentFilter": {
+        "doc": "精密级配件 JSON 规则配置节点（由 task option 覆盖 attach）",
+        "attach": {
+            "dry_run": true,
+            "skip_calibrated": true,
+            "protect_god_rolls": true,
+            "use_builtin_rules": true,
+            "merge_base_tier_limits": false,
+            "use_custom_rules": false,
+            "custom_rules_path": "config/attachment_rules.json",
+            "preset_no_boost_stat": false,
+            "limit_four_stat_sum": "",
+            "limit_three_stat_sum": "",
+            "limit_atk": "",
+            "limit_atk_pct": "",
+            "limit_crit": "",
+            "limit_crit_dmg": "",
+            "limit_hp": "",
+            "limit_hp_pct": "",
+            "limit_def": "",
+            "limit_def_pct": ""
+        }
+    },
+    "AdvAttachment-PrecisionGate": {
+        "doc": "精密级配件规则拆解入口闸门",
+        "enabled": true,
+        "max_hit": 1,
+        "next": [
+            "AdvAttachment-Reset"
+        ]
+    },
+    "AdvAttachment-Reset": {
+        "doc": "重置精密配件扫描状态并加载 JSON 规则",
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "advanced_attachment_reset",
+        "next": [
+            "AdvAttachment-ScanBatch"
+        ]
+    },
+    "AdvAttachment-ScanBatch": {
+        "doc": "扫描当前可见未锁定金色配件，按规则勾选待拆解批次",
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "advanced_attachment_scan_batch",
+        "timeout": 120000,
+        "next": [
+            "AdvAttachment-HasBatch",
+            "AdvAttachment-Continue",
+            "AdvAttachment-Exit"
+        ]
+    },
+    "AdvAttachment-HasBatch": {
+        "doc": "存在已选中的待拆解批次（且非试跑模式）",
+        "recognition": "Custom",
+        "custom_recognition": "advanced_attachment_has_batch",
+        "next": [
+            "AdvAttachment-ClickDisassemble"
+        ]
+    },
+    "AdvAttachment-ClickDisassemble": {
+        "doc": "点击拆解按钮（金色配件）",
+        "recognition": "TemplateMatch",
+        "template": [
+            "仓库/拆解按钮.png"
+        ],
+        "roi": [
+            860,
+            620,
+            400,
+            120
+        ],
+        "green_mask": true,
+        "order_by": "Score",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "AdvAttachment-ConfirmDisassemble",
+            "AdvAttachment-CloseResult",
+            "AdvAttachment-ScanBatch"
+        ]
+    },
+    "AdvAttachment-ConfirmDisassemble": {
+        "doc": "金色配件拆解确认弹窗",
+        "recognition": "OCR",
+        "expected": "是否确认拆解",
+        "next": [
+            "AdvAttachment-ConfirmBtn"
+        ]
+    },
+    "AdvAttachment-ConfirmBtn": {
+        "recognition": "OCR",
+        "expected": "^确认$",
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "AdvAttachment-CloseResult",
+            "AdvAttachment-Continue",
+            "AdvAttachment-Exit"
+        ]
+    },
+    "AdvAttachment-CloseResult": {
+        "recognition": "OCR",
+        "expected": "点击空白处关闭",
+        "action": "Click",
+        "post_wait_freezes": 800,
+        "next": [
+            "AdvAttachment-Continue",
+            "AdvAttachment-Exit"
+        ]
+    },
+    "AdvAttachment-Continue": {
+        "doc": "若未扫描到底，继续下一轮批次扫描",
+        "recognition": "Custom",
+        "custom_recognition": "advanced_attachment_continue",
+        "next": [
+            "AdvAttachment-ScanBatch"
+        ]
+    },
+    "AdvAttachment-Exit": {
+        "recognition": "OCR",
+        "expected": "仓库",
+        "roi": [
+            686,
+            9,
+            574,
+            67
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1500,
+        "next": [
+            "returnToHomePage"
+        ]
+    }
+}

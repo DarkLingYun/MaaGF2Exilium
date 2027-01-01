@@ -1,0 +1,64 @@
+{
+    "advancedOrganizeStoreroom": {
+        "expected": "Campaign"
+    },
+    "AdvStoreroom-EnterStoreroom": {
+        "expected": "Storeroom"
+    },
+    "AdvStoreroom-Entered": {
+        "expected": "Resource"
+    },
+    "AdvAttachment-EnterDisassembly": {
+        "expected": "Disassemble"
+    },
+    "AdvAttachment-DisassemblyEntered": {
+        "expected": "Select items to disassemble"
+    },
+    "AdvAttachment-TabSelected": {
+        "expected": "Weapon Attachments"
+    },
+    "AdvAttachment-Empty": {
+        "expected": "No weapon attachments"
+    },
+    "AdvAttachment-LowSelectLevel": {
+        "expected": "and below"
+    },
+    "AdvAttachment-LowChooseLevel": {
+        "expected": "T2 and below"
+    },
+    "AdvAttachment-LowQuickSelect": {
+        "expected": "Quick Select"
+    },
+    "AdvAttachment-LowHasItems": {
+        "expected": "Selected"
+    },
+    "AdvAttachment-LowConfirm": {
+        "expected": "Confirm disassembly"
+    },
+    "AdvAttachment-LowConfirmBtn": {
+        "expected": "^Confirm$"
+    },
+    "AdvAttachment-LowCloseBlank": {
+        "expected": "anywhere to exit"
+    },
+    "AdvAttachment-LowResultClosed": {
+        "expected": "Select items to disassemble"
+    },
+    "AdvAttachment-ConfirmDisassemble": {
+        "expected": "Confirm disassembly"
+    },
+    "AdvAttachment-ConfirmBtn": {
+        "expected": "^Confirm$"
+    },
+    "AdvAttachment-CloseResult": {
+        "expected": "anywhere to exit"
+    },
+    "AdvAttachment-Exit": {
+        "expected": "Storeroom"
+    },
+    "AdvAttachment-Locale": {
+        "attach": {
+            "locale": "en_us"
+        }
+    }
+}

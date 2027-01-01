@@ -134,6 +134,9 @@ def prepare(root=ROOT, version="v0.0.0-dev", repository="DarkLingYun/MaaGF2Exili
         if not (ocr / name).is_file():
             raise FileNotFoundError(f"Missing OCR model {ocr / name}; initialize submodules recursively")
     shutil.copytree(ocr, output / "resource" / "base" / "model" / "ocr", dirs_exist_ok=True)
+    attachment_rules = root / "assets" / "options" / "attachmentRules"
+    if attachment_rules.exists():
+        shutil.copytree(attachment_rules, output / "options" / "attachmentRules", dirs_exist_ok=True)
     if not (root / "agent" / "main.py").is_file():
         raise FileNotFoundError("Missing Python agent entry point: agent/main.py")
     shutil.copytree(root / "agent", output / "agent", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))

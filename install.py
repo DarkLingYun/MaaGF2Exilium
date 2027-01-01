@@ -111,6 +111,14 @@ def install_resource():
             dirs_exist_ok=True,
         )
 
+    attachment_rules = working_dir / "assets" / "options" / "attachmentRules"
+    if attachment_rules.exists():
+        shutil.copytree(
+            attachment_rules,
+            install_path / "options" / "attachmentRules",
+            dirs_exist_ok=True,
+        )
+
     # 复制 interface.json 通过 import 引入的 task / option / preset 片段，
     # 保持相对路径，否则发行包里会只剩一个空的 task 列表。生成好的手动列表也在这步复制。
     copy_interface_imports(interface, working_dir / "assets", install_path)

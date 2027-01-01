@@ -1,0 +1,17 @@
+{
+    "advancedOrganizeStoreroom": {
+        "next": [
+            "AdvStoreroom-EnterStoreroom",
+            "[JumpBack]returnToHomePage"
+        ]
+    },
+    "AdvStoreroom-EnterStoreroom": {
+        "doc": "首页按 B 键进入仓库",
+        "recognition": "DirectHit",
+        "action": "ClickKey",
+        "key": 66,
+        "next": [
+            "AdvStoreroom-Entered"
+        ]
+    }
+}
