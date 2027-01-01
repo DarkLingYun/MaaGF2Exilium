@@ -32,7 +32,8 @@
     "循环结束": {
         "doc": "The emulator may get stuck on the loop-end confirm dialog (a click won't dismiss it); if so, restart the game to recover.",
         "focus": {
-            "Node.Action.Succeeded": "Loop ended"
+            "Node.Action.Succeeded": "Loop ended",
+            "Node.Action.Failed": "Loop did not end"
         },
         "expected": [
             "Loop ended"

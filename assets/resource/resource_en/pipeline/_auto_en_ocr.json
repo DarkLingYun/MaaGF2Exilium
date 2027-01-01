@@ -239,7 +239,6 @@
     "DispatchCenter-dispatchFinishReward": {
         "expected": [
             "Claim",
-            "Claim All",
             "Claim All"
         ]
     },
@@ -314,13 +313,6 @@
     "clickEnterCombatExercisePage": {
         "expected": "Combat Exercise"
     },
-    "combatExerciseWeeklySettlement": {
-        "expected": [
-            "anywhere to exit",
-            "anywhere to continue",
-            "anywhere on the screen to continue"
-        ]
-    },
     "领取周期奖励-实兵演习": {
         "expected": "^Rewards$"
     },
@@ -348,10 +340,7 @@
         "expected": "^Periodic$"
     },
     "发现新周期-极限峰值（峰值推定界面）": {
-        "expected": [
-            "New Season Begins",
-            "New Season"
-        ]
+        "expected": "New Season"
     },
     "进入常规峰值": {
         "expected": "Standard Peak"
@@ -936,9 +925,6 @@
     "确认任务完成或失败-通用战斗": {
         "expected": "^Confirm$"
     },
-    "退出战斗资源加载中-通用战斗": {
-        "expected": "Loading ?Res"
-    },
     "实兵演习等级晋级-通用战斗": {
         "expected": [
             "anywhere on the screen to continue"
@@ -957,6 +943,9 @@
     },
     "继续前进-通用战斗": {
         "expected": "Continue"
+    },
+    "退出战斗资源加载中-通用战斗": {
+        "expected": "Loading ?Res"
     },
     "enterAutoSweepBattleTask": {
         "expected": "Campaign"

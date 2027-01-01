@@ -17,18 +17,7 @@
                 "recognition": "OCR",
                 "expected": [
                     "^Story Mode",
-                    "^Story$"
-                ],
-                "roi": [
-                    500,
-                    15,
-                    300,
-                    90
-                ]
-            },
-            {
-                "recognition": "OCR",
-                "expected": [
+                    "^Story$",
                     "^Supply"
                 ],
                 "roi": [
