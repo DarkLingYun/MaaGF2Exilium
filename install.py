@@ -81,6 +81,12 @@ def install_resource():
 
     configure_ocr_model()
 
+    # 先由生成器整份重写仓库里的两份生成物：手动列表
+    # （assets/options/timeLimitedEventsModes.json）和活动资源包里的自动注册表
+    # （options/timeLimitedEvents/.../autoRegistry.json），再生成繁体中文 OCR 覆写。
+    generate_activity_options()
+    generate_zh_tw_resource()
+
     shutil.copytree(
         working_dir / "assets" / "resource",
         install_path / "resource",
@@ -93,11 +99,6 @@ def install_resource():
 
     with open(install_path / "interface.json", "r", encoding="utf-8") as f:
         interface = json.load(f)
-
-    # 先由生成器整份重写仓库里的两份生成物：手动列表
-    # （assets/options/timeLimitedEventsModes.json）和活动资源包里的自动注册表
-    # （options/timeLimitedEvents/.../autoRegistry.json）。
-    generate_activity_options()
 
     # 活动入口节点按活动拆在 options/timeLimitedEvents 下，它同时是 resource.path
     # 里的一个额外资源包；import 只复制单个 PI 片段，这里把整个目录带过去
@@ -151,6 +152,17 @@ def generate_activity_options():
         [
             sys.executable,
             str(working_dir / "scripts" / "gen_activity_options.py"),
+        ],
+        check=True,
+    )
+
+
+def generate_zh_tw_resource():
+    """根据 base/pc/活动 pipeline 与术语表生成繁体中文资源包 OCR 覆写。"""
+    subprocess.run(
+        [
+            sys.executable,
+            str(working_dir / "scripts" / "build_zh_tw_resource.py"),
         ],
         check=True,
     )

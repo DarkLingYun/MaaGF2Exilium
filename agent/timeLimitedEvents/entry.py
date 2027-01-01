@@ -119,9 +119,9 @@ SHOP_ACTIVE_MIN_PIXELS = 12
 SHOP_SWITCH_TIMEOUT = 2.0
 
 # 文案的兜底值用在未迁移活动的节点参数上；已迁移的活动由活动 Info 的 attach 提供。
-DEFAULT_CLOSED = ["未开启", "Not enabled"]
-DEFAULT_CHALLENGE_LABELS = ["挑战模式", "Challenge"]
-TAB_LABELS = {"story": ["剧情", "Story"], "material": ["物资", "Supply"]}
+DEFAULT_CLOSED = ["未开启", "未開啟", "Not enabled"]
+DEFAULT_CHALLENGE_LABELS = ["挑战模式", "挑戰模式", "Challenge"]
+TAB_LABELS = {"story": ["剧情", "劇情", "Story"], "material": ["物资", "物資", "Supply"]}
 
 # 同一行里两个 OCR 词的合并距离：OCR 会把「挑战模式·下篇」拆成两段
 LINE_GAP = 24

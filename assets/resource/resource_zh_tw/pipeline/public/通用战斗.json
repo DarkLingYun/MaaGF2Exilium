@@ -1,0 +1,43 @@
+{
+    "通用战斗任务开始": {
+        "expected": [
+            "作戰開始",
+            "資源載入中",
+            "資源加載中"
+        ]
+    },
+    "CommonCombat-ManualDeploy-ResortOpen": {
+        "expected": [
+            "作戰效能",
+            "等級",
+            "稀有度"
+        ]
+    },
+    "CommonCombat-ManualDeploy-ResortPick": {
+        "expected": [
+            "作戰效能"
+        ]
+    },
+    "CommonCombat-ManualDeploy-PlaceOne": {
+        "custom_action_param": {
+            "deploy_keywords": [
+                "部署人形"
+            ],
+            "withdraw_keywords": [
+                "撤回人形"
+            ],
+            "replace_keywords": [
+                "替換"
+            ],
+            "hint_keywords": [
+                "請點擊地格"
+            ]
+        }
+    },
+    "退出战斗资源加载中-通用战斗": {
+        "expected": [
+            "資源載入中",
+            "資源加載中"
+        ]
+    }
+}

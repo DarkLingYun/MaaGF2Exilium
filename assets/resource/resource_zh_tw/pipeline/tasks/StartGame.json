@@ -1,0 +1,102 @@
+{
+    "StartGame_HomePage_Check": {
+        "doc": "zh_tw: 僅比對首頁右上角「戰役推進」，避免在戰役頁面誤判；進入首頁後可能彈出每日登入獎勵或公告遮住整備室按鈕，比照外服流程先關閉彈窗再進整備室。",
+        "expected": "戰役推進",
+        "roi": [
+            880,
+            40,
+            400,
+            120
+        ],
+        "next": [
+            "StartGame_进入整备室",
+            "[JumpBack]点击空白处关闭-通用",
+            "[JumpBack]clickCloseWindowButton"
+        ]
+    },
+    "StartGame_loadingSource": {
+        "expected": [
+            "資源載入中",
+            "資源加載中"
+        ]
+    },
+    "StartGame_clickStart": {
+        "expected": [
+            "點擊開始",
+            "擊開始$",
+            "點擊開"
+        ]
+    },
+    "StartGame_downloadResource": {
+        "expected": "下載資源"
+    },
+    "StartGame_unzipResources": {
+        "expected": "解壓"
+    },
+    "StartGame_restartGF2Game": {
+        "expected": "確認"
+    },
+    "StartGame_进入整备室": {
+        "doc": "zh_tw: 離開整備室後等待回到首頁再交回控制權，避免重複進出整備室。",
+        "expected": "整備室",
+        "next": [
+            "[JumpBack]StartGame_loading",
+            "StartGame_进入整备室",
+            "StartGame-LeaveRefittingRoom"
+        ]
+    },
+    "StartGame-LeaveRefittingRoom": {
+        "doc": "zh_tw: 點擊返回鍵後重試直到重新看見首頁右上角「戰役推進」。",
+        "recognition": "TemplateMatch",
+        "template": [
+            "公用按钮组件/返回上一页_gray_v2.png",
+            "公用按钮组件/返回上一页_black_v2.png"
+        ],
+        "green_mask": true,
+        "order_by": "Score",
+        "threshold": 0.8,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 500,
+            "target": true
+        },
+        "next": [
+            "StartGame-RefittingRoomLeft",
+            "StartGame-LeaveRefittingRoom"
+        ]
+    },
+    "StartGame-RefittingRoomLeft": {
+        "doc": "zh_tw: 確認已返回首頁（右上角「戰役推進」）。",
+        "recognition": "OCR",
+        "expected": "戰役推進",
+        "roi": [
+            880,
+            40,
+            400,
+            120
+        ]
+    },
+    "StartGame_retryLogin": {
+        "doc": "繁體中文/國際服登入時可能需要重試或確認使用者協議。",
+        "expected": [
+            "重試",
+            "確定",
+            "確認"
+        ]
+    },
+    "StartGame_notLoginIn": {
+        "doc": "使用者未登入，彈出登入提示，直接終止任務。",
+        "expected": [
+            "登入方式",
+            "使用遊客登入",
+            "散爆ID",
+            "HaoPlay",
+            "透過Google登入",
+            "透過電子郵件登入",
+            "透過信箱登入"
+        ],
+        "focus": {
+            "Node.Action.Starting": "使用者未登入，請先登入遊戲"
+        }
+    }
+}

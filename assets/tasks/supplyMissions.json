@@ -30,7 +30,10 @@
           "label": "$军备解析(武器升级)",
           "pipeline_override": {
             "supplyOperationType": {
-              "expected": "军备解析"
+              "expected": [
+                "军备解析",
+                "軍備解析"
+              ]
             }
           },
           "option": [
@@ -42,7 +45,10 @@
           "label": "$决策构象(人形等级突破)",
           "pipeline_override": {
             "supplyOperationType": {
-              "expected": "决策构象"
+              "expected": [
+                "决策构象",
+                "決策構象"
+              ]
             }
           },
           "option": [
@@ -63,7 +69,10 @@
           "label": "$标准同调(金币本)",
           "pipeline_override": {
             "supplyOperationType": {
-              "expected": "标准同调"
+              "expected": [
+                "标准同调",
+                "標準同調"
+              ]
             }
           },
           "option": [
@@ -354,7 +363,10 @@
           "label": "$异位打击",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^异位打击$"
+              "expected": [
+                "^异位打击$",
+                "^異位打擊$"
+              ]
             }
           }
         },
@@ -363,7 +375,10 @@
           "label": "$制胜追进",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^制胜追进$"
+              "expected": [
+                "^制胜追进$",
+                "^制勝追進$"
+              ]
             }
           }
         },
@@ -372,7 +387,10 @@
           "label": "$双重对策",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^双重对策$"
+              "expected": [
+                "^双重对策$",
+                "^雙重對策$"
+              ]
             }
           }
         },
@@ -381,7 +399,10 @@
           "label": "$异位提振",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^异位提振$"
+              "expected": [
+                "^异位提振$",
+                "^異位提振$"
+              ]
             }
           }
         },
@@ -390,7 +411,10 @@
           "label": "$应急修复",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^应急修复$"
+              "expected": [
+                "^应急修复$",
+                "^應急修復$"
+              ]
             }
           }
         },
@@ -399,7 +423,10 @@
           "label": "$减伤支援",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^减伤支援$"
+              "expected": [
+                "^减伤支援$",
+                "^減傷支援$"
+              ]
             }
           }
         },
@@ -408,7 +435,10 @@
           "label": "$实弹增幅",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^实弹增幅$"
+              "expected": [
+                "^实弹增幅$",
+                "^實彈增幅$"
+              ]
             }
           }
         },
@@ -417,7 +447,10 @@
           "label": "$灼热增幅",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^灼热增幅$"
+              "expected": [
+                "^灼热增幅$",
+                "^灼熱增幅$"
+              ]
             }
           }
         },
@@ -426,7 +459,10 @@
           "label": "$冰点增幅",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^冰点增幅$"
+              "expected": [
+                "^冰点增幅$",
+                "^冰點增幅$"
+              ]
             }
           }
         },
@@ -435,7 +471,10 @@
           "label": "$强蚀增幅",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^强蚀增幅$"
+              "expected": [
+                "^强蚀增幅$",
+                "^強蝕增幅$"
+              ]
             }
           }
         },
@@ -444,7 +483,10 @@
           "label": "$电场增幅",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^电场增幅$"
+              "expected": [
+                "^电场增幅$",
+                "^電場增幅$"
+              ]
             }
           }
         },
@@ -462,7 +504,10 @@
           "label": "$战术演算",
           "pipeline_override": {
             "selectedEffectsCombination": {
-              "expected": "^战术演算$"
+              "expected": [
+                "^战术演算$",
+                "^戰術演算$"
+              ]
             }
           }
         },
@@ -473,7 +518,9 @@
             "selectedEffectsCombination": {
               "expected": [
                 "^护盾守愈$",
-                "^护盾守"
+                "^护盾守",
+                "^護盾守癒$",
+                "^護盾守"
               ]
             }
           }
@@ -485,7 +532,9 @@
             "selectedEffectsCombination": {
               "expected": [
                 "^迫近强攻$",
-                "^迫近强"
+                "^迫近强",
+                "^迫近強攻$",
+                "^迫近強"
               ]
             }
           }
@@ -498,7 +547,10 @@
               "expected": [
                 "^巅峰召唤$",
                 "^巅峰召唤",
-                "峰召唤$"
+                "峰召唤$",
+                "^巔峰召喚$",
+                "^巔峰召喚",
+                "峰召喚$"
               ]
             }
           }
@@ -513,7 +565,10 @@
           "label": "$突击与霰弹枪",
           "pipeline_override": {
             "switchAccessoriesTag": {
-              "expected": "^突击"
+              "expected": [
+                "^突击",
+                "^突擊"
+              ]
             }
           }
         },
@@ -522,7 +577,10 @@
           "label": "$冲锋枪与机枪",
           "pipeline_override": {
             "switchAccessoriesTag": {
-              "expected": "^冲锋枪"
+              "expected": [
+                "^冲锋枪",
+                "^衝鋒槍"
+              ]
             }
           }
         },
@@ -531,7 +589,10 @@
           "label": "$狙击枪与刀",
           "pipeline_override": {
             "switchAccessoriesTag": {
-              "expected": "^狙击枪"
+              "expected": [
+                "^狙击枪",
+                "^狙擊槍"
+              ]
             }
           }
         },
@@ -540,7 +601,10 @@
           "label": "$手枪",
           "pipeline_override": {
             "switchAccessoriesTag": {
-              "expected": "^手枪"
+              "expected": [
+                "^手枪",
+                "^手槍"
+              ]
             }
           }
         }

@@ -3,6 +3,7 @@ assets: assets
 include:
   - interface.json
   - interface_zh.json
+  - interface_zh_tw.json
   - interface_en.json
   - tasks/**
   - options/**
