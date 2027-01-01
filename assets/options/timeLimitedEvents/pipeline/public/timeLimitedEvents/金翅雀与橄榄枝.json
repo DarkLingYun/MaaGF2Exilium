@@ -4,7 +4,9 @@
         "attach": {
             "type": "small",
             "match": [
-                "金翅雀与橄榄枝"
+                "金翅雀与橄榄枝",
+                "Unbound",
+                "Peacebringer"
             ]
         }
     },
@@ -30,6 +32,7 @@
         "doc": "金翅雀与橄榄枝(希丽雅) 的自动识别与手动列表数据源。case 是手动选项里的 caseName（发布后不要改），overrides 是该活动的节点覆盖。首页识别文案在 Info.attach.match（手动/自动共用）；入口文案在 -Shop/-Notice 节点里，resource_en 才能逐语言覆盖",
         "attach": {
             "case": "金翅雀与橄榄枝(希丽雅)",
+            "label": "$金翅雀与橄榄枝(希丽雅)",
             "overrides": {
                 "TimeLimitedEvents-Entry-Config": {
                     "attach": {
