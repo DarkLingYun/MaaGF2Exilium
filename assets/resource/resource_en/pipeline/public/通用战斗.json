@@ -40,6 +40,10 @@
         ]
     },
     "CommonCombat-WaitDeployPage": {
-        "doc": "Waits until the deploy page is loaded: the top 'Deployed Dolls x/y' total must be at least 1. The first frame shows 0/0 before the roster loads, and clicking the Refitting Room dropdown then fails."
+        "doc": "Waits until the deploy page is loaded: the top 'Deployed Dolls x/y' total must be at least 1. The first frame shows 0/0 before the roster loads, and clicking the Refitting Room dropdown then fails. On bright maps OCR reads the slash as a 1 ('4/4' -> '414'), so that form is accepted too.",
+        "expected": [
+            "[0-9]+\\s*/\\s*[1-9][0-9]*",
+            "^[1-9]1[1-9]$"
+        ]
     }
 }

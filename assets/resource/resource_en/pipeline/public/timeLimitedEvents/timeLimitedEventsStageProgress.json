@@ -45,9 +45,10 @@
         "doc": "Red reminder marker beside the bottom-left collection-reward counter: shown only when at least one tier is claimable."
     },
     "TimeLimitedEvents-StageProgress-WaitClaimPage": {
-        "doc": "Collection-reward panel title; only visible after the open animation.",
+        "doc": "Collection-reward panel title; only visible after the open animation. It wraps into two lines ('Collection' / 'Count'), which OCR returns separately.",
         "expected": [
-            "^Collection Count$"
+            "^Collection Count$",
+            "^Collection$"
         ]
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyStuck": {

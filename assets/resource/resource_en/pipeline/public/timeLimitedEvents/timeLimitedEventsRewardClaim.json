@@ -1,9 +1,10 @@
 {
     "TimeLimitedEvents-RewardClaim-Enter": {
-        "doc": "Entry to the event's commission/reward page on the left of the event home. The label is two lines on the EN client (\"Commission\" / \"Settlement\"), so match either line. This is only the default: an activity override in the event's -Auto node that sets `expected` for this node (e.g. the Themis case, surfaced in the generated manual option cases) is applied at task start and shadows this layer, so the EN aliases must also be listed there",
+        "doc": "Entry to the event's commission/reward page on the left of the event home. The label is two lines on the EN client (\"Commission\" / \"Settlement\"), so match either line; Unbound Peacebringer calls it \"Trophy Wall\". This is only the default: an activity override in the event's -Auto node that sets `expected` for this node (e.g. the Themis case, surfaced in the generated manual option cases) is applied at task start and shadows this layer, so the EN aliases must also be listed there",
         "expected": [
             "Commission",
-            "Settlement"
+            "Settlement",
+            "Trophy Wall"
         ]
     },
     "TimeLimitedEvents-RewardClaim-OneKey": {
