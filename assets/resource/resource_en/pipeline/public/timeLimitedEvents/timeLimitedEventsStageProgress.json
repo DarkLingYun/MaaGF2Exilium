@@ -55,5 +55,18 @@
         "focus": {
             "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: the Heroic Mode switch could not be turned off, so the task has stopped. Please turn it off manually and run again.</span>"
         }
+    },
+    "TimeLimitedEvents-StageProgress-StoryBackToLoop": {
+        "doc": "EN: story map title after a battle, same text as StoryMapIdle",
+        "expected": [
+            "^Story Mode",
+            "^Story$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialBackToLoop": {
+        "doc": "EN: supply map title after a battle, same text as MaterialMapIdle",
+        "expected": [
+            "^Supply"
+        ]
     }
 }

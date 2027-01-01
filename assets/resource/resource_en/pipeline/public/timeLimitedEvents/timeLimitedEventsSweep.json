@@ -1,0 +1,8 @@
+{
+    "TimeLimitedEvents-Sweep-OnMap": {
+        "doc": "EN: supply map title",
+        "expected": [
+            "^Supply"
+        ]
+    }
+}

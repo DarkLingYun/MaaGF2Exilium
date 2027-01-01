@@ -9,5 +9,35 @@
             "match": "normalized",
             "order": "right"
         }
+    },
+    "TimeLimitedEvents-Chapter-MapOpen": {
+        "doc": "EN: stage map title, Story or Supply",
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^Story Mode",
+                    "^Story$"
+                ],
+                "roi": [
+                    500,
+                    15,
+                    300,
+                    90
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^Supply"
+                ],
+                "roi": [
+                    500,
+                    15,
+                    300,
+                    90
+                ]
+            }
+        ]
     }
 }

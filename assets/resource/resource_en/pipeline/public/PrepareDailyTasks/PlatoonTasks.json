@@ -15,6 +15,9 @@
     "clickPlatoonButton": {
         "recognition": "OCR",
         "expected": "Platoon",
-        "roi": [884, 625, 108, 62]
+        "roi": [884, 625, 108, 62],
+        "focus": {
+            "Node.Action.Starting": "Enter Platoon page"
+        }
     }
 }

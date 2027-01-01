@@ -107,5 +107,11 @@
     "WishlistPurchase-NothingToBuy": {
         "doc": "This store has nothing purchasable on the wishlist (no Purchase All button at the bottom)",
         "expected": "Purchase All"
+    },
+    "WishlistPurchase-QuantityIsZero": {
+        "doc": "Purchase All shows a quantity of 0: nothing on the wishlist here can be bought, so skip this store",
+        "focus": {
+            "Node.Action.Succeeded": "<span style=\"color: red;\">No exchange items selected, skipping</span>"
+        }
     }
 }

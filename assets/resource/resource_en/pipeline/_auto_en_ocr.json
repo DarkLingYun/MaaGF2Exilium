@@ -35,17 +35,11 @@
     "closeCommissionRewardResultPage": {
         "expected": "anywhere to exit"
     },
-    "enterJourneyWitnessTab": {
-        "expected": "Journey Witness"
-    },
     "claimJourneyWitnessReward": {
         "expected": "Claim All"
     },
     "closeClaimJourneyWitnessRewardResultPage": {
         "expected": "anywhere to exit"
-    },
-    "enterJourneyMileStoneTab": {
-        "expected": "Journey Milestone"
     },
     "claimJourneyMileStoneReward": {
         "expected": "Claim All"
@@ -81,14 +75,11 @@
             "toast": "Weapon selector chest found — please handle manually"
         }
     },
-    "openPassSupplyCrateReward": {
-        "expected": [
-            "^Next$",
-            "^Next$"
-        ]
-    },
     "closePassClaimResultPage": {
         "expected": "anywhere to exit"
+    },
+    "开启远航巡录": {
+        "expected": "Begin Voyage Logs"
     },
     "personalInformationPageEntered": {
         "expected": "Personal Information"
@@ -98,6 +89,14 @@
     },
     "claimResultClosed": {
         "expected": "Personal Information"
+    },
+    "切换到动态标签页": {
+        "expected": [
+            "^Status$"
+        ]
+    },
+    "确认进入动态祝福页": {
+        "expected": "Number of"
     },
     "enterMindSurveySelfDisciplinePreparation": {
         "expected": "^Auto$"
@@ -220,11 +219,6 @@
             "Node.Action.Starting": "Claim 7-Day Check-in Resources"
         }
     },
-    "点击七日签到资源标签页": {
-        "expected": [
-            "^Para Bellum$"
-        ]
-    },
     "领取情报补给-情报补给": {
         "expected": [
             "^Claim$"
@@ -245,6 +239,7 @@
     "DispatchCenter-dispatchFinishReward": {
         "expected": [
             "Claim",
+            "Claim All",
             "Claim All"
         ]
     },
@@ -322,14 +317,24 @@
     "combatExerciseWeeklySettlement": {
         "expected": [
             "anywhere to exit",
+            "anywhere to continue",
             "anywhere on the screen to continue"
         ]
+    },
+    "领取周期奖励-实兵演习": {
+        "expected": "^Rewards$"
     },
     "已打开周期奖励-实兵演习": {
         "expected": "Ranking Rewards"
     },
+    "领取段位奖励-实兵演习": {
+        "expected": "Claim All"
+    },
     "切换到参与奖励标签页-实兵演习": {
         "expected": "Participation Reward"
+    },
+    "领取参与奖励-实兵演习": {
+        "expected": "Claim All"
     },
     "开始峰值推定任务": {
         "focus": {
@@ -337,13 +342,16 @@
         }
     },
     "clickEnterPeakValueAssessmentPage": {
-        "expected": "Peak Value Assessment"
-    },
-    "peakValueAssessmentPageEnteredForFirstTime": {
-        "expected": "Periodic Returns"
+        "expected": "Peak Value"
     },
     "主动打开周期报酬-峰值推定": {
-        "expected": "^Periodic Returns$"
+        "expected": "^Periodic$"
+    },
+    "发现新周期-极限峰值（峰值推定界面）": {
+        "expected": [
+            "New Season Begins",
+            "New Season"
+        ]
     },
     "进入常规峰值": {
         "expected": "Standard Peak"
@@ -366,31 +374,11 @@
         }
     },
     "进入峰值推定-极限峰值": {
-        "expected": "Peak Value Assessment"
-    },
-    "进入极限峰值标签页-极限峰值": {
-        "expected": [
-            "Extreme Peak"
-        ]
+        "expected": "Peak Value"
     },
     "已进入极限峰值标签页-极限峰值": {
         "expected": [
             "Frenzied Wave"
-        ]
-    },
-    "进入子群1-极限峰值": {
-        "expected": [
-            "Horde 1"
-        ]
-    },
-    "进入子群2-极限峰值": {
-        "expected": [
-            "Horde 2"
-        ]
-    },
-    "进入子群3-极限峰值": {
-        "expected": [
-            "Horde 3"
         ]
     },
     "已进入子群-极限峰值": {
@@ -398,13 +386,14 @@
             "Enemy Units"
         ]
     },
-    "开始作战-极限峰值": {
-        "expected": [
-            "Start Combat"
-        ]
+    "发现新周期-极限峰值": {
+        "expected": "New Season Begins"
     },
     "发现周期报酬-极限峰值": {
         "expected": "Periodic Returns"
+    },
+    "领取周期报酬-极限峰值": {
+        "expected": "Claim All"
     },
     "关闭周期报酬奖励领取结果页-极限峰值": {
         "expected": "anywhere to exit"
@@ -447,18 +436,24 @@
     "点击空白处关闭-通用": {
         "expected": [
             "anywhere to exit",
+            "anywhere to continue",
             "anywhere on the screen to continue"
         ]
     },
     "跳过动画-通用": {
         "expected": [
-            "Skip",
+            "SKIP",
             "Skip"
         ]
     },
     "确认跳过动画-通用": {
         "expected": [
             "Would you like to skip?"
+        ]
+    },
+    "一键领取-通用": {
+        "expected": [
+            "Claim All"
         ]
     },
     "指挥官等级提升-通用": {
@@ -875,7 +870,7 @@
     },
     "CrewDeck-TeaTime-SkipAnimation": {
         "expected": [
-            "Skip",
+            "SKIP",
             "Skip"
         ]
     },
@@ -896,7 +891,7 @@
     "通用战斗任务开始": {
         "expected": [
             "Combat Start",
-            "Loading Resources"
+            "Loading ?Res"
         ]
     },
     "已进入作战开始页面-通用战斗": {
@@ -941,6 +936,9 @@
     "确认任务完成或失败-通用战斗": {
         "expected": "^Confirm$"
     },
+    "退出战斗资源加载中-通用战斗": {
+        "expected": "Loading ?Res"
+    },
     "实兵演习等级晋级-通用战斗": {
         "expected": [
             "anywhere on the screen to continue"
@@ -959,9 +957,6 @@
     },
     "继续前进-通用战斗": {
         "expected": "Continue"
-    },
-    "退出战斗资源加载中-通用战斗": {
-        "expected": "Loading Resources"
     },
     "enterAutoSweepBattleTask": {
         "expected": "Campaign"
@@ -987,13 +982,10 @@
     "enterMindSurveyTask": {
         "expected": "^Campaign"
     },
-    "ClickToEnterMindSurveySimulatedCombatPage": {
-        "expected": "^Combat Simulations$"
-    },
     "已进入模拟作战页面-模拟作战通用": {
         "expected": [
             "Combat Exercise",
-            "Peak Value Assessment"
+            "Peak Value"
         ]
     },
     "打开战役推进-模拟作战通用": {
@@ -1001,9 +993,9 @@
             "^Campaign"
         ]
     },
-    "进入模拟作战页面-模拟作战通用": {
+    "StartGame_loadingSource": {
         "expected": [
-            "^Combat Simulations$"
+            "Loading ?Res"
         ]
     },
     "StartGame_clickStart": {
@@ -1139,13 +1131,6 @@
     "TimeLimitedEvents-StageProgress-MaterialMapIdle": {
         "expected": "^Supply"
     },
-    "TimeLimitedEvents-StageProgress-BackToActivity": {
-        "expected": [
-            "^Story Mode",
-            "^Supply",
-            "^Story$"
-        ]
-    },
     "TimeLimitedEvents-StageProgress-Challenge": {
         "expected": "^Challenge$"
     },
@@ -1185,7 +1170,7 @@
     "TimeLimitedEvents-StageProgress-ClaimButton": {
         "expected": "^Claim$"
     },
-    "RecreationPoint-SelectEventsTab": {
+    "CrewDeck-RecreationPoint-SelectEventsTab": {
         "expected": [
             "^Recreation Events$",
             "^Recreation$",
@@ -1301,5 +1286,10 @@
             "Leisure Days",
             "Leisure"
         ]
+    },
+    "使用完接入密钥(体力药水)": {
+        "focus": {
+            "Node.Action.Starting": "Use Stamina Potions"
+        }
     }
 }
