@@ -42,8 +42,9 @@
         ]
     },
     "TimeLimitedEvents-Shop-TabFirst": {
-        "doc": "先选页签再买：从页签队列取第一个页签；小型活动的商店没有上/下篇页签，队列为空时直接进主循环，不能落到 Shop-Done，否则整段商店一件都不买。",
+        "doc": "先选页签再买：从页签队列取第一个页签；小型活动的商店没有上/下篇页签，队列为空时直接进主循环，不能落到 Shop-Done，否则整段商店一件都不买。进店点第二次可能误点开商品弹窗、挡住页签，先关弹窗再扫页签，否则队列为空、上/下篇都不会切。",
         "next": [
+            "[JumpBack]clickCloseWindowButton",
             "TimeLimitedEvents-Shop-TabCurrent",
             "TimeLimitedEvents-Shop-Loop"
         ]
