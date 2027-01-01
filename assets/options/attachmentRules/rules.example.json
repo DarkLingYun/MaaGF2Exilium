@@ -1,0 +1,54 @@
+{
+  "mode": "merge",
+  "keep_rules": [
+    {
+      "name": "四输出极品枪口保护",
+      "all": [
+        { "stat_count": 4 },
+        { "has_all": ["atk", "atk_pct", "crit", "crit_dmg"] },
+        { "base_tier_sum": { "op": ">=", "value": -6 } }
+      ]
+    }
+  ],
+  "dismantle_rules": [
+    {
+      "name": "四属性白值档位合计 <= -8",
+      "all": [
+        { "stat_count": 4 },
+        { "base_tier_sum": { "op": "<=", "value": -8 } }
+      ]
+    },
+    {
+      "name": "攻击白值档位 <= -3",
+      "stat_base_tier": { "stat": "atk", "op": "<=", "value": -3 }
+    },
+    {
+      "name": "含有攻击、防御词条的三属配件",
+      "all": [
+        { "stat_count": 3 },
+        { "has_all": ["atk", "def"] }
+      ]
+    },
+    {
+      "name": "没有暴击伤害词条的四属配件",
+      "all": [
+        { "stat_count": 4 },
+        { "has_none": ["crit_dmg"] }
+      ]
+    },
+    {
+      "name": "已精调但攻击增幅低于 +50%（仅在 skip_calibrated=false 时生效）",
+      "all": [
+        { "calibrated": true },
+        { "stat_boost_tier": { "stat": "atk", "op": "<", "value": 5 } }
+      ]
+    },
+    {
+      "name": "已精调且攻击增幅百分比低于 50%（等价写法）",
+      "all": [
+        { "calibrated": true },
+        { "stat_boost_pct": { "stat": "atk", "op": "<", "value": 50 } }
+      ]
+    }
+  ]
+}

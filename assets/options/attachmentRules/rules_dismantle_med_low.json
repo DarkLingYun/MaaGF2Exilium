@@ -1,0 +1,658 @@
+{
+  "_generated_by": "scripts/generate_attachment_rules.py",
+  "_description": "基于少女前线2伤害公式与作战效能公式评测全部 105 种合法词条组合：拆解中与低潜力词条组合。",
+  "_summary": {
+    "three_stat": {
+      "HIGH": 11,
+      "MED": 10,
+      "LOW": 14
+    },
+    "four_stat": {
+      "HIGH": 10,
+      "MED": 34,
+      "LOW": 26
+    },
+    "high_threshold": 82.0,
+    "med_threshold": 46.0
+  },
+  "mode": "merge",
+  "keep_rules": [],
+  "dismantle_rules": [
+    {
+      "name": "无任何加成类词条",
+      "has_none": [
+        "atk_pct",
+        "hp_pct",
+        "def_pct"
+      ]
+    },
+    {
+      "name": "三词条低潜力组合（10组）",
+      "all": [
+        {
+          "stat_count": 3
+        },
+        {
+          "any": [
+            {
+              "has_all": [
+                "atk_pct",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "hp",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit",
+                "hp_pct",
+                "def"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "三词条中潜力组合（10组）",
+      "all": [
+        {
+          "stat_count": 3
+        },
+        {
+          "any": [
+            {
+              "has_all": [
+                "crit",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "hp",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "hp"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "hp",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "hp",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "hp"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "四词条低潜力组合（21组）",
+      "all": [
+        {
+          "stat_count": 4
+        },
+        {
+          "any": [
+            {
+              "has_all": [
+                "atk",
+                "hp",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "hp",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit_dmg",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit_dmg",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit_dmg",
+                "hp",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "hp",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "hp",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "crit_dmg",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "crit_dmg",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit_dmg",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit_dmg",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit_dmg",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit",
+                "crit_dmg",
+                "hp",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit",
+                "crit_dmg",
+                "hp_pct",
+                "def"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "四词条中潜力组合（34组）",
+      "all": [
+        {
+          "stat_count": 4
+        },
+        {
+          "any": [
+            {
+              "has_all": [
+                "crit",
+                "crit_dmg",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "hp",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit",
+                "hp_pct",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit_dmg",
+                "hp_pct",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit_dmg",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "crit_dmg",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "hp",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "crit",
+                "hp",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit_dmg",
+                "hp",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "crit_dmg",
+                "hp"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "hp_pct",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "crit_dmg",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "hp",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit_dmg",
+                "hp",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "hp",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "hp",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "hp_pct",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "crit_dmg",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk_pct",
+                "crit",
+                "crit_dmg",
+                "hp"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "crit",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "crit",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit_dmg",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit_dmg",
+                "hp",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit",
+                "hp",
+                "def",
+                "def_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit_dmg",
+                "hp",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit_dmg",
+                "hp",
+                "hp_pct",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "crit",
+                "def"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "atk_pct",
+                "crit",
+                "hp"
+              ]
+            },
+            {
+              "has_all": [
+                "atk",
+                "crit",
+                "hp",
+                "hp_pct"
+              ]
+            },
+            {
+              "has_all": [
+                "crit",
+                "hp",
+                "hp_pct",
+                "def"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

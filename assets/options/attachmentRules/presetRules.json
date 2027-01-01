@@ -1,0 +1,26 @@
+{
+  "keep_presets": {
+    "protect_god_rolls": [
+      {
+        "name": "四输出枪口保护",
+        "all": [
+          { "stat_count": 4 },
+          { "has_all": ["atk", "atk_pct", "crit", "crit_dmg"] }
+        ]
+      },
+      {
+        "name": "三输出套装保护",
+        "all": [
+          { "stat_count": 3 },
+          { "has_all": ["atk", "atk_pct", "crit"] }
+        ]
+      }
+    ]
+  },
+  "presets": {
+    "no_boost_stat": {
+      "name": "不含任何加成类词条",
+      "has_none": ["atk_pct", "hp_pct", "def_pct"]
+    }
+  }
+}
