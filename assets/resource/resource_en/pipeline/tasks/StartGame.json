@@ -1,12 +1,16 @@
 {
     "StartGame_HomePage_Check": {
-        "doc": "EN: home screen's top-right 'Campaign' only (the Campaign screen has a 'Campaign' tab too). A daily login reward ('Items Obtained', 'Click anywhere to exit') or an announcement can pop up right after the home screen shows, covering the Refitting Room button; close it instead of timing out.",
+        "doc": "EN: home screen's top-right 'Campaign' only (the Campaign screen has a 'Campaign' tab too). A daily login reward ('Items Obtained', 'Click anywhere to exit') or an announcement can pop up right after the home screen shows, covering the Refitting Room button; close it instead of timing out. Full-screen event pages (e.g. 'Anniversary Perks') only have a Back arrow, hence clickBackButton.",
         "expected": "Campaign",
         "roi": [880, 40, 400, 120],
+        "focus": {
+            "Node.Action.Starting": "Entered the game home page"
+        },
         "next": [
             "StartGame_进入整备室",
             "[JumpBack]点击空白处关闭-通用",
-            "[JumpBack]clickCloseWindowButton"
+            "[JumpBack]clickCloseWindowButton",
+            "[JumpBack]clickBackButton"
         ]
     },
     "StartGame_进入整备室": {

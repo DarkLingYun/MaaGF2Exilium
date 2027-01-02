@@ -6,6 +6,10 @@
             "Obtain upon unlocking"
         ]
     },
+    "findPaymentNotification": {
+        "doc": "EN: Claim All opens this box while the paid pass is locked ('Unlocking the Voyage Collection allows you to gain...'). Confirm only claims the free rewards.",
+        "expected": "Unlocking the Voyage Collection"
+    },
     "findPurpleWeaponPackageReward": {
         "recognition": "OCR",
         "expected": "Standard Weapon Custom Gift Box"
@@ -20,6 +24,13 @@
             "^Next$",
             "^Open$",
             "^Confirm$"
+        ]
+    },
+    "openPassSupplyCrateReward": {
+        "doc": "EN: the button reads 'Next' while more packages are queued and 'Open' on the last one",
+        "expected": [
+            "^Open$",
+            "^Next$"
         ]
     }
 }

@@ -2,6 +2,7 @@
     "WishlistPurchase": {
         "doc": "心愿单购买：按固定顺序买空 6 家商店心愿单里的可购商品，最后回首页",
         "next": [
+            "[JumpBack]点击空白处关闭-通用",
             "[JumpBack]WishlistPurchase-PrepareWishlist",
             "[JumpBack]WishlistPurchase-PurchaseFurnitureShop",
             "[JumpBack]WishlistPurchase-PurchasePlatoonShop",

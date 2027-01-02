@@ -1,0 +1,23 @@
+{
+    "TimeLimitedEvents-金翅雀与橄榄枝-Notice": {
+        "doc": "EN: 'Bounty List' on the 'Unbound Peacebringer' (Cecilia) event hub. Hub ROI so the panel's own title isn't re-clicked.",
+        "expected": [
+            "Bounty List"
+        ],
+        "roi": [
+            100,
+            440,
+            360,
+            90
+        ]
+    },
+    "TimeLimitedEvents-金翅雀与橄榄枝-Shop": {
+        "doc": "EN: 'Command Post'.",
+        "custom_recognition_param": {
+            "expected": [
+                "Command Post"
+            ],
+            "order": "score"
+        }
+    }
+}

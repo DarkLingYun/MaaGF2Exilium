@@ -41,5 +41,13 @@
             ],
             "order": "top"
         }
+    },
+    "TimeLimitedEvents-Shop-CloseResult": {
+        "doc": "EN: purchase result page",
+        "expected": [
+            "anywhere to exit",
+            "anywhere to continue",
+            "anywhere on the screen to continue"
+        ]
     }
 }

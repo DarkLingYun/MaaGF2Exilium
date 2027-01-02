@@ -39,7 +39,8 @@
               "next": [
                 "StartGame_进入整备室",
                 "[JumpBack]点击空白处关闭-通用",
-                "[JumpBack]clickCloseWindowButton"
+                "[JumpBack]clickCloseWindowButton",
+                "[JumpBack]clickBackButton"
               ]
             },
             "StopGame": {

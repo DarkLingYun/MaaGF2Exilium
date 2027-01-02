@@ -1,0 +1,7 @@
+{
+    "确认-通用": {
+        "doc": "EN: the base template is the Chinese label. Used by the 'Would you like to skip?' notice (Cancel / Confirm) in battle cutscenes.",
+        "recognition": "OCR",
+        "expected": "^Confirm$"
+    }
+}

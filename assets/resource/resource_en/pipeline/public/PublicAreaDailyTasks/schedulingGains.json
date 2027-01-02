@@ -44,5 +44,14 @@
             240,
             70
         ]
+    },
+
+    "DispatchCenter-CloseResourceResult": {
+        "doc": "EN: closes the 'Items Obtained' page after collecting Resource Production (same prompts as the shared close-popup node).",
+        "expected": [
+            "anywhere to exit",
+            "anywhere to continue",
+            "anywhere on the screen to continue"
+        ]
     }
 }

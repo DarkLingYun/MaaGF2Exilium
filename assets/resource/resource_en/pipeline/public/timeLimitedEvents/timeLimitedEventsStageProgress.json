@@ -45,9 +45,10 @@
         "doc": "Red reminder marker beside the bottom-left collection-reward counter: shown only when at least one tier is claimable."
     },
     "TimeLimitedEvents-StageProgress-WaitClaimPage": {
-        "doc": "Collection-reward panel title; only visible after the open animation.",
+        "doc": "Collection-reward panel title; only visible after the open animation. It wraps into two lines ('Collection' / 'Count'), which OCR returns separately.",
         "expected": [
-            "^Collection Count$"
+            "^Collection Count$",
+            "^Collection$"
         ]
     },
     "TimeLimitedEvents-StageProgress-HeroDifficultyStuck": {
@@ -55,5 +56,18 @@
         "focus": {
             "Node.Recognition.Succeeded": "<span style=\"color: red;\">Event auto-clear: the Heroic Mode switch could not be turned off, so the task has stopped. Please turn it off manually and run again.</span>"
         }
+    },
+    "TimeLimitedEvents-StageProgress-StoryBackToLoop": {
+        "doc": "EN: story map title after a battle, same text as StoryMapIdle",
+        "expected": [
+            "^Story Mode",
+            "^Story$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialBackToLoop": {
+        "doc": "EN: supply map title after a battle, same text as MaterialMapIdle",
+        "expected": [
+            "^Supply"
+        ]
     }
 }

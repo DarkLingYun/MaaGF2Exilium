@@ -46,5 +46,13 @@
         ],
         "action": "Click",
         "max_hit": 7
+    },
+
+    "点击七日签到资源标签页": {
+        "doc": "EN: base is an Or whose text half only reads Chinese; match the tab's EN name directly.",
+        "recognition": "OCR",
+        "expected": [
+            "^Para Bellum$"
+        ]
     }
 }

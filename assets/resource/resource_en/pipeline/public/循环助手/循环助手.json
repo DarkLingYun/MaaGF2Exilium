@@ -31,6 +31,10 @@
     // follows shakeno-0's network-resilience guidance (issue #334).
     "循环结束": {
         "doc": "The emulator may get stuck on the loop-end confirm dialog (a click won't dismiss it); if so, restart the game to recover.",
+        "focus": {
+            "Node.Action.Succeeded": "Loop ended",
+            "Node.Action.Failed": "Loop did not end"
+        },
         "expected": [
             "Loop ended"
         ],
@@ -62,6 +66,13 @@
         "max_hit": 1,
         "next": [
             "StopGame"
+        ]
+    },
+
+    "循环结束弹窗确认后继续": {
+        "doc": "EN: 'Confirm' on a leftover loop-ended popup when opening the Loop Assistant.",
+        "expected": [
+            "^Confirm$"
         ]
     }
 }
