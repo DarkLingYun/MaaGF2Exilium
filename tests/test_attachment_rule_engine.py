@@ -465,6 +465,37 @@ class TestAttachmentRuleEngine(unittest.TestCase):
         self.assertEqual(tier_by_combo[frozenset(("atk", "hp", "def"))], "LOW")
         self.assertEqual(tier_by_combo[frozenset(("atk", "def", "hp_pct"))], "LOW")
 
+        # Verify crit_dmg weighting boosts 4-stat scores over non-crit_dmg equivalents
+        score_by_combo = {frozenset(ev.combo): ev.score for ev in all_evals}
+        self.assertGreater(
+            score_by_combo[frozenset(("atk_pct", "crit", "crit_dmg", "def_pct"))],
+            score_by_combo[frozenset(("atk", "atk_pct", "crit", "def_pct"))],
+        )
+        self.assertGreater(
+            score_by_combo[frozenset(("crit_dmg", "hp_pct", "def", "def_pct"))],
+            score_by_combo[frozenset(("crit", "hp_pct", "def", "def_pct"))],
+        )
+
+        # Verify 3-stat balance is preserved and 4-stat MED count is tightened
+        c3 = {t: sum(1 for ev in evals_3 if ev.tier == t) for t in ("HIGH", "MED", "LOW")}
+        c4 = {t: sum(1 for ev in evals_4 if ev.tier == t) for t in ("HIGH", "MED", "LOW")}
+        self.assertEqual(c3, {"HIGH": 11, "MED": 10, "LOW": 14})
+        self.assertEqual(c4, {"HIGH": 10, "MED": 11, "LOW": 49})
+        self.assertLessEqual(c4["MED"], 15)
+
+        # Verify attachment docs use valid relative markdown links (no file:/// links)
+        import re as _re
+        link_re = _re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+        for doc_rel in ("docs/进阶整理仓库配件规则.md", "docs/配件词条组合潜力评测.md"):
+            doc_path = ROOT / doc_rel
+            doc_text = doc_path.read_text(encoding="utf-8")
+            self.assertNotIn("file:///", doc_text, f"Unexpected file:/// link in {doc_rel}")
+            for target in link_re.findall(doc_text):
+                if target.startswith(("http://", "https://", "#")):
+                    continue
+                resolved = (doc_path.parent / target).resolve()
+                self.assertTrue(resolved.exists(), f"Broken link {target!r} in {doc_rel} -> {resolved}")
+
     def test_custom_rules_merge_base_tier_limits(self):
         # Built-in rules off, custom low-potential JSON on, merge_base_tier_limits on:
         # applies BOTH custom JSON rules and limit_atk <= -3, while ignoring preset_no_boost_stat.
@@ -815,6 +846,9 @@ class TestAttachmentRuleEngine(unittest.TestCase):
         self.assertEqual([r["name"] for r in p_en.dismantle_rules], ["3s <= -7", "ATK <= -3", "HP% <= -2"])
         self.assertEqual(format_rule_name("无任何加成类词条", "zh_tw"), "無加成詞條")
         self.assertEqual(format_rule_name("三词条低潜力组合（10组）", "en_us"), "3s Low Potential")
+        self.assertEqual(format_rule_name("四词条低潜力组合（44组）", "zh_tw"), "四屬低潛力")
+        self.assertEqual(format_rule_name("四词条中潜力组合（11组）", "en_us"), "4s Med Potential")
+        self.assertEqual(format_rule_name("四词条低潜力组合（99组）", "zh_cn"), "四属低潜力")
         self.assertEqual(format_rule_name("我的自訂規則", "zh_tw"), "我的自訂規則")
 
         # Dry-run pause & immediate stop responsiveness across all helpers

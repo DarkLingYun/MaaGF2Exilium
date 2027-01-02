@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -50,13 +51,16 @@ class EvalParams:
     hp_pct_base: float = 0.30
     def_base: float = 650.0
     def_pct_base: float = 0.20
-    crit_base: float = 0.50
+    crit_base: float = 0.65
     cdmg_base: float = 1.40
+    cdmg_weight: float = 1.6
     enemy_def: float = 1200.0
     calib_scale: float = 3.0
     high_threshold: float = 82.0
     med_threshold: float = 46.0
+    med_threshold_4: float = 60.0
     orphan_penalty: float = 0.12
+    no_cdmg_penalty_4: float = 0.22
 
 
 @dataclass(frozen=True)
@@ -174,7 +178,7 @@ def _apply_stats(
     c_base = params.crit_base if crit_override is None else crit_override
     cd_base = params.cdmg_base if cdmg_override is None else cdmg_override
     crit = min(1.0, c_base + d.get("crit", 0.0) / 100.0)
-    cdmg = cd_base + d.get("crit_dmg", 0.0) / 100.0
+    cdmg = cd_base + (d.get("crit_dmg", 0.0) * params.cdmg_weight) / 100.0
     crit_raw = c_base * 100.0 + d.get("crit", 0.0)
     cdmg_raw = cd_base * 100.0 + d.get("crit_dmg", 0.0)
     return atk, hp, df, crit, cdmg, crit_raw, cdmg_raw
@@ -244,6 +248,7 @@ def evaluate_pool(
         benches[arch.name] = max(raw[c][arch.metric_key] for c in valid) if valid else 1.0
     max_ce = max(raw[c]["ce"] for c in all_combos)
 
+    med_th = params.med_threshold if k == 3 else params.med_threshold_4
     results: list[ComboEval] = []
     for combo in all_combos:
         s = set(combo)
@@ -282,17 +287,18 @@ def evaluate_pool(
             else:
                 mult = 0.45
             penalty = max(0.0, 1.0 - params.orphan_penalty * orphan_flats)
-            score = ratio * mult * penalty * 100.0
+            cdmg_mult = max(0.0, 1.0 - params.no_cdmg_penalty_4) if (k == 4 and coh < 4 and "crit_dmg" not in s) else 1.0
+            score = ratio * mult * penalty * cdmg_mult * 100.0
             if score > best_score:
                 best_score = score
                 best_arch = arch.name
                 best_coh = coh
 
         # Pure multi-% pieces (zero orphan flats) have backup/CE value.
-        if orphan_flats == 0 and len(s & PCT_STATS) >= 2 and best_score < params.med_threshold:
+        if orphan_flats == 0 and len(s & PCT_STATS) >= 2 and best_score < med_th:
             ce_score = min(params.high_threshold - 0.1, (raw[combo]["ce"] / max_ce) * 85.0)
-            if len(s & PCT_STATS) >= 3:
-                ce_score = max(ce_score, params.med_threshold + 14.0)
+            if len(s & PCT_STATS) >= 3 and (k == 3 or "crit_dmg" in s):
+                ce_score = max(ce_score, med_th + 14.0)
             if ce_score > best_score:
                 best_score = ce_score
                 best_arch = "多%效能備選"
@@ -300,7 +306,7 @@ def evaluate_pool(
 
         if best_score >= params.high_threshold:
             tier = "HIGH"
-        elif best_score >= params.med_threshold:
+        elif best_score >= med_th:
             tier = "MED"
         else:
             tier = "LOW"
@@ -435,6 +441,9 @@ def _build_rule_json(
             "four_stat": {t: count_tier(evals_4, t) for t in ("HIGH", "MED", "LOW")},
             "high_threshold": params.high_threshold,
             "med_threshold": params.med_threshold,
+            "med_threshold_4": params.med_threshold_4,
+            "cdmg_weight": params.cdmg_weight,
+            "no_cdmg_penalty_4": params.no_cdmg_penalty_4,
         },
         "mode": mode,
     }
@@ -477,16 +486,19 @@ def _build_markdown_doc(
     params: EvalParams,
     out_low_rel: str,
     out_med_low_rel: str,
+    script_link: str,
+    low_link: str,
+    med_low_link: str,
 ) -> str:
     c3 = {t: sum(1 for r in evals_3 if r.tier == t) for t in ("HIGH", "MED", "LOW")}
     c4 = {t: sum(1 for r in evals_4 if r.tier == t) for t in ("HIGH", "MED", "LOW")}
     lines = [
         "# 武器配件詞條組合潛力評測報告",
         "",
-        "本文件由 [generate_attachment_rules.py](file:///scripts/generate_attachment_rules.py) 自動產生，窮舉《少女前線2：追放》所有合法的 **3 詞條（35 種）** 與 **4 詞條（70 種）** 共 **105 種**金色（精密級）武器配件詞條組合，並同步產生兩組拆解規則：",
+        f"本文件由 [generate_attachment_rules.py]({script_link}) 自動產生，窮舉《少女前線2：追放》所有合法的 **3 詞條（35 種）** 與 **4 詞條（70 種）** 共 **105 種**金色（精密級）武器配件詞條組合，並同步產生兩組拆解規則：",
         "",
-        f"- **僅拆低潛力垃圾詞條**：`{out_low_rel}`（拆解 3 詞條 `{c3['LOW']}` 種 + 4 詞條 `{c4['LOW']}` 種）",
-        f"- **拆解中與低潛力詞條**：`{out_med_low_rel}`（拆解 3 詞條 `{c3['MED'] + c3['LOW']}` 種 + 4 詞條 `{c4['MED'] + c4['LOW']}` 種）",
+        f"- **僅拆低潛力垃圾詞條**：[{Path(out_low_rel).name}]({low_link})（拆解 3 詞條 `{c3['LOW']}` 種 + 4 詞條 `{c4['LOW']}` 種）",
+        f"- **拆解中與低潛力詞條**：[{Path(out_med_low_rel).name}]({med_low_link})（拆解 3 詞條 `{c3['MED'] + c3['LOW']}` 種 + 4 詞條 `{c4['MED'] + c4['LOW']}` 種）",
         "",
         "## 何謂「有潛力」與「低潛力垃圾詞條」",
         "",
@@ -508,7 +520,7 @@ def _build_markdown_doc(
         "- **生命/防禦暴擊（`hpc`/`dfc`）**：對應主屬性 $\\times (1 + \\min(1, C)(CD - 1))$。",
         "- **生命輔助 / 防禦坦轉（`hp_sup`/`def_tank`）**：主屬性增益 + `0.35` 副屬性（另一生存%與攻%）增益。",
         "- **作戰效能（`ce`）**：$(5\\cdot\\text{ATK} + 4\\cdot\\text{HP} + 3\\cdot\\text{DEF})(1 + 0.1\\cdot C_{\\%} + 0.2\\cdot CD_{\\%})$",
-        "- **最終分數**：$\\max_{\\text{arch}}(\\frac{\\text{metric}}{\\text{bench}_{\\text{arch}}} \\times M_{\\text{coh}} \\times (1 - p \\cdot n_{\\text{orphan}}) \\times 100)$，其中全連貫 $M_{\\text{coh}}=1.0$、缺 1 詞條 $0.82$、其餘 $0.45$。",
+        "- **最終分數**：$\\max_{\\text{arch}}(\\frac{\\text{metric}}{\\text{bench}_{\\text{arch}}} \\times M_{\\text{coh}} \\times (1 - p \\cdot n_{\\text{orphan}}) \\times M_{\\text{cd}} \\times 100)$，其中全連貫 $M_{\\text{coh}}=1.0$、缺 1 詞條 $0.82$、其餘 $0.45$；4 詞條（槍口）非全連貫且缺 `暴傷` 時乘以 $M_{\\text{cd}} = 1 - p_{\\text{cd}}$；傷害公式中 `暴傷` 增量乘以 `cdmg_weight` 權重（效能公式維持原始 `暴傷` 數值不重複加權）。",
         "",
         "| 參數 | 預設值 | 說明 |",
         "| --- | ---: | --- |",
@@ -516,10 +528,12 @@ def _build_markdown_doc(
         f"| `hp_base` / `hp_pct_base` | `{params.hp_base:.0f}` / `{params.hp_pct_base:.2f}` | 60 級基準生命面板與加成 |",
         f"| `def_base` / `def_pct_base` | `{params.def_base:.0f}` / `{params.def_pct_base:.2f}` | 60 級基準防禦面板與加成 |",
         f"| `crit_base` / `cdmg_base` | `{params.crit_base:.2f}` / `{params.cdmg_base:.2f}` | 基準暴擊率與暴擊傷害 |",
+        f"| `cdmg_weight` | `{params.cdmg_weight:.2f}` | 傷害公式中暴擊傷害增量權重（反映 4 詞條槍口獨占性） |",
         f"| `enemy_def` | `{params.enemy_def:.0f}` | 敵方防禦基準 |",
         f"| `calib_scale` | `{params.calib_scale:.1f}` | 滿潛力倍率（`+200%` 精調 = `3.0x` 滿白值） |",
-        f"| `high_threshold` / `med_threshold` | `{params.high_threshold:.1f}` / `{params.med_threshold:.1f}` | `HIGH` / `MED` / `LOW` 分級閾值 |",
+        f"| `high_threshold` / `med_threshold` / `med_threshold_4` | `{params.high_threshold:.1f}` / `{params.med_threshold:.1f}` / `{params.med_threshold_4:.1f}` | `HIGH` / 3 詞條 `MED` / 4 詞條 `MED` 分級閾值 |",
         f"| `orphan_penalty` | `{params.orphan_penalty:.2f}` | 每條孤立白值詞條懲罰比例 |",
+        f"| `no_cdmg_penalty_4` | `{params.no_cdmg_penalty_4:.2f}` | 4 詞條非全連貫且缺暴傷詞條懲罰比例 |",
         "",
         "## 分布總覽",
         "",
@@ -543,7 +557,7 @@ def _build_markdown_doc(
         ".\\deps\\python\\python.exe scripts/generate_attachment_rules.py",
         "",
         "# 範例：調整分級閾值並在「拆中低」方案保留 base_tier_sum >= -3 的中潛力配件",
-        ".\\deps\\python\\python.exe scripts/generate_attachment_rules.py --med-threshold 50 --keep-med-min-base-sum -3",
+        ".\\deps\\python\\python.exe scripts/generate_attachment_rules.py --med-threshold 50 --med-threshold-4 62 --keep-med-min-base-sum -3",
         "",
         "# 驗證已產生檔案是否為最新",
         ".\\deps\\python\\python.exe scripts/generate_attachment_rules.py --check",
@@ -582,11 +596,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--def-pct-base", type=float, default=EvalParams.def_pct_base)
     parser.add_argument("--crit-base", type=float, default=EvalParams.crit_base)
     parser.add_argument("--cdmg-base", type=float, default=EvalParams.cdmg_base)
+    parser.add_argument("--cdmg-weight", type=float, default=EvalParams.cdmg_weight)
     parser.add_argument("--enemy-def", type=float, default=EvalParams.enemy_def)
     parser.add_argument("--calib-scale", type=float, default=EvalParams.calib_scale)
     parser.add_argument("--high-threshold", type=float, default=EvalParams.high_threshold)
     parser.add_argument("--med-threshold", type=float, default=EvalParams.med_threshold)
+    parser.add_argument("--med-threshold-4", type=float, default=EvalParams.med_threshold_4)
     parser.add_argument("--orphan-penalty", type=float, default=EvalParams.orphan_penalty)
+    parser.add_argument("--no-cdmg-penalty-4", type=float, default=EvalParams.no_cdmg_penalty_4)
     parser.add_argument("--mode", choices=("merge", "replace"), default="merge")
     parser.add_argument("--skip-calibrated", choices=("omit", "true", "false"), default="omit")
     parser.add_argument("--keep-med-min-base-sum", type=int, default=None)
@@ -608,11 +625,14 @@ def main(argv: list[str] | None = None) -> int:
         def_pct_base=args.def_pct_base,
         crit_base=args.crit_base,
         cdmg_base=args.cdmg_base,
+        cdmg_weight=args.cdmg_weight,
         enemy_def=args.enemy_def,
         calib_scale=args.calib_scale,
         high_threshold=args.high_threshold,
         med_threshold=args.med_threshold,
+        med_threshold_4=args.med_threshold_4,
         orphan_penalty=args.orphan_penalty,
+        no_cdmg_penalty_4=args.no_cdmg_penalty_4,
     )
 
     evals_3 = evaluate_pool(POOL_3, 3, max_base, params)
@@ -631,7 +651,21 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError:
             return p.as_posix()
 
-    doc_text = _build_markdown_doc(evals_3, evals_4, params, rel(args.out_low), rel(args.out_med_low))
+    doc_dir = args.out_doc.resolve().parent
+
+    def doc_rel(p: Path) -> str:
+        return Path(os.path.relpath(p.resolve(), doc_dir)).as_posix()
+
+    doc_text = _build_markdown_doc(
+        evals_3,
+        evals_4,
+        params,
+        rel(args.out_low),
+        rel(args.out_med_low),
+        doc_rel(Path(__file__)),
+        doc_rel(args.out_low),
+        doc_rel(args.out_med_low),
+    )
     low_text = json.dumps(low_json, ensure_ascii=False, indent=2) + "\n"
     med_low_text = json.dumps(med_low_json, ensure_ascii=False, indent=2) + "\n"
 

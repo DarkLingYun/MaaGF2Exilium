@@ -743,12 +743,16 @@ _LIMIT_RULE_TEMPLATES = {
 _RULE_NAME_MAP: dict[str, dict[str, str]] = {
     "无任何加成类词条": {"zh_cn": "无加成词条", "zh_tw": "無加成詞條", "en_us": "No % Boost"},
     "不含任何加成类词条": {"zh_cn": "无加成词条", "zh_tw": "無加成詞條", "en_us": "No % Boost"},
-    "三词条低潜力组合（10组）": {"zh_cn": "三属低潜力", "zh_tw": "三屬低潛力", "en_us": "3s Low Potential"},
-    "四词条低潜力组合（21组）": {"zh_cn": "四属低潜力", "zh_tw": "四屬低潛力", "en_us": "4s Low Potential"},
-    "三词条中潜力组合（10组）": {"zh_cn": "三属中潜力", "zh_tw": "三屬中潛力", "en_us": "3s Med Potential"},
-    "四词条中潜力组合（34组）": {"zh_cn": "四属中潜力", "zh_tw": "四屬中潛力", "en_us": "4s Med Potential"},
     "四输出枪口保护": {"zh_cn": "四输出保护", "zh_tw": "四輸出保護", "en_us": "4-DPS Keep"},
     "三输出套装保护": {"zh_cn": "三输出保护", "zh_tw": "三輸出保護", "en_us": "3-DPS Keep"},
+}
+
+_POTENTIAL_RULE_RE = re.compile(r"^(三|四)词条(低|中)潜力组合（\d+组）$")
+_POTENTIAL_RULE_LABELS: dict[tuple[str, str], dict[str, str]] = {
+    ("三", "低"): {"zh_cn": "三属低潜力", "zh_tw": "三屬低潛力", "en_us": "3s Low Potential"},
+    ("三", "中"): {"zh_cn": "三属中潜力", "zh_tw": "三屬中潛力", "en_us": "3s Med Potential"},
+    ("四", "低"): {"zh_cn": "四属低潜力", "zh_tw": "四屬低潛力", "en_us": "4s Low Potential"},
+    ("四", "中"): {"zh_cn": "四属中潜力", "zh_tw": "四屬中潛力", "en_us": "4s Med Potential"},
 }
 
 
@@ -758,6 +762,9 @@ def format_rule_name(name: str, locale: str = "zh_cn") -> str:
     entry = _RULE_NAME_MAP.get(name)
     if entry is not None:
         return entry[loc]
+    match = _POTENTIAL_RULE_RE.match(name)
+    if match is not None:
+        return _POTENTIAL_RULE_LABELS[(match.group(1), match.group(2))][loc]
     return name
 
 
