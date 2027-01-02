@@ -129,6 +129,12 @@
         "green_mask": true,
         "order_by": "Score",
         "action": "Click",
+        "target_offset": [
+            20,
+            8,
+            -40,
+            -16
+        ],
         "post_wait_freezes": 2000,
         "next": [
             "AdvAttachment-LowConfirm",
@@ -250,6 +256,12 @@
         "green_mask": true,
         "order_by": "Score",
         "action": "Click",
+        "target_offset": [
+            20,
+            8,
+            -40,
+            -16
+        ],
         "post_wait_freezes": 2000,
         "next": [
             "AdvAttachment-ConfirmDisassemble",

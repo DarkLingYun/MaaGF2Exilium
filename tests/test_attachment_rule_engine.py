@@ -939,6 +939,8 @@ class TestAttachmentRuleEngine(unittest.TestCase):
         tw_cfg = json.loads(tw_path.read_text(encoding="utf-8"))
 
         self.assertEqual(base_cfg["AdvAttachment-ClickDisassemble"]["post_wait_freezes"], 2000)
+        self.assertEqual(base_cfg["AdvAttachment-ClickDisassemble"]["target_offset"], [20, 8, -40, -16])
+        self.assertEqual(base_cfg["AdvAttachment-LowClickDisassemble"]["target_offset"], [20, 8, -40, -16])
         allowed_ocr_targets = {
             "AdvAttachment-ConfirmDisassemble",
             "AdvAttachment-CloseResult",
