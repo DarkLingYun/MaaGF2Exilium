@@ -53,6 +53,9 @@
     "AdvAttachment-CloseResult": {
         "expected": "anywhere to exit"
     },
+    "AdvAttachment-ResultClosed": {
+        "expected": "Select items to disassemble"
+    },
     "AdvAttachment-Exit": {
         "expected": "Storeroom"
     },

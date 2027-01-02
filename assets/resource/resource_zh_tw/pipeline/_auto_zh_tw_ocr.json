@@ -398,6 +398,9 @@
     "AdvAttachment-CloseResult": {
         "expected": "點擊空白處關閉"
     },
+    "AdvAttachment-ResultClosed": {
+        "expected": "請選擇要拆解的道具"
+    },
     "AdvAttachment-Exit": {
         "expected": "倉庫"
     },

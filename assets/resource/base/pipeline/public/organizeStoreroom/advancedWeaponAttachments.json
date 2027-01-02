@@ -250,11 +250,11 @@
         "green_mask": true,
         "order_by": "Score",
         "action": "Click",
-        "post_wait_freezes": 1500,
+        "post_wait_freezes": 2000,
         "next": [
             "AdvAttachment-ConfirmDisassemble",
             "AdvAttachment-CloseResult",
-            "AdvAttachment-ScanBatch"
+            "AdvAttachment-ResultClosed"
         ]
     },
     "AdvAttachment-ConfirmDisassemble": {
@@ -272,8 +272,7 @@
         "post_wait_freezes": 1500,
         "next": [
             "AdvAttachment-CloseResult",
-            "AdvAttachment-Continue",
-            "AdvAttachment-Exit"
+            "AdvAttachment-ResultClosed"
         ]
     },
     "AdvAttachment-CloseResult": {
@@ -282,6 +281,17 @@
         "action": "Click",
         "post_wait_freezes": 800,
         "next": [
+            "AdvAttachment-ResultClosed",
+            "AdvAttachment-Empty",
+            "AdvAttachment-CloseResult"
+        ]
+    },
+    "AdvAttachment-ResultClosed": {
+        "doc": "拆解结算弹窗已关闭，回到拆解列表",
+        "recognition": "OCR",
+        "expected": "请选择要拆解的道具",
+        "next": [
+            "AdvAttachment-Empty",
             "AdvAttachment-Continue",
             "AdvAttachment-Exit"
         ]

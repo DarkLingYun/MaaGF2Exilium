@@ -75,6 +75,7 @@ _UI_TEXTS: dict[str, dict[str, str]] = {
         "pause_stop": "检测到任务停止，结束试跑暂停",
         "pause_30": "试跑暂停中，剩余 30 秒...",
         "pause_end": "试跑暂停结束，准备退出拆解界面",
+        "resume_batch": "续扫第 {batch} 批：快进跳过前 {skip} 行已检查配件（从第 {start} 行续扫）",
     },
     "zh_tw": {
         "prefix": "配件篩選",
@@ -111,6 +112,7 @@ _UI_TEXTS: dict[str, dict[str, str]] = {
         "pause_stop": "偵測到任務停止，結束試跑暫停",
         "pause_30": "試跑暫停中，剩餘 30 秒...",
         "pause_end": "試跑暫停結束，準備退出拆解介面",
+        "resume_batch": "續掃第 {batch} 批：快進跳過前 {skip} 行已檢查配件（從第 {start} 行續掃）",
     },
     "en_us": {
         "prefix": "AttachmentFilter",
@@ -147,6 +149,7 @@ _UI_TEXTS: dict[str, dict[str, str]] = {
         "pause_stop": "Stop detected, ending dry run pause",
         "pause_30": "Dry run pause: 30s remaining...",
         "pause_end": "Dry run pause finished, exiting disassembly screen",
+        "resume_batch": "Resuming batch #{batch}: fast-forwarding {skip} already-checked rows (resuming at row {start})",
     },
 }
 
@@ -195,6 +198,8 @@ DEFAULT_LAYOUT: dict[str, Any] = {
 
 _STATE: dict[str, Any] = {
     "batch_selected": 0,
+    "batch_number": 1,
+    "resume_skip_rows": 0,
     "done_scanning": False,
     "scrolls": 0,
     "cur_first_row_id": None,
@@ -214,6 +219,8 @@ _STATE: dict[str, Any] = {
 def _reset_state() -> None:
     _STATE.update(
         batch_selected=0,
+        batch_number=1,
+        resume_skip_rows=0,
         done_scanning=False,
         scrolls=0,
         cur_first_row_id=None,
@@ -228,6 +235,25 @@ def _reset_state() -> None:
         locale="zh_cn",
         dry_run=True,
     )
+
+
+def _compute_next_resume_skip_rows(
+    prev_skip_rows: int,
+    retained_since_start: int,
+    cols: int,
+    overlap_rows: int = 1,
+) -> int:
+    """Compute how many leading rows to fast-forward on the next batch.
+
+    All cards in rows `< prev_skip_rows` plus all non-dismantled gold cards
+    inspected during the current batch remain at the front of the grid after
+    the game dismantles the current batch and resets the scroll to row 0.
+    Subtract `overlap_rows` as a safety margin to avoid skipping any card.
+    """
+    if cols <= 0:
+        return 0
+    total_retained = max(0, prev_skip_rows) * cols + max(0, retained_since_start)
+    return max(0, (total_retained // cols) - max(0, overlap_rows))
 
 
 def _settings(raw: Any) -> dict[str, Any]:
@@ -861,6 +887,20 @@ class AdvancedAttachmentScanBatch(CustomAction):
         pending_grid_img = None
         finish_reason = t["finish_default"]
         hit_batch_cap = False
+        scan_start_row_id = max(0, int(_STATE["resume_skip_rows"]))
+        _STATE["max_scanned_row_id"] = scan_start_row_id - 1
+        retained_since_start = 0
+        ff_scrolls = 0
+        max_ff_scrolls = max(max_scrolls, scan_start_row_id + 20)
+        if scan_start_row_id > 0:
+            utils.log(
+                prefix,
+                t["resume_batch"].format(
+                    batch=_STATE["batch_number"],
+                    skip=scan_start_row_id,
+                    start=scan_start_row_id + 1,
+                ),
+            )
         while not _STATE["done_scanning"]:
             if _is_stopping(context):
                 return _abort_on_stop()
@@ -912,6 +952,7 @@ class AdvancedAttachmentScanBatch(CustomAction):
                     if not _is_gold_card(grid_img, rect, cfg):
                         continue
                     if _is_locked_card(grid_img, rect, cfg):
+                        retained_since_start += 1
                         continue
                     if _is_selected_card(grid_img, rect, cfg):
                         continue
@@ -924,10 +965,12 @@ class AdvancedAttachmentScanBatch(CustomAction):
                     if _is_stopping(context):
                         return _abort_on_stop()
                     if detail_img is None:
+                        retained_since_start += 1
                         continue
 
                     # Secondary safety check: right-panel lock icon
                     if _is_right_panel_locked(detail_img, cfg):
+                        retained_since_start += 1
                         continue
 
                     info = parse_detail_panel(context, detail_img, cfg, policy, bars=bars)
@@ -980,11 +1023,19 @@ class AdvancedAttachmentScanBatch(CustomAction):
                                     batch_size=batch_size,
                                     locale=locale,
                                 )
+                                next_skip = _compute_next_resume_skip_rows(
+                                    scan_start_row_id, retained_since_start, cols
+                                )
+                                _STATE["resume_skip_rows"] = next_skip
+                                _STATE["batch_number"] += 1
                                 _STATE["cur_first_row_id"] = None
-                                _STATE["max_scanned_row_id"] = -1
+                                _STATE["max_scanned_row_id"] = next_skip - 1
+                                _STATE["scrolls"] = 0
+                                _STATE["empty_gold_pages"] = 0
                                 row_interrupted = True
                                 return True
                         else:
+                            retained_since_start += 1
                             utils.log(
                                 prefix,
                                 t["warn_sel_fail"].format(
@@ -993,6 +1044,7 @@ class AdvancedAttachmentScanBatch(CustomAction):
                                 ),
                             )
                     else:
+                        retained_since_start += 1
                         utils.log(
                             prefix,
                             _format_item_log(
@@ -1026,7 +1078,13 @@ class AdvancedAttachmentScanBatch(CustomAction):
                 break
 
             # Scroll down to load next rows
-            if _STATE["scrolls"] >= max_scrolls:
+            fast_forwarding = bool(row_ids and row_ids[-1] < scan_start_row_id)
+            if fast_forwarding:
+                if ff_scrolls >= max_ff_scrolls:
+                    finish_reason = t["finish_max_scrolls"].format(n=max_ff_scrolls)
+                    _STATE["done_scanning"] = True
+                    break
+            elif _STATE["scrolls"] >= max_scrolls:
                 finish_reason = t["finish_max_scrolls"].format(n=max_scrolls)
                 _STATE["done_scanning"] = True
                 break
@@ -1056,10 +1114,13 @@ class AdvancedAttachmentScanBatch(CustomAction):
             )
             after_sig = _grid_signature(after_img, cfg)
             sim = _grid_similarity(before_sig, after_sig)
-            _STATE["scrolls"] += 1
+            if fast_forwarding:
+                ff_scrolls += 1
+            else:
+                _STATE["scrolls"] += 1
             utils.debug(
                 LOG,
-                f"scroll #{_STATE['scrolls']} drag={drag_dy}px desired={desired_shift}px "
+                f"scroll #{_STATE['scrolls']} (ff={ff_scrolls}) drag={drag_dy}px desired={desired_shift}px "
                 f"measured={measured_dy}px row_adv=+{row_adv} mae={best_mae:.2f} "
                 f"mae0={mae_zero:.2f} sim={sim:.3f} dz={_STATE['deadzone_px']:.1f}",
             )
@@ -1089,4 +1150,6 @@ class AdvancedAttachmentScanBatch(CustomAction):
             _STATE["dismantled_total"] += _STATE["batch_selected"]
             _STATE["cur_first_row_id"] = None
             _STATE["max_scanned_row_id"] = -1
+            _STATE["scrolls"] = 0
+            _STATE["empty_gold_pages"] = 0
         return True

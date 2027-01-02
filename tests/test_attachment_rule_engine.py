@@ -929,6 +929,61 @@ class TestAttachmentRuleEngine(unittest.TestCase):
         merged = merge_ocr_words_to_lines(words)
         self.assertEqual([t for t, _ in merged], ["攻擊 +60", "暴擊傷害 +6.8%"])
 
+    def test_post_disassembly_transitions_require_ocr_screen_verification(self):
+        base_path = ROOT / "assets" / "resource" / "base" / "pipeline" / "public" / "organizeStoreroom" / "advancedWeaponAttachments.json"
+        en_path = ROOT / "assets" / "resource" / "resource_en" / "pipeline" / "public" / "organizeStoreroom" / "advancedWeaponAttachments.json"
+        tw_path = ROOT / "assets" / "resource" / "resource_zh_tw" / "pipeline" / "_auto_zh_tw_ocr.json"
+
+        base_cfg = json.loads(base_path.read_text(encoding="utf-8"))
+        en_cfg = json.loads(en_path.read_text(encoding="utf-8"))
+        tw_cfg = json.loads(tw_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(base_cfg["AdvAttachment-ClickDisassemble"]["post_wait_freezes"], 2000)
+        allowed_ocr_targets = {
+            "AdvAttachment-ConfirmDisassemble",
+            "AdvAttachment-CloseResult",
+            "AdvAttachment-ResultClosed",
+            "AdvAttachment-Empty",
+        }
+        for node_name in ("AdvAttachment-ClickDisassemble", "AdvAttachment-ConfirmBtn", "AdvAttachment-CloseResult"):
+            next_nodes = base_cfg[node_name]["next"]
+            self.assertNotIn("AdvAttachment-ScanBatch", next_nodes, f"{node_name} must not jump directly to ScanBatch")
+            self.assertNotIn("AdvAttachment-Continue", next_nodes, f"{node_name} must not jump directly to Continue")
+            self.assertNotIn("AdvAttachment-Exit", next_nodes, f"{node_name} must not jump directly to Exit")
+            for target in next_nodes:
+                self.assertIn(target, allowed_ocr_targets, f"Unexpected target {target!r} from {node_name}")
+                self.assertEqual(base_cfg[target]["recognition"], "OCR")
+
+        result_closed = base_cfg["AdvAttachment-ResultClosed"]
+        self.assertEqual(result_closed["recognition"], "OCR")
+        self.assertEqual(result_closed["expected"], "请选择要拆解的道具")
+        self.assertEqual(
+            result_closed["next"],
+            ["AdvAttachment-Empty", "AdvAttachment-Continue", "AdvAttachment-Exit"],
+        )
+        self.assertEqual(en_cfg["AdvAttachment-ResultClosed"]["expected"], "Select items to disassemble")
+        self.assertEqual(tw_cfg["AdvAttachment-ResultClosed"]["expected"], "請選擇要拆解的道具")
+
+    def test_multi_batch_resume_skip_rows_and_reset(self):
+        from attachment_filter import scanner  # noqa: E402
+
+        # Batch 1: 360 retained cards across 6 cols = 60 full rows -> skip 59 (1-row overlap)
+        self.assertEqual(scanner._compute_next_resume_skip_rows(0, 360, 6), 59)
+        # Batch 2: 59*6 + 186 = 540 retained = 90 full rows -> skip 89 (no double-counting)
+        self.assertEqual(scanner._compute_next_resume_skip_rows(59, 186, 6), 89)
+        # Small retained count clamps to 0
+        self.assertEqual(scanner._compute_next_resume_skip_rows(0, 3, 6), 0)
+        self.assertEqual(scanner._compute_next_resume_skip_rows(0, 10, 0), 0)
+
+        for loc in ("zh_cn", "zh_tw", "en_us"):
+            self.assertIn("resume_batch", scanner._UI_TEXTS[loc])
+
+        scanner._STATE["batch_number"] = 3
+        scanner._STATE["resume_skip_rows"] = 42
+        scanner._reset_state()
+        self.assertEqual(scanner._STATE["batch_number"], 1)
+        self.assertEqual(scanner._STATE["resume_skip_rows"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
