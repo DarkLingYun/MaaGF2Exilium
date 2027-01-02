@@ -74,18 +74,21 @@
             "CrewDeck-Plant-SelectSeed": {
               "expected": [
                 "^幽蓝美人$",
+                "^幽藍美人$",
                 "^Cobalt Beauty$"
               ]
             },
             "CrewDeck-Plant-FlowerSame": {
               "expected": [
                 "^幽蓝美人$",
+                "^幽藍美人$",
                 "^Cobalt Beauty$"
               ]
             },
             "CrewDeck-Plant-FlowerDiffers": {
               "expected": [
                 "^幽蓝美人$",
+                "^幽藍美人$",
                 "^Cobalt Beauty$"
               ]
             }
@@ -98,18 +101,21 @@
             "CrewDeck-Plant-SelectSeed": {
               "expected": [
                 "^紫阳花$",
+                "^紫陽花$",
                 "^Hydrangea$"
               ]
             },
             "CrewDeck-Plant-FlowerSame": {
               "expected": [
                 "^紫阳花$",
+                "^紫陽花$",
                 "^Hydrangea$"
               ]
             },
             "CrewDeck-Plant-FlowerDiffers": {
               "expected": [
                 "^紫阳花$",
+                "^紫陽花$",
                 "^Hydrangea$"
               ]
             }

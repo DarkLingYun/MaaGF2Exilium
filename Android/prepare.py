@@ -134,6 +134,9 @@ def prepare(root=ROOT, version="v0.0.0-dev", repository="DarkLingYun/MaaGF2Exili
         if not (ocr / name).is_file():
             raise FileNotFoundError(f"Missing OCR model {ocr / name}; initialize submodules recursively")
     shutil.copytree(ocr, output / "resource" / "base" / "model" / "ocr", dirs_exist_ok=True)
+    attachment_rules = root / "assets" / "options" / "attachmentRules"
+    if attachment_rules.exists():
+        shutil.copytree(attachment_rules, output / "options" / "attachmentRules", dirs_exist_ok=True)
     if not (root / "agent" / "main.py").is_file():
         raise FileNotFoundError("Missing Python agent entry point: agent/main.py")
     shutil.copytree(root / "agent", output / "agent", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
@@ -141,10 +144,17 @@ def prepare(root=ROOT, version="v0.0.0-dev", repository="DarkLingYun/MaaGF2Exili
         translations = read_json(root / "assets" / filename)
         if language == "zh_cn":
             translations.update({"中文资源(模拟器)": "中文资源(安卓)", "英语资源(模拟器)": "英文资源(安卓)",
+                                 "繁体中文资源(模拟器)": "繁体中文资源(安卓)",
                                  "服务器选择说明": "请选择设备上已安装的游戏服务器版本"})
+        elif language == "zh_tw":
+            translations.update({"中文资源(模拟器)": "簡體中文資源(安卓)",
+                                 "英语资源(模拟器)": "英文資源(安卓)",
+                                 "繁体中文资源(模拟器)": "繁體中文資源(安卓)",
+                                 "服务器选择说明": "請選擇裝置上已安裝的遊戲伺服器版本"})
         elif language == "en_us":
             translations.update({"中文资源(模拟器)": "Chinese Resource (Android)",
                                  "英语资源(模拟器)": "English Resource (Android)",
+                                 "繁体中文资源(模拟器)": "Traditional Chinese Resource (Android)",
                                  "服务器选择说明": "Select the game server version installed on this device."})
         write_json(output / filename, translations)
     shutil.copy2(root / "LICENSE", output / "LICENSE")

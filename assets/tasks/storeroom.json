@@ -23,7 +23,10 @@
           "label": "$战场报告",
           "pipeline_override": {
             "chooseSupplySupportBoxItem": {
-              "expected": "战场报告"
+              "expected": [
+                "战场报告",
+                "戰場報告"
+              ]
             }
           }
         },
@@ -32,7 +35,10 @@
           "label": "$解析图纸",
           "pipeline_override": {
             "chooseSupplySupportBoxItem": {
-              "expected": "解析图纸"
+              "expected": [
+                "解析图纸",
+                "解析圖紙"
+              ]
             }
           }
         },
@@ -41,7 +47,10 @@
           "label": "$增域存量条",
           "pipeline_override": {
             "chooseSupplySupportBoxItem": {
-              "expected": "增域存量条"
+              "expected": [
+                "增域存量条",
+                "增域存量條"
+              ]
             }
           }
         },
@@ -50,7 +59,10 @@
           "label": "$转录导体",
           "pipeline_override": {
             "chooseSupplySupportBoxItem": {
-              "expected": "转录导体"
+              "expected": [
+                "转录导体",
+                "轉錄導體"
+              ]
             }
           }
         }
@@ -89,7 +101,10 @@
           "label": "$工业级及以下",
           "pipeline_override": {
             "chooseFlowerLevel": {
-              "expected": "工业级及以下"
+              "expected": [
+                "工业级及以下",
+                "工業級及以下"
+              ]
             }
           }
         },
@@ -98,7 +113,10 @@
           "label": "$军用级及以下",
           "pipeline_override": {
             "chooseFlowerLevel": {
-              "expected": "军用级及以下"
+              "expected": [
+                "军用级及以下",
+                "軍用級及以下"
+              ]
             }
           }
         },
@@ -107,7 +125,10 @@
           "label": "$精密级及以下",
           "pipeline_override": {
             "chooseFlowerLevel": {
-              "expected": "精密级及以下"
+              "expected": [
+                "精密级及以下",
+                "精密級及以下"
+              ]
             }
           }
         }
@@ -146,7 +167,10 @@
           "label": "$工业级及以下未培养",
           "pipeline_override": {
             "chooseLevel": {
-              "expected": "工业级及以下未培养"
+              "expected": [
+                "工业级及以下未培养",
+                "工業級及以下未培養"
+              ]
             }
           }
         },
@@ -155,7 +179,10 @@
           "label": "$军用级及以下未培养",
           "pipeline_override": {
             "chooseLevel": {
-              "expected": "军用级及以下未培养"
+              "expected": [
+                "军用级及以下未培养",
+                "軍用級及以下未培養"
+              ]
             }
           }
         },
@@ -164,7 +191,10 @@
           "label": "$精密级及以下未培养",
           "pipeline_override": {
             "chooseLevel": {
-              "expected": "精密级及以下未培养"
+              "expected": [
+                "精密级及以下未培养",
+                "精密級及以下未培養"
+              ]
             }
           }
         }
@@ -203,7 +233,10 @@
           "label": "$旧式未培养",
           "pipeline_override": {
             "chooseWeaponLevel": {
-              "expected": "旧式未培养"
+              "expected": [
+                "旧式未培养",
+                "舊式未培養"
+              ]
             }
           }
         },
@@ -212,7 +245,10 @@
           "label": "$标准及以下未培养",
           "pipeline_override": {
             "chooseWeaponLevel": {
-              "expected": "标准及以下未培养"
+              "expected": [
+                "标准及以下未培养",
+                "標準及以下未培養"
+              ]
             }
           }
         }

@@ -7,7 +7,7 @@
 
 # MaaGF2Exilium助手
 
-**简体中文** | [English](README_en.md)
+**简体中文** | [繁體中文](README_zh_tw.md) | [English](README_en.md)
 
 </div>
 

@@ -1,0 +1,55 @@
+{
+  "doc": "武器配件金色（精密級）詞條「白值檔位（base_tier）」與「精調增幅（boost_tier）」換算表。兩者為獨立屬性：白值檔位（白條）滿值記為 0、每降一檔減 1（僅能以極致精調提升，不可逆）；精調增幅（橘條）每 +10% 記為 +1（+1..+20，可重複精調洗鍊）。",
+  "boost_step_pct": 10,
+  "max_boost_pct": 200,
+  "stats": {
+    "atk": {
+      "is_percent": false,
+      "tiers": [17, 19, 21, 23, 24],
+      "base_tier_offset": -4,
+      "aliases": ["攻击", "攻擊", "Attack", "ATK"]
+    },
+    "hp": {
+      "is_percent": false,
+      "tiers": [38, 43, 48, 53, 54],
+      "base_tier_offset": -4,
+      "aliases": ["生命", "Health", "HP"]
+    },
+    "atk_pct": {
+      "is_percent": true,
+      "tiers": [2.6, 3.0, 3.4, 3.8],
+      "base_tier_offset": -3,
+      "aliases": ["攻击加成", "攻擊加成", "Attack Boost", "ATK Boost"]
+    },
+    "hp_pct": {
+      "is_percent": true,
+      "tiers": [2.6, 3.0, 3.4, 3.8],
+      "base_tier_offset": -3,
+      "aliases": ["生命加成", "Health Boost", "HP Boost"]
+    },
+    "def_pct": {
+      "is_percent": true,
+      "tiers": [2.6, 3.0, 3.4, 3.8],
+      "base_tier_offset": -3,
+      "aliases": ["防御加成", "防禦加成", "Defense Boost", "DEF Boost"]
+    },
+    "def": {
+      "is_percent": false,
+      "tiers": [10, 12, 14, 16],
+      "base_tier_offset": -3,
+      "aliases": ["防御", "防禦", "Defense", "DEF"]
+    },
+    "crit": {
+      "is_percent": true,
+      "tiers": [3.5, 4.0, 4.5, 5.0],
+      "base_tier_offset": -3,
+      "aliases": ["暴击", "暴擊", "Crit Rate", "Crit"]
+    },
+    "crit_dmg": {
+      "is_percent": true,
+      "tiers": [3.5, 4.0, 4.5, 5.0],
+      "base_tier_offset": -3,
+      "aliases": ["暴击伤害", "暴擊傷害", "Crit DMG", "Crit Damage"]
+    }
+  }
+}

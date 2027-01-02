@@ -36,6 +36,7 @@
             "selectVoyageWeapon": {
               "expected": [
                 "^阿尔克纳$",
+                "^阿爾克納$",
                 "^Arcana$"
               ]
             }
@@ -48,6 +49,7 @@
             "selectVoyageWeapon": {
               "expected": [
                 "^绝密手稿$",
+                "^絕密手稿$",
                 "^Classified"
               ]
             }
@@ -60,6 +62,7 @@
             "selectVoyageWeapon": {
               "expected": [
                 "^盖尔诺$",
+                "^蓋爾諾$",
                 "^Guerno$"
               ]
             }
@@ -84,6 +87,7 @@
             "selectVoyageWeapon": {
               "expected": [
                 "^妙尔尼尔$",
+                "^妙爾尼爾$",
                 "^Mj[öo]lnir$"
               ]
             }
@@ -96,6 +100,7 @@
             "selectVoyageWeapon": {
               "expected": [
                 "^远行游鸽$",
+                "^遠行[游遊]鴿$",
                 "^Expeditionary"
               ]
             }
@@ -108,6 +113,7 @@
             "selectVoyageWeapon": {
               "expected": [
                 "^喧闹恶[灵鬼]$",
+                "^喧鬧惡[靈鬼]$",
                 "^Papa[-－—]Figo$"
               ]
             }
@@ -148,6 +154,7 @@
             "selectStandardWeapon": {
               "expected": [
                 "^复仇女神$",
+                "^復仇女神$",
                 "^\\.50\\s*Nemesis$"
               ]
             }
@@ -160,6 +167,7 @@
             "selectStandardWeapon": {
               "expected": [
                 "^格洛利[娅亚]$",
+                "^格洛利[婭亞]$",
                 "^OTs[-－—]14$"
               ]
             }
@@ -184,6 +192,7 @@
             "selectStandardWeapon": {
               "expected": [
                 "^罗宾逊先进步枪$",
+                "^羅賓遜先進步槍$",
                 "^Robinson"
               ]
             }
@@ -232,6 +241,7 @@
             "selectStandardWeapon": {
               "expected": [
                 "^卡拉什[-－—]阿尔法$",
+                "^卡拉什[-－—]阿爾法$",
                 "^Model\\s*Alpha$"
               ]
             }
@@ -256,6 +266,7 @@
             "selectStandardWeapon": {
               "expected": [
                 "^特殊用途自动型.*$",
+                "^特殊用途自動型.*$",
                 "^Sportivo$"
               ]
             }
@@ -268,6 +279,7 @@
             "selectStandardWeapon": {
               "expected": [
                 "^纳甘左轮$",
+                "^納甘左輪$",
                 "^Nagant\\s*M1895$"
               ]
             }
@@ -280,6 +292,7 @@
             "selectStandardWeapon": {
               "expected": [
                 "^莫辛[-－—]?纳甘$",
+                "^莫辛[-－—]?納甘$",
                 "^Three[-－—]Line\\s*Rifle$"
               ]
             }
@@ -304,6 +317,7 @@
             "selectStandardWeapon": {
               "expected": [
                 "^加利尔轻机枪$",
+                "^加利爾輕機槍$",
                 "^Model\\s*ARM$"
               ]
             }

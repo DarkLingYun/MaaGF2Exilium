@@ -206,7 +206,10 @@
           "label": "$战场报告",
           "pipeline_override": {
             "选择铁玫瑰赠礼奖励道具": {
-              "expected": "战场报告"
+              "expected": [
+                "战场报告",
+                "戰場報告"
+              ]
             }
           }
         },
@@ -215,7 +218,10 @@
           "label": "$解析图纸",
           "pipeline_override": {
             "选择铁玫瑰赠礼奖励道具": {
-              "expected": "解析图纸"
+              "expected": [
+                "解析图纸",
+                "解析圖紙"
+              ]
             }
           }
         },
@@ -224,7 +230,10 @@
           "label": "$萨狄斯金",
           "pipeline_override": {
             "选择铁玫瑰赠礼奖励道具": {
-              "expected": "萨狄斯金"
+              "expected": [
+                "萨狄斯金",
+                "薩狄斯金"
+              ]
             }
           }
         }

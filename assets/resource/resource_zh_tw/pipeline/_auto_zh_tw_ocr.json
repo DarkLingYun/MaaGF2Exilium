@@ -1,0 +1,2354 @@
+{
+    "nonScrollablePopupConfirm": {
+        "expected": "確認"
+    },
+    "scrollablePopupConfirm": {
+        "expected": "確認"
+    },
+    "resultRecognition": {
+        "expected": "點擊空白處關閉"
+    },
+    "resultRecognitionAccessories": {
+        "expected": "點擊空白處關閉"
+    },
+    "scrollablePopupConfirmAccessories": {
+        "expected": "確認"
+    },
+    "WishlistPurchase-EnterWishlist": {
+        "expected": "心願單"
+    },
+    "WishlistPurchase-VerifyStoreList": {
+        "expected": "^(家具商店|班組商店|調度商店|訊段交易|心智統合|人形堆棧)$"
+    },
+    "WishlistPurchase-OpenPlatoonShop": {
+        "expected": "班組商店"
+    },
+    "WishlistPurchase-OpenDispatchShop": {
+        "expected": "調度商店"
+    },
+    "WishlistPurchase-OpenBattlelogTrading": {
+        "expected": "訊段交易"
+    },
+    "WishlistPurchase-OpenNeuralIntegration": {
+        "expected": "心智統合"
+    },
+    "WishlistPurchase-OpenGrowth": {
+        "expected": "人形堆棧"
+    },
+    "WishlistPurchase-ClickPurchaseAll": {
+        "expected": "一鍵購買"
+    },
+    "WishlistPurchase-QuantityIsZero": {
+        "focus": {
+            "Node.Action.Succeeded": "<span style=\"color: red;\">未勾選兌換商品，跳過</span>"
+        }
+    },
+    "WishlistPurchase-ConfirmPurchase": {
+        "expected": "^購買$"
+    },
+    "WishlistPurchase-NothingToBuy": {
+        "expected": "一鍵購買"
+    },
+    "enterCommissionToClaimTask": {
+        "expected": [
+            "委託"
+        ]
+    },
+    "confirmEntrustedClaimPage": {
+        "expected": [
+            "每日訂單",
+            "週期訂單",
+            "危途見證",
+            "征程豐碑"
+        ]
+    },
+    "oneKeyClaimCommissionReward": {
+        "expected": "一鍵領取"
+    },
+    "claimDailyActiveCommissionReward": {
+        "expected": "領取全部"
+    },
+    "closeCommissionRewardResultPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "enterJourneyWitnessTab": {
+        "expected": "危途見證"
+    },
+    "claimJourneyWitnessReward": {
+        "expected": "一鍵領取"
+    },
+    "closeClaimJourneyWitnessRewardResultPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "enterJourneyMileStoneTab": {
+        "expected": "征程豐碑"
+    },
+    "claimJourneyMileStoneReward": {
+        "expected": "一鍵領取"
+    },
+    "closeClaimJourneyMileStoneRewardResultPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "findPass": {
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "expected": "^巡錄$"
+            },
+            {
+                "recognition": "TemplateMatch",
+                "template": [
+                    "其他/巡录.png"
+                ],
+                "green_mask": true
+            }
+        ]
+    },
+    "switchToDailyPassRewardPage": {
+        "expected": "^沿途行動$"
+    },
+    "claimDailyPassReward": {
+        "expected": [
+            "一鍵領取"
+        ]
+    },
+    "switchToPassLevelRewardPage": {
+        "expected": "^遠航巡錄$"
+    },
+    "confirmPassRewardPage": {
+        "expected": [
+            "大獎預覽",
+            "解鎖後立即領取"
+        ]
+    },
+    "claimPassLevelReward": {
+        "expected": [
+            "一鍵領取$"
+        ]
+    },
+    "findPaymentNotification": {
+        "expected": "解鎖遠航集後"
+    },
+    "confirmPassRewardContent": {
+        "expected": "^確認$"
+    },
+    "selectLightPackageReward": {
+        "expected": "晶條"
+    },
+    "findPurpleWeaponPackageReward": {
+        "expected": "標準武器自選禮箱"
+    },
+    "findGoldWeaponPackageReward": {
+        "expected": "遠行守護自選禮箱"
+    },
+    "confirmWeaponPackageSelection": {
+        "expected": [
+            "^下一個$",
+            "^開啟$",
+            "^確認$"
+        ]
+    },
+    "weaponPackageFound": {
+        "focus": {
+            "Node.Action.Starting": "<span style=\"color: red;\">發現武器自選禮箱，請手動處理</span>",
+            "toast": "發現武器自選禮箱，請手動處理"
+        }
+    },
+    "openPassSupplyCrateReward": {
+        "expected": [
+            "^開啟$",
+            "^下一個$",
+            "^下一$"
+        ]
+    },
+    "closePassClaimResultPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "开启远航巡录": {
+        "expected": "開啟遠航巡錄"
+    },
+    "personalInformationPageEntered": {
+        "expected": "個人資訊"
+    },
+    "closeClaimResult": {
+        "expected": "點擊空白處關閉"
+    },
+    "claimResultClosed": {
+        "expected": "個人資訊"
+    },
+    "切换到动态标签页": {
+        "expected": [
+            "動態"
+        ]
+    },
+    "确认进入动态祝福页": {
+        "expected": "每日祝福次數"
+    },
+    "点击一键祝福": {
+        "expected": [
+            "一鍵祝福",
+            "鍵祝福"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-EnterArea": {
+        "expected": "美味烹調"
+    },
+    "CrewDeck-DeliciousCuisine-DailyFree": {
+        "expected": "每日首次免費"
+    },
+    "CrewDeck-DeliciousCuisine-ConfirmInvite": {
+        "expected": "確認邀請"
+    },
+    "CrewDeck-DeliciousCuisine-SkipAnimation": {
+        "expected": [
+            "跳過動畫",
+            "跳過"
+        ]
+    },
+    "CrewDeck-DeliciousCuisine-ConfirmResult": {
+        "expected": "確認"
+    },
+    "CrewDeck-Plant-ConfirmTab": {
+        "expected": [
+            "當前未種植花朵",
+            "未種植花朵"
+        ]
+    },
+    "CrewDeck-Plant-CollectReady": {
+        "expected": [
+            "可收穫"
+        ]
+    },
+    "CrewDeck-Plant-Collect": {
+        "expected": [
+            "^收穫$"
+        ]
+    },
+    "CrewDeck-Plant-WaterNeeded": {
+        "expected": [
+            "今日未澆水"
+        ]
+    },
+    "CrewDeck-Plant-AlreadyWatered": {
+        "expected": [
+            "今日未澆水"
+        ]
+    },
+    "CrewDeck-Plant-OpenRemoveDialog": {
+        "expected": [
+            "^邀請人形$"
+        ]
+    },
+    "CrewDeck-Plant-ConfirmRemoveDialog": {
+        "expected": [
+            "是否確認鏟除"
+        ]
+    },
+    "CrewDeck-Plant-ConfirmRemove": {
+        "expected": [
+            "^確認$"
+        ]
+    },
+    "CrewDeck-Plant-SeedPage": {
+        "expected": [
+            "請選擇一個種子進行播種"
+        ]
+    },
+    "CrewDeck-Plant-ConfirmSow": {
+        "expected": [
+            "^確認$"
+        ]
+    },
+    "CrewDeck-Plant-GrowthPage": {
+        "expected": [
+            "栽培天數",
+            "生長階段"
+        ]
+    },
+    "CrewDeck-Plant-Water": {
+        "expected": [
+            "^澆灌$"
+        ]
+    },
+    "CrewDeck-Plant-WaterFinished": {
+        "expected": [
+            "栽培天數",
+            "生長階段"
+        ]
+    },
+    "CrewDeck-RecreationPoint-ConfirmEventsTab": {
+        "expected": [
+            "逸趣值提升事件",
+            "逸趣導算進度"
+        ]
+    },
+    "CrewDeck-RecreationPoint-ClaimReward": {
+        "expected": "一鍵領取"
+    },
+    "CrewDeck-TeaTime-ConfirmEnter": {
+        "expected": [
+            "經典飲品",
+            "當期特飲"
+        ]
+    },
+    "CrewDeck-TeaTime-AlreadyDrankToday": {
+        "expected": "今日已飲用"
+    },
+    "CrewDeck-TeaTime-MakeDrink": {
+        "expected": "^製作$"
+    },
+    "CrewDeck-TeaTime-ConfirmMake": {
+        "expected": "確認"
+    },
+    "CrewDeck-TeaTime-SkipAnimation": {
+        "expected": [
+            "跳過動畫",
+            "跳過"
+        ]
+    },
+    "CrewDeck-TeaTime-ConfirmResult": {
+        "expected": "確認"
+    },
+    "CrewDeck-TeaTime-SpecialHeader": {
+        "expected": "當期特飲"
+    },
+    "点击空白处关闭-通用": {
+        "expected": [
+            "點擊空白處關閉",
+            "點擊任意位置繼續",
+            "點擊螢幕任意位置繼續"
+        ]
+    },
+    "跳过动画-通用": {
+        "expected": [
+            "跳過動畫",
+            "跳過"
+        ]
+    },
+    "确认跳过动画-通用": {
+        "expected": [
+            "是否跳過本段動畫"
+        ]
+    },
+    "一键领取-通用": {
+        "expected": [
+            "鍵領取"
+        ]
+    },
+    "指挥官等级提升-通用": {
+        "expected": [
+            "指揮官等級",
+            "官等級"
+        ]
+    },
+    "enterMindSurveyPage": {
+        "expected": "^心智勘測$"
+    },
+    "mindSurveyNotSelfDisciplined": {
+        "expected": "解鎖自律作戰$"
+    },
+    "insufficientStaminaForMindSurvey": {
+        "expected": "^情報拼圖補充$"
+    },
+    "confirmMindSurveySelfDisciplinePage": {
+        "expected": "^自律準備$"
+    },
+    "confirmMindSurveySelfDiscipline": {
+        "expected": "確認"
+    },
+    "closeMindSurveyResultsPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "AdvAttachment-DisassemblyEntered": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "AdvAttachment-Empty": {
+        "expected": "暫無武器配件"
+    },
+    "AdvAttachment-LowSelectLevel": {
+        "expected": "及以下未培養"
+    },
+    "AdvAttachment-LowChooseLevel": {
+        "expected": "工業級及以下未培養"
+    },
+    "AdvAttachment-LowQuickSelect": {
+        "expected": "快捷選擇"
+    },
+    "AdvAttachment-LowHasItems": {
+        "expected": "共選"
+    },
+    "AdvAttachment-LowConfirm": {
+        "expected": "是否確認拆解"
+    },
+    "AdvAttachment-LowConfirmBtn": {
+        "expected": "^確認$"
+    },
+    "AdvAttachment-LowCloseBlank": {
+        "expected": "點擊空白處關閉"
+    },
+    "AdvAttachment-LowResultClosed": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "AdvAttachment-ConfirmDisassemble": {
+        "expected": "是否確認拆解"
+    },
+    "AdvAttachment-ConfirmBtn": {
+        "expected": "^確認$"
+    },
+    "AdvAttachment-CloseResult": {
+        "expected": "點擊空白處關閉"
+    },
+    "AdvAttachment-ResultClosed": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "AdvAttachment-Exit": {
+        "expected": "倉庫"
+    },
+    "flowerDisassemblyPageEntered": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "flowerTabSelected": {
+        "expected": "生長數據"
+    },
+    "暂无生长数据": {
+        "expected": "暫無生長數據"
+    },
+    "chooseFlowerLevel": {
+        "expected": "工業級及以下"
+    },
+    "quickSelectFlower": {
+        "expected": "快捷選擇"
+    },
+    "有物品可拆解-生长数据": {
+        "expected": "共選"
+    },
+    "flowerResultClosed": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "exitFlower": {
+        "expected": "倉庫"
+    },
+    "checkSupplySupportBox": {
+        "expected": "物資助力箱"
+    },
+    "chooseSupplySupportBoxItem": {
+        "expected": "戰場報告"
+    },
+    "confirmSupplySupportBox": {
+        "expected": "確認"
+    },
+    "closeSupplySupportBoxResultPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "确认是顶级生长数据随机箱-候选1": {
+        "expected": "頂級生長數據隨機箱"
+    },
+    "确认是顶级生长数据随机箱-候选2": {
+        "expected": "頂級生長數據隨機箱"
+    },
+    "确认是顶级生长数据随机箱-候选3": {
+        "expected": "頂級生長數據隨機箱"
+    },
+    "确认是顶级生长数据随机箱-候选4": {
+        "expected": "頂級生長數據隨機箱"
+    },
+    "doubleCheckFlowerBox": {
+        "expected": "頂級生長數據隨機箱"
+    },
+    "confirmFlowerBox": {
+        "expected": "開啟"
+    },
+    "closeFlowerBoxResultPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "确认开启奇忆甄选箱子": {
+        "expected": "開啟"
+    },
+    "关闭奇忆甄选箱子打开结果": {
+        "expected": "點擊空白處關閉"
+    },
+    "weaponDisassemblyPageEntered": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "暂无人形武器": {
+        "expected": "暫無人形武器"
+    },
+    "selectWeaponLevel": {
+        "expected": [
+            "舊式未培養",
+            "標準及以下未培養",
+            "精英及以下未培養"
+        ]
+    },
+    "chooseWeaponLevel": {
+        "expected": "舊式未培養"
+    },
+    "quickSelectWeapon": {
+        "expected": "快捷選擇"
+    },
+    "有物品可拆解-武器": {
+        "expected": "共選"
+    },
+    "findWeaponDisassemblyNotification": {
+        "expected": "是否確認拆解"
+    },
+    "confirmWeaponDisassemblyNotification": {
+        "expected": "確認"
+    },
+    "closeWeaponDisassemblyResultByClickingBlank": {
+        "expected": "點擊空白處關閉"
+    },
+    "weaponDisassemblyResultClosed": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "exitWeaponDisassembly": {
+        "expected": "倉庫"
+    },
+    "weaponAttachmentsDisassemblyPageEntered": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "暂无武器配件": {
+        "expected": "暫無武器配件"
+    },
+    "selectWeaponAttachmentsLevel": {
+        "expected": "及以下未培養"
+    },
+    "chooseLevel": {
+        "expected": "工業級及以下未培養"
+    },
+    "quickSelect": {
+        "expected": "快捷選擇"
+    },
+    "closeByClickingBlank": {
+        "expected": "點擊空白處關閉"
+    },
+    "resultClosed": {
+        "expected": "請選擇要拆解的道具"
+    },
+    "有物品可拆解-武器配件": {
+        "expected": "共選"
+    },
+    "exitWeaponAttachments": {
+        "expected": "倉庫"
+    },
+    "enterBoundaryAdvanceAction": {
+        "expected": [
+            "^限時開啟$",
+            "限時開啟$",
+            "^限時開啟"
+        ],
+        "focus": {
+            "Node.Action.Starting": "邊界推進委託領取"
+        }
+    },
+    "边界推进已完成-危区探遗": {
+        "expected": [
+            "危區探遺"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "邊界推進任務已完成（新版入口：危區探遺）"
+        }
+    },
+    "clickBoundaryAdvanceTagButton": {
+        "expected": "推進"
+    },
+    "boundaryAdvanceDelegateRewardFull": {
+        "expected": [
+            "當前難度獎勵已全部領取",
+            "全部領取$",
+            "已全部",
+            "獎勵已全部",
+            "己全部",
+            "獎勵己全部"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "邊界推進獎勵已全部領取"
+        }
+    },
+    "clickBoundaryAdvanceDelegateButton": {
+        "expected": [
+            "^晶源採集$",
+            "採集$",
+            "^晶源"
+        ]
+    },
+    "boundaryAdvanceDelegateOneClickDispatch": {
+        "expected": [
+            "^一鍵派遣$",
+            "派遣$",
+            "^一鍵"
+        ]
+    },
+    "boundaryAdvanceDelegateOneClickClaim": {
+        "focus": {
+            "Node.Action.Starting": "領取邊界推進獎勵"
+        }
+    },
+    "boundaryAdvanceDelegateRewardClaimResultPage": {
+        "expected": "點擊"
+    },
+    "领取邮件": {
+        "focus": {
+            "Node.Action.Starting": "領取信件"
+        }
+    },
+    "claimAllEmails": {
+        "expected": "領取全部"
+    },
+    "noUnclaimedItems": {
+        "expected": "無可領取物品"
+    },
+    "findSurveyEmail": {
+        "expected": "調研邀請"
+    },
+    "surveyEmailFound": {
+        "focus": {
+            "Node.Action.Starting": "<span style=\"color: red;\">發現調研邀請信件，請手動處理</span>",
+            "toast": "發現調研邀請信件，請手動處理"
+        }
+    },
+    "closeClaimAllEmailsPopup": {
+        "expected": "點擊空白"
+    },
+    "PlatoonTasks": {
+        "expected": "^班組$"
+    },
+    "clickPlatoonButton": {
+        "expected": "^班組$",
+        "focus": {
+            "Node.Action.Starting": "進入班組頁"
+        }
+    },
+    "checkPlatoon": {
+        "expected": [
+            "一鍵",
+            "加入",
+            "申請",
+            "記錄"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "未加入班組"
+        }
+    },
+    "enterPlatoonDailySupplyPage": {
+        "expected": "^補給$"
+    },
+    "noClaimPlatoonDailySupply": {
+        "expected": "^領取全部$",
+        "focus": {
+            "Node.Action.Starting": "今日補給箱已領取"
+        }
+    },
+    "claimPlatoonDailySupply": {
+        "expected": "^領取全部$",
+        "focus": {
+            "Node.Action.Starting": "點擊領取"
+        }
+    },
+    "closeDailySupplyResultPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "inShop": {
+        "expected": [
+            "精品推薦",
+            "品質甄選"
+        ]
+    },
+    "enterQualitySelection": {
+        "expected": "品質甄選"
+    },
+    "inQualitySelection": {
+        "expected": [
+            "臻品禮包",
+            "週期禮包"
+        ]
+    },
+    "clickTimeLimitedGiftPackage": {
+        "expected": [
+            "限時禮包",
+            "臻品禮包"
+        ]
+    },
+    "clickWeekSupplyBox": {
+        "expected": [
+            "週週樂補給箱",
+            "免費"
+        ]
+    },
+    "confirmWeekSupplyBoxPurchase": {
+        "expected": "購買"
+    },
+    "closeWeekSupplyBoxPurchaseResultPage": {
+        "expected": "點擊"
+    },
+    "clickPermanentGiftPackage": {
+        "expected": "週期禮包",
+        "focus": {
+            "Node.Action.Succeeded": "已進入每日禮包頁"
+        }
+    },
+    "clickDailySupplyBox": {
+        "expected": [
+            "每日補給箱",
+            "免費"
+        ]
+    },
+    "confirmSupplyBoxPurchase": {
+        "expected": "購買"
+    },
+    "closeSupplyBoxPurchaseResultPage": {
+        "expected": "點擊"
+    },
+    "checkDailyPaidGift": {
+        "expected": "每日晶條禮包"
+    },
+    "使用完接入密钥(体力药水)": {
+        "focus": {
+            "Node.Action.Starting": "使用接入密鑰(體力藥水)"
+        }
+    },
+    "accessKeyInsufficient": {
+        "expected": "接入密鑰不足"
+    },
+    "领取七日签到资源": {
+        "focus": {
+            "Node.Action.Starting": "領取七日簽到資源"
+        }
+    },
+    "点击七日签到资源标签页": {
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "template": [
+                    "活动/七天签到活动/七天签到活动_light.png"
+                ],
+                "green_mask": true
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^戰前補給$",
+                    "超心選速遞",
+                    "回響計畫"
+                ]
+            }
+        ]
+    },
+    "已进入七日签到资源标签页": {
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "template": [
+                    "活动/七天签到活动/七天签到活动_dark.png"
+                ],
+                "green_mask": true
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^戰前補給$",
+                    "超心選速遞",
+                    "回響計畫"
+                ],
+                "roi": [
+                    300,
+                    105,
+                    980,
+                    515
+                ]
+            }
+        ]
+    },
+    "领取七日签到资源-领取七日签到资源": {
+        "expected": [
+            "^領取$"
+        ]
+    },
+    "点击情报补给标签页": {
+        "expected": [
+            "^情報補給$"
+        ]
+    },
+    "已进入情报补给标签页": {
+        "expected": [
+            "^情報補給$"
+        ]
+    },
+    "领取情报补给-情报补给": {
+        "expected": [
+            "^領取$"
+        ]
+    },
+    "DispatchCenter-enterDispatchCenter": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]前往調度室"
+        }
+    },
+    "DispatchCenter-enterCommissionPage": {
+        "expected": "^委託$"
+    },
+    "DispatchCenter-confirmEntrustedClaimPage": {
+        "expected": [
+            "每日訂單",
+            "週期訂單",
+            "危途見證",
+            "征程豐碑"
+        ]
+    },
+    "DispatchCenter-inDispatchCenter": {
+        "expected": "^調度考核$"
+    },
+    "DispatchCenter-dailyDispatch": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]處理每日派遣"
+        }
+    },
+    "DispatchCenter-dispatchProgressing": {
+        "focus": {
+            "Node.Recognition.Succeeded": "[公共區日常]派遣仍在進行中，跳過本次派遣"
+        }
+    },
+    "DispatchCenter-sendDispatchNotification": {
+        "focus": {
+            "Node.Action.Starting": "<span style=\"color: red;\">[公共區日常]調度室未完全派遣，請手動處理</span>",
+            "toast": "[公共區日常]調度室未完全派遣，請手動處理"
+        }
+    },
+    "DispatchCenter-dispatchFinishReward": {
+        "expected": [
+            "領取",
+            "一鍵領取",
+            "鍵領取"
+        ]
+    },
+    "DispatchCenter-dispatchCountReward": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]領取派遣次數獎勵"
+        }
+    },
+    "enterLoungeAction": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]造訪休息室"
+        }
+    },
+    "进入整备室": {
+        "expected": "整備室"
+    },
+    "loungeConfirm": {
+        "expected": [
+            "姿態",
+            "休息室"
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "[公共區日常]已進入休息室"
+        }
+    },
+    "DispatchCenter-enterDispatchIncome": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]查看調度收益"
+        }
+    },
+    "DispatchCenter-enterDispatchIncomePage": {
+        "expected": "調度收益"
+    },
+    "DispatchCenter-inDispatchIncome": {
+        "expected": [
+            "情報儲備",
+            "資源轉化"
+        ]
+    },
+    "DispatchCenter-IntelligenceStorage": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]領取情報儲備"
+        }
+    },
+    "DispatchCenter-enterIntelligenceStoragePage": {
+        "expected": "情報儲備"
+    },
+    "DispatchCenter-withdrawIntelligenceStorage": {
+        "focus": {
+            "Node.Action.Succeeded": "[公共區日常]情報儲備已取出"
+        }
+    },
+    "DispatchCenter-ResourceProduction": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]領取資源生產"
+        }
+    },
+    "DispatchCenter-enterResourceProductionPage": {
+        "expected": "資源生產"
+    },
+    "DispatchCenter-collectResourceProduction": {
+        "focus": {
+            "Node.Action.Succeeded": "[公共區日常]資源生產已收取"
+        }
+    },
+    "DispatchCenter-CloseResourceResult": {
+        "expected": [
+            "點擊空白處關閉",
+            "點擊任意位置繼續",
+            "點擊螢幕任意位置繼續"
+        ]
+    },
+    "DispatchCenter-mysteryBox": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]收取神秘箱"
+        }
+    },
+    "DispatchCenter-inMysteryBox": {
+        "expected": [
+            "收取詳情",
+            "收取一次",
+            "收取十次"
+        ]
+    },
+    "无剩余次数-神秘箱": {
+        "expected": [
+            "本週剩餘次數[：:]0/100"
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "[公共區日常]神秘箱本週次數已用盡"
+        }
+    },
+    "有个位数剩余次数-神秘箱": {
+        "expected": [
+            "本週剩餘次數[：:][1-9]/100"
+        ]
+    },
+    "有很多剩余次数-神秘箱": {
+        "expected": [
+            "本週剩餘次數"
+        ]
+    },
+    "神秘箱任务结束": {
+        "focus": {
+            "Node.Action.Starting": "[公共區日常]公共區日常執行完畢，返回主頁"
+        }
+    },
+    "开始首领挑战任务": {
+        "focus": {
+            "Node.Action.Starting": "首領挑戰自律"
+        }
+    },
+    "clickEnterBossFightPage": {
+        "expected": "^首領挑戰$"
+    },
+    "enterBossStandardBattle": {
+        "expected": "^常規挑戰$"
+    },
+    "confirmBossFightSelfDiscipline": {
+        "expected": "確認"
+    },
+    "closeBossFightResultsPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "开始实兵演习任务": {
+        "focus": {
+            "Node.Action.Starting": "<span style=\"color: red;\">請使用官方循環助手進行實兵演習戰鬥，此處僅領取獎勵</span>"
+        }
+    },
+    "clickEnterCombatExercisePage": {
+        "expected": "實兵演習"
+    },
+    "领取周期奖励-实兵演习": {
+        "expected": "週期獎勵"
+    },
+    "已打开周期奖励-实兵演习": {
+        "expected": "排名獎勵"
+    },
+    "领取段位奖励-实兵演习": {
+        "expected": "鍵領取"
+    },
+    "切换到参与奖励标签页-实兵演习": {
+        "expected": "參與獎勵"
+    },
+    "领取参与奖励-实兵演习": {
+        "expected": "鍵領取"
+    },
+    "开始峰值推定任务": {
+        "focus": {
+            "Node.Action.Starting": "領取峰值推定獎勵"
+        }
+    },
+    "peakValueAssessmentPageEnteredForFirstTime": {
+        "expected": "週期報酬"
+    },
+    "主动打开周期报酬-峰值推定": {
+        "expected": "^週期報酬$"
+    },
+    "发现新周期-极限峰值（峰值推定界面）": {
+        "expected": [
+            "新週期開啟",
+            "新週期開"
+        ]
+    },
+    "进入常规峰值": {
+        "expected": "常規峰值"
+    },
+    "claimRewards": {
+        "expected": [
+            "一鍵領取",
+            "^領取$"
+        ]
+    },
+    "closeResultPage": {
+        "expected": "點擊空白處關閉"
+    },
+    "rewardsClaimed": {
+        "expected": "週期報酬"
+    },
+    "开始极限峰值任务": {
+        "focus": {
+            "Node.Action.Starting": "開始極限峰值任務（戰鬥難度見「極限峰值」設定）"
+        }
+    },
+    "进入极限峰值标签页-极限峰值": {
+        "expected": [
+            "極限峰值"
+        ]
+    },
+    "已进入极限峰值标签页-极限峰值": {
+        "expected": [
+            "激化階群"
+        ]
+    },
+    "已进入子群-极限峰值": {
+        "expected": [
+            "敵方單位"
+        ]
+    },
+    "开始作战-极限峰值": {
+        "expected": [
+            "開始作戰"
+        ]
+    },
+    "发现新周期-极限峰值": {
+        "expected": "新週期開啟"
+    },
+    "发现周期报酬-极限峰值": {
+        "expected": "週期報酬"
+    },
+    "领取周期报酬-极限峰值": {
+        "expected": "鍵領取"
+    },
+    "关闭周期报酬奖励领取结果页-极限峰值": {
+        "expected": "點擊空白處關閉"
+    },
+    "StagePromotionWatchStory": {
+        "expected": "觀看"
+    },
+    "StagePromotionStartMission": {
+        "expected": "挑戰"
+    },
+    "TimeLimitedEvents-Challenge-Challenge": {
+        "expected": [
+            "^挑戰$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-RewardPending": {
+        "expected": [
+            "特殊獎勵"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ClickChallenge": {
+        "expected": [
+            "^挑戰$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-Locked": {
+        "expected": [
+            "需要完成前置關卡",
+            "小時",
+            "分"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ClosePanel": {
+        "expected": [
+            "^挑戰$",
+            "需要完成前置關卡",
+            "小時",
+            "分"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ListIdle": {
+        "expected": [
+            "^挑戰模式$",
+            "^挑戰模式.*篇$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ExitToActivity": {
+        "expected": [
+            "^挑戰模式$",
+            "^挑戰模式.*篇$"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-ActivityPage": {
+        "expected": [
+            "^劇情模式$",
+            "^物資模式$",
+            "劇情[0-9]+%",
+            "物資[0-9]+%"
+        ]
+    },
+    "TimeLimitedEvents-Challenge-BackToLoop": {
+        "expected": [
+            "^挑戰模式$",
+            "^挑戰模式.*篇$"
+        ]
+    },
+    "TimeLimitedEvents-Daily-Start": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]領取每日留言"
+        }
+    },
+    "TimeLimitedEvents-Daily-Claim": {
+        "expected": "^領取$"
+    },
+    "TimeLimitedEvents-LargeStageProgress": {
+        "expected": [
+            "劇情[0-9]+%",
+            "物資[0-9]+%"
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始推圖"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-StageLoopGate": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始階段推圖"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-CurrentStage": {
+        "custom_recognition_param": {
+            "key": "stage",
+            "expected": [
+                "劇情\\d+%"
+            ],
+            "match": "normalized",
+            "order": "left"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-StageStoryGate": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始劇情推圖"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryTab": {
+        "expected": [
+            "劇情"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StoryOnMap": {
+        "expected": [
+            "^劇情模式$"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-StageMaterialGate": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始物資推圖"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialTab": {
+        "expected": [
+            "物資"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-MaterialOnMap": {
+        "expected": [
+            "^物資模式$"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeLoopGate": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始挑戰推圖"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-CurrentChallenge": {
+        "custom_recognition_param": {
+            "key": "challenge",
+            "expected": [
+                "挑戰模式"
+            ],
+            "match": "fuzzy",
+            "order": "left"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-ChallengeOnMap": {
+        "expected": [
+            "^挑戰模式"
+        ]
+    },
+    "TimeLimitedEvents-LargeStageProgress-RewardGate": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]領取活動收集獎勵"
+        }
+    },
+    "TimeLimitedEvents-LargeStageProgress-EnterReward": {
+        "expected": [
+            "不朽防線"
+        ]
+    },
+    "TimeLimitedEvents-RewardClaim-OneKey": {
+        "expected": [
+            "鍵領取"
+        ]
+    },
+    "TimeLimitedEvents-Shop": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始商店兌換"
+        }
+    },
+    "TimeLimitedEvents-Shop-FirstItemIsInfinitePool": {
+        "expected": [
+            "^戰場報告",
+            "^解析圖紙"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectBattleReport": {
+        "expected": [
+            "^戰場報告"
+        ]
+    },
+    "TimeLimitedEvents-Shop-SelectAnalysisBlueprint": {
+        "expected": [
+            "^解析圖紙"
+        ]
+    },
+    "TimeLimitedEvents-Shop-Confirm": {
+        "expected": "^(購買|確認)$"
+    },
+    "TimeLimitedEvents-Shop-CloseResult": {
+        "expected": [
+            "點擊空白處關閉",
+            "點擊螢幕任意位置繼續",
+            "點擊螢幕任意位置"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress": {
+        "expected": [
+            "^劇情模式$",
+            "^物資模式$"
+        ],
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始推圖"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-StoryGate": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始劇情推圖"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-EnterStory": {
+        "expected": "^劇情模式$"
+    },
+    "TimeLimitedEvents-StageProgress-MaterialGate": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始物資推圖"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-EnterMaterial": {
+        "expected": "^物資模式$"
+    },
+    "TimeLimitedEvents-Challenge-Gate": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始挑戰推圖"
+        }
+    },
+    "TimeLimitedEvents-Challenge-Enter": {
+        "expected": [
+            "^挑戰模式$"
+        ]
+    },
+    "TimeLimitedEvents-RewardClaim": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]領取任務獎勵"
+        }
+    },
+    "TimeLimitedEvents-RewardClaim-Enter": {
+        "expected": [
+            "委託結算"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-AllStagesCleared": {
+        "expected": [
+            "已全部領取"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryStuck": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">版本活動推圖：有劇情關卡多次嘗試仍未通關（可能戰鬥失敗），後續關卡被鎖，任務終止，請手動處理</span>"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-MaterialStuck": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">版本活動推圖：有物資關卡多次嘗試仍未通關（可能戰鬥失敗或票券不足），已跳過物資推圖</span>"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-Challenge": {
+        "expected": "^挑戰$"
+    },
+    "TimeLimitedEvents-StageProgress-Watch": {
+        "expected": "^觀看$"
+    },
+    "TimeLimitedEvents-StageProgress-WatchStarted": {
+        "expected": [
+            "跳過",
+            "自動"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-Locked": {
+        "expected": [
+            "需要完成前置關卡"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-CloseStagePanel": {
+        "expected": [
+            "^挑戰$",
+            "^觀看$",
+            "^自律$",
+            "需要完成前置關卡",
+            "小時",
+            "分"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-WatchDone": {
+        "expected": [
+            "^活動劇情$",
+            "^劇情模式$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-StoryMapIdle": {
+        "expected": [
+            "^活動劇情$",
+            "^劇情模式$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialMapIdle": {
+        "expected": "^物資模式$"
+    },
+    "TimeLimitedEvents-StageProgress-WaitClaimPage": {
+        "expected": [
+            "^收集數$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-ClaimButton": {
+        "expected": "^領取$"
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOpen": {
+        "expected": [
+            "^英雄難度$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOn": {
+        "expected": [
+            "^開啟中$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyOff": {
+        "expected": [
+            "^未開啟$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-HeroDifficultyStuck": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">版本活動推圖：英雄難度開關無法關閉，任務終止，請手動關閉後再運行</span>"
+        }
+    },
+    "TimeLimitedEvents-StageProgress-StoryBackToLoop": {
+        "expected": [
+            "^活動劇情$",
+            "^劇情模式$"
+        ]
+    },
+    "TimeLimitedEvents-StageProgress-MaterialBackToLoop": {
+        "expected": [
+            "^物資模式$"
+        ]
+    },
+    "TimeLimitedEvents-Sweep": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]開始物資掃蕩"
+        }
+    },
+    "TimeLimitedEvents-Sweep-Enter": {
+        "expected": [
+            "^物資模式$",
+            "^物資$"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-OnMap": {
+        "expected": [
+            "^物資模式$"
+        ]
+    },
+    "TimeLimitedEvents-Sweep-Confirm": {
+        "expected": "^自律準備$"
+    },
+    "TimeLimitedEvents-Sweep-Start": {
+        "expected": "^確認$"
+    },
+    "TimeLimitedEvents-Sweep-CloseResult": {
+        "expected": "^點擊"
+    },
+    "已进入异维探渊页面": {
+        "expected": [
+            "採樣獎勵"
+        ]
+    },
+    "进入活动-异维探渊": {
+        "expected": [
+            "鑄碑者的黎明"
+        ]
+    },
+    "点击异维探渊入口": {
+        "expected": [
+            "異維探淵"
+        ]
+    },
+    "开始选择人形子任务-异维探渊": {
+        "expected": "選擇人形"
+    },
+    "选择人形绛雨-异维探渊": {
+        "expected": [
+            "絳雨"
+        ]
+    },
+    "选择人形芙洛伦-异维探渊": {
+        "expected": [
+            "芙洛倫"
+        ]
+    },
+    "选择人形可露凯-异维探渊": {
+        "expected": [
+            "可露凱"
+        ]
+    },
+    "选择桑朵莱希-异维探渊": {
+        "expected": [
+            "桑朵萊希"
+        ]
+    },
+    "加入编队-异维探渊": {
+        "expected": [
+            "加入編隊"
+        ]
+    },
+    "开始作战-异维探渊": {
+        "expected": [
+            "開始作戰"
+        ]
+    },
+    "开始战斗-异维探渊": {
+        "expected": [
+            "開始戰鬥"
+        ]
+    },
+    "确认战斗胜利-异维探渊": {
+        "expected": [
+            "點擊任意處"
+        ]
+    },
+    "开始购物子任务-异维探渊": {
+        "expected": "購買"
+    },
+    "确认购买商品-异维探渊": {
+        "expected": "購買"
+    },
+    "下一关-异维探渊": {
+        "expected": [
+            "下一關"
+        ]
+    },
+    "选择控件生效人形-异维探渊": {
+        "expected": [
+            "請選擇控件生效人形"
+        ]
+    },
+    "确认选择控件生效人形-异维探渊": {
+        "expected": [
+            "選擇"
+        ]
+    },
+    "是否确认进入下一关-异维探渊": {
+        "expected": [
+            "是否確認進入下一關"
+        ]
+    },
+    "确认进入下一关-异维探渊": {
+        "expected": [
+            "確認"
+        ]
+    },
+    "已进入关卡结算界面-异维探渊": {
+        "expected": [
+            "作戰完成"
+        ]
+    },
+    "领取采样奖励-异维探渊": {
+        "expected": [
+            "採樣獎勵"
+        ]
+    },
+    "已进入采样奖励页面-异维探渊": {
+        "expected": [
+            "探索紀要"
+        ]
+    },
+    "切换到探索纪要标签页-异维探渊": {
+        "expected": [
+            "探索紀要"
+        ]
+    },
+    "切换到作战规划标签页-异维探渊": {
+        "expected": [
+            "作戰規劃"
+        ]
+    },
+    "进入限时开启页面-遗珍回收": {
+        "expected": [
+            "限時開啟"
+        ]
+    },
+    "进入遗珍回收页面-遗珍回收": {
+        "expected": [
+            "遺珍回收"
+        ]
+    },
+    "已进入某期遗珍回收页面": {
+        "expected": [
+            "回收激勵"
+        ]
+    },
+    "已在结算探索页面-遗珍回收": {
+        "expected": [
+            "探索結束",
+            "探索成功"
+        ]
+    },
+    "继续结算探索-遗珍回收": {
+        "expected": [
+            "繼續",
+            "確認"
+        ]
+    },
+    "开始探索-遗珍回收": {
+        "expected": [
+            "開始探索",
+            "繼續探索"
+        ]
+    },
+    "选择难度-遗珍回收": {
+        "expected": [
+            "回收路線"
+        ]
+    },
+    "确认难度选择-遗珍回收": {
+        "expected": [
+            "確認"
+        ]
+    },
+    "开始战斗-遗珍回收作战": {
+        "expected": [
+            "開始戰鬥"
+        ]
+    },
+    "点击-遗珍回收作战": {
+        "expected": [
+            "^點擊$",
+            "^點擊任意處進入見聞$",
+            "^點擊繼續$",
+            "^前往$",
+            "^繼續$",
+            "^機遇$",
+            "^離開$"
+        ]
+    },
+    "选择备用突发事件奖励-遗珍回收作战": {
+        "expected": [
+            "隨機獎勵",
+            "嘗試迂迴",
+            "進行戰鬥",
+            "本次探索圓滿結束"
+        ]
+    },
+    "事件结束-遗珍回收作战": {
+        "expected": [
+            "事件結束"
+        ]
+    },
+    "是否确认离开弹窗-遗珍回收作战": {
+        "expected": [
+            "確認離開"
+        ]
+    },
+    "确认离开-遗珍回收作战": {
+        "expected": [
+            "^確認$"
+        ]
+    },
+    "还有可强固人形提醒-遗珍回收作战": {
+        "expected": [
+            "還有可強固人形"
+        ]
+    },
+    "强固-遗珍回收作战": {
+        "expected": [
+            "^強固$"
+        ]
+    },
+    "当前人形强固完成-遗珍回收作战": {
+        "expected": [
+            "雲圖強固完成"
+        ]
+    },
+    "开始遗珍回收准备": {
+        "expected": [
+            "戰術體系"
+        ]
+    },
+    "选择战术体系-遗珍回收准备": {
+        "expected": [
+            "炎獄援擊"
+        ]
+    },
+    "选择例外强力人形-遗珍回收准备": {
+        "expected": [
+            "威瑪西娜",
+            "可露凱"
+        ]
+    },
+    "选择插件珍品-遗珍回收准备": {
+        "expected": [
+            "^減益$",
+            "^增益$",
+            "^特化$",
+            "^輸出$",
+            "^防護$"
+        ]
+    },
+    "确认-遗珍回收准备": {
+        "expected": [
+            "確認",
+            "確定"
+        ]
+    },
+    "作战开始-遗珍回收准备": {
+        "expected": [
+            "作戰開始"
+        ]
+    },
+    "点击一次性领取十连标签页": {
+        "expected": [
+            "慶典豪禮"
+        ]
+    },
+    "已进入一次性领取十连标签页": {
+        "expected": [
+            "慶典豪禮"
+        ]
+    },
+    "今日已领-七天签到限定十连": {
+        "expected": [
+            "明日可領",
+            "已領取"
+        ]
+    },
+    "点击暗香赠礼标签页": {
+        "expected": [
+            "暗香贈禮"
+        ]
+    },
+    "已进入暗香赠礼页面": {
+        "expected": [
+            "鐵玫瑰贈禮"
+        ]
+    },
+    "开启铁玫瑰赠礼": {
+        "expected": [
+            "開啟"
+        ]
+    },
+    "选择铁玫瑰赠礼奖励道具": {
+        "expected": [
+            "戰場報告"
+        ]
+    },
+    "确认领取铁玫瑰赠礼": {
+        "expected": [
+            "領取"
+        ]
+    },
+    "关闭赠礼领取结果": {
+        "expected": [
+            "點擊空白處關閉"
+        ]
+    },
+    "开启火玫瑰赠礼": {
+        "expected": [
+            "開啟"
+        ]
+    },
+    "确认领取火玫瑰赠礼": {
+        "expected": [
+            "領取"
+        ]
+    },
+    "已打开信息核介绍页面-暗香赠礼": {
+        "expected": [
+            "基原資訊核"
+        ]
+    },
+    "关闭信息核领取结果-暗香赠礼": {
+        "expected": [
+            "點擊空白處關閉"
+        ]
+    },
+    "进入格琳喵的委托页面": {
+        "expected": [
+            "委託詳情"
+        ]
+    },
+    "已进入格琳喵的委托页面": {
+        "expected": [
+            "喵封",
+            "愉悅饋贈"
+        ]
+    },
+    "领取喵封物资": {
+        "expected": [
+            "領取"
+        ]
+    },
+    "已打开购物详情界面-格琳喵的委托": {
+        "expected": [
+            "商品購買"
+        ]
+    },
+    "确认购买-格琳喵的委托": {
+        "expected": [
+            "確認"
+        ]
+    },
+    "进入愉悦馈赠页面": {
+        "expected": [
+            "愉悅饋贈"
+        ]
+    },
+    "已进入愉悦馈赠页面": {
+        "expected": [
+            "愉悅饋贈"
+        ]
+    },
+    "领取愉悦馈赠物资": {
+        "expected": [
+            "一鍵領取"
+        ]
+    },
+    "点击模拟习练标签页": {
+        "expected": [
+            "模擬習練"
+        ]
+    },
+    "确认选中模拟习练标签页": {
+        "expected": [
+            "模擬習練"
+        ]
+    },
+    "模拟习练页面": {
+        "expected": [
+            "模擬習練"
+        ]
+    },
+    "开始模拟习练战斗": {
+        "expected": [
+            "前往挑戰"
+        ]
+    },
+    "领取关卡奖励-模拟习练": {
+        "expected": "關卡獎勵"
+    },
+    "已进入关卡奖励-模拟习练": {
+        "expected": [
+            "星",
+            "通關模擬習練"
+        ]
+    },
+    "领取标签页奖励-模拟习练": {
+        "expected": [
+            "領取"
+        ]
+    },
+    "点击活动巡录标签页": {
+        "expected": [
+            ".+巡錄$"
+        ]
+    },
+    "首次开启巡录-活动巡录": {
+        "expected": [
+            "開啟"
+        ]
+    },
+    "进入任务页-活动巡录": {
+        "expected": [
+            "每日行動",
+            "每週行動",
+            "航標校準"
+        ]
+    },
+    "一键领取点数-活动巡录": {
+        "expected": "鍵領取$"
+    },
+    "切换到奖励页-活动巡录": {
+        "expected": "巡錄$"
+    },
+    "确认切换到奖励页-活动巡录": {
+        "expected": "巡錄$"
+    },
+    "一键领取奖励-活动巡录": {
+        "expected": "鍵領取$"
+    },
+    "巡录付费解锁提示-活动巡录": {
+        "expected": "解鎖.*?後"
+    },
+    "巡录付费解锁-领取奖励确认-活动巡录": {
+        "expected": "^確認$"
+    },
+    "点击艾莫号许愿池标签页": {
+        "expected": [
+            "艾莫號許願池",
+            "慢品時光"
+        ]
+    },
+    "已进入艾莫号许愿池页面": {
+        "expected": [
+            "查看任務",
+            "領取獎勵",
+            "完成願望後可領取",
+            "後解鎖$"
+        ]
+    },
+    "领取奖励-艾莫号许愿池": {
+        "expected": [
+            "領取獎勵"
+        ]
+    },
+    "点击闪耀星愿标签页": {
+        "expected": [
+            "閃耀星願"
+        ]
+    },
+    "已进入闪耀星愿页面": {
+        "expected": [
+            "應援"
+        ]
+    },
+    "闪耀星愿主页-闪耀星愿": {
+        "expected": [
+            "今日任務"
+        ]
+    },
+    "领取今日任务-闪耀星愿": {
+        "expected": [
+            "一鍵領取"
+        ]
+    },
+    "未选择应援人形-闪耀星愿": {
+        "expected": [
+            "為她應援"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<span style=\"color: red;\">閃耀星願未選擇應援人形，請手動處理</span>",
+            "toast": "閃耀星願未選擇應援人形，請手動處理"
+        }
+    },
+    "ShiningStarWish-Sweep-Prepared": {
+        "expected": [
+            "自律準備"
+        ]
+    },
+    "ShiningStarWish-Sweep-Confirm": {
+        "expected": [
+            "^確認$"
+        ]
+    },
+    "ShiningStarWish-Sweep-Result": {
+        "expected": [
+            "投票應援"
+        ]
+    },
+    "ShiningStarWish-AfterBattle": {
+        "expected": [
+            "應援人形"
+        ]
+    },
+    "已完成作战-闪耀星愿": {
+        "expected": [
+            "應援"
+        ]
+    },
+    "领取累计分数奖励-闪耀星愿": {
+        "expected": [
+            "累計分數"
+        ]
+    },
+    "助力奖励已打开-闪耀星愿": {
+        "expected": [
+            "助力獎勵"
+        ]
+    },
+    "开始作战-闪耀星愿": {
+        "expected": [
+            "開始作戰"
+        ]
+    },
+    "投票应援-闪耀星愿": {
+        "expected": [
+            "投票應援"
+        ]
+    },
+    "点击限时中型活动标签页": {
+        "expected": [
+            "百變黑客"
+        ]
+    },
+    "领取代币-限时中型活动": {
+        "expected": [
+            "^領取$"
+        ]
+    },
+    "enterDangerousExcavationPage": {
+        "expected": [
+            "險境挖掘"
+        ]
+    },
+    "dangerousExcavationPageEntered": {
+        "expected": [
+            "線索收集"
+        ]
+    },
+    "enterClueCollectionPage": {
+        "expected": [
+            "線索收集"
+        ]
+    },
+    "clueCollectionPageEntered": {
+        "expected": [
+            "每日任務",
+            "重新整理"
+        ]
+    },
+    "claimClue": {
+        "expected": [
+            "領取"
+        ]
+    },
+    "clickTrialTab": {
+        "expected": [
+            "預演"
+        ]
+    },
+    "trialTabClicked": {
+        "expected": [
+            "預演"
+        ]
+    },
+    "已进入作战开始页面-通用战斗": {
+        "expected": "作戰開始"
+    },
+    "通用战斗无法补员-通用战斗": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">通用戰鬥：上陣人形不足，已不再自動補員（上陣改走整備室配置）。請把整備室隊伍配滿，或在設定裡開啟「通用戰鬥允許缺員開始」後再運行</span>"
+        }
+    },
+    "整备室选择编队-通用战斗": {
+        "expected": [
+            "整備室配置"
+        ]
+    },
+    "整备室无可用人形-通用战斗": {
+        "focus": {
+            "Node.Recognition.Succeeded": "<span style=\"color: red;\">通用戰鬥：整備室裡沒有可用人形，無法出戰。請先在整備室配好隊伍再運行</span>"
+        }
+    },
+    "任务完成-通用战斗": {
+        "expected": [
+            "任務完成",
+            "對戰勝利"
+        ]
+    },
+    "任务失败-通用战斗": {
+        "expected": [
+            "任務失敗",
+            "對戰失敗",
+            "戰鬥失敗"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<span style=\"color: red;\">任務失敗，請考慮是否需要手動處理</span>"
+        }
+    },
+    "继续前进-通用战斗": {
+        "expected": "繼續前進"
+    },
+    "确认任务完成或失败-通用战斗": {
+        "expected": "^確認$"
+    },
+    "实兵演习等级晋级-通用战斗": {
+        "expected": [
+            "點擊螢幕任意位置繼續",
+            "已晉升"
+        ]
+    },
+    "缺员策略-通用战斗": {
+        "expected": [
+            "還有可部署的武裝小組",
+            "可部署的人形"
+        ]
+    },
+    "确认缺员作战-通用战斗": {
+        "expected": "^確認$"
+    },
+    "advancedOrganizeStoreroom": {
+        "expected": "戰役推進"
+    },
+    "AdvStoreroom-EnterStoreroom": {
+        "expected": "倉庫"
+    },
+    "AdvStoreroom-Entered": {
+        "expected": "資源"
+    },
+    "enterAutoSweepBattleTask": {
+        "expected": "戰役推進"
+    },
+    "supplyOperation": {
+        "expected": "補給作戰"
+    },
+    "AutoSweepBattleSupplyOperationPrepareAccessoriesLimit": {
+        "expected": [
+            "清理庫存",
+            "儲存上限"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<span style=\"color: red;\">武器配件已達儲存上限，請先清理庫存</span>",
+            "toast": "武器配件已達儲存上限，請先清理庫存"
+        }
+    },
+    "selectedEffectsCombination": {
+        "expected": "^迫近強攻$"
+    },
+    "AutoSweepBattleSupplyOperationPrepareAccessories": {
+        "expected": "^自律準備$"
+    },
+    "AutoSweepBattleSupplyOperationPrepareInsufficient": {
+        "expected": "^情報拼圖補充$"
+    },
+    "AutoSweepBattleSupplyOperationPrepare": {
+        "expected": "^自律準備$"
+    },
+    "switchAccessoriesTag": {
+        "expected": "^突擊"
+    },
+    "CrewDeck-LevelUp": {
+        "expected": [
+            "活動層等級提升",
+            "等級提升"
+        ]
+    },
+    "CrewDeck-EnterFromHome": {
+        "expected": [
+            "^活動層$"
+        ]
+    },
+    "CrewDeck-Loading": {
+        "expected": [
+            "移動中"
+        ]
+    },
+    "CrewDeck-LoungeTeleport": {
+        "expected": "休憩大廳"
+    },
+    "CrewDeck-CheckCommander": {
+        "expected": [
+            "指揮官",
+            "海倫娜"
+        ]
+    },
+    "CrewDeck-ClickCommander": {
+        "expected": [
+            "指揮官",
+            "海倫娜"
+        ]
+    },
+    "CrewDeck-ConfirmSwitch": {
+        "expected": [
+            "確認選擇"
+        ]
+    },
+    "CrewDeck-ConfirmExit": {
+        "expected": [
+            "確認"
+        ]
+    },
+    "enterMindSurveyTask": {
+        "expected": "^戰役推進$"
+    },
+    "ClickToEnterMindSurveySimulatedCombatPage": {
+        "expected": "^模擬作戰$"
+    },
+    "organizeStoreroom": {
+        "expected": "戰役推進"
+    },
+    "enterStoreroom": {
+        "expected": "倉庫"
+    },
+    "storeroomEntered": {
+        "expected": "資源"
+    },
+    "已进入模拟作战页面-模拟作战通用": {
+        "expected": [
+            "心智勘探",
+            "首領挑戰",
+            "實兵演習",
+            "峰值推定",
+            "擴編實練"
+        ]
+    },
+    "打开战役推进-模拟作战通用": {
+        "expected": [
+            "^戰役推進$"
+        ]
+    },
+    "进入模拟作战页面-模拟作战通用": {
+        "expected": [
+            "^模擬作戰$"
+        ]
+    },
+    "TimeLimitedEventsTask-Enter": {
+        "expected": "^戰役推進$"
+    },
+    "TimeLimitedEvents-Pick-Click": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]選擇活動"
+        }
+    },
+    "TimeLimitedEvents-Pick-Auto": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]選擇活動"
+        }
+    },
+    "TimeLimitedEvents-Page-Activity": {
+        "expected": [
+            "^劇情模式$",
+            "^物資模式$",
+            "劇情[0-9]+%",
+            "物資[0-9]+%"
+        ]
+    },
+    "TimeLimitedEvents-AfterPick": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]進入活動主頁"
+        }
+    },
+    "TimeLimitedEvents-BackHome": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]本輪活動執行完畢，返回主頁"
+        }
+    },
+    "TimeLimitedEvents-AutoLoop": {
+        "focus": {
+            "Node.Action.Starting": "[版本活動日常]自動切換下一個活動"
+        }
+    },
+    "TimeLimitedEvents-Chapter-Current": {
+        "custom_recognition_param": {
+            "key": "chapter",
+            "expected": [
+                "物資\\d+%"
+            ],
+            "match": "normalized",
+            "order": "right"
+        }
+    },
+    "TimeLimitedEvents-Chapter-MapOpen": {
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^劇情模式$"
+                ],
+                "roi": [
+                    500,
+                    15,
+                    300,
+                    90
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "^物資模式$"
+                ],
+                "roi": [
+                    500,
+                    15,
+                    300,
+                    90
+                ]
+            }
+        ]
+    },
+    "进入委托页面-循环助手": {
+        "expected": [
+            "^委託$",
+            "委託$"
+        ]
+    },
+    "确认进入委托页面-循环助手": {
+        "expected": [
+            "日活躍",
+            "每日訂單"
+        ]
+    },
+    "进入循环助手页面": {
+        "expected": [
+            "自主循環"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "點擊自主循環"
+        }
+    },
+    "循环结束弹窗确认后继续": {
+        "expected": [
+            "確認"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "關閉上次未完成的循環彈窗，繼續本次循環"
+        }
+    },
+    "退出循环任务排序": {
+        "expected": [
+            "確認排序"
+        ]
+    },
+    "开始执行循环任务": {
+        "expected": [
+            "開始循環"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "已點擊開始循環"
+        }
+    },
+    "确认执行循环任务": {
+        "expected": [
+            "確認"
+        ]
+    },
+    "循环进行中": {
+        "focus": {
+            "Node.Action.Failed": "未檢測的循環進行中，檢測是否結束",
+            "Node.Action.Succeeded": "循環進行中..."
+        }
+    },
+    "循环结束": {
+        "expected": [
+            "循環結束"
+        ],
+        "focus": {
+            "Node.Action.Succeeded": "循環已結束",
+            "Node.Action.Failed": "循環未結束"
+        }
+    },
+    "确认循环结束": {
+        "expected": [
+            "確認"
+        ]
+    },
+    "进入活动页面-活动通用": {
+        "expected": [
+            "^活動$"
+        ]
+    },
+    "TimeLimitedEvents-Iliad-Shop": {
+        "custom_recognition_param": {
+            "expected": [
+                "特洛伊遺產"
+            ],
+            "order": "score"
+        }
+    },
+    "TimeLimitedEvents-天命终轨-Shop": {
+        "custom_recognition_param": {
+            "expected": [
+                "拓荒樞紐"
+            ],
+            "order": "score"
+        }
+    },
+    "TimeLimitedEvents-天命终轨-Reward": {
+        "custom_recognition_param": {
+            "expected": [
+                "奠基紀行"
+            ],
+            "order": "score"
+        }
+    },
+    "TimeLimitedEvents-寂静的匹斯缇-Notice": {
+        "expected": [
+            "拍攝日程"
+        ]
+    },
+    "TimeLimitedEvents-寂静的匹斯缇-Shop": {
+        "custom_recognition_param": {
+            "expected": [
+                "員工餐車"
+            ],
+            "order": "score"
+        }
+    },
+    "TimeLimitedEvents-热寂悖论-Notice": {
+        "expected": [
+            "取證日程"
+        ]
+    },
+    "TimeLimitedEvents-热寂悖论-Shop": {
+        "custom_recognition_param": {
+            "expected": [
+                "軍備車間"
+            ],
+            "order": "score"
+        }
+    },
+    "TimeLimitedEvents-直播重连世界海-Notice": {
+        "expected": [
+            "開播推流"
+        ]
+    },
+    "TimeLimitedEvents-直播重连世界海-Shop": {
+        "custom_recognition_param": {
+            "expected": [
+                "禮物打賞"
+            ],
+            "order": "score"
+        }
+    },
+    "TimeLimitedEvents-金翅雀与橄榄枝-Notice": {
+        "expected": [
+            "懸賞訂單"
+        ]
+    },
+    "TimeLimitedEvents-金翅雀与橄榄枝-Shop": {
+        "custom_recognition_param": {
+            "expected": [
+                "指揮所"
+            ],
+            "order": "score"
+        }
+    },
+    "TimeLimitedEvents-静默突触-Shop": {
+        "custom_recognition_param": {
+            "expected": [
+                "突觸網路"
+            ],
+            "order": "score"
+        }
+    }
+}

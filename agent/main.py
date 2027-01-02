@@ -5,6 +5,7 @@ from maa.toolkit import Toolkit
 
 # 注意要把实现的自定义识别、动作的代码import进来才会生效
 import auto_deploy
+import attachment_filter.scanner
 import community_daily_action
 import shop_exchange
 import timeLimitedEvents.auto

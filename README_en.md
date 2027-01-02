@@ -7,6 +7,8 @@
 
 # MaaGF2Exilium Assistant
 
+[简体中文](README.md) | [繁體中文](README_zh_tw.md) | **English**
+
 </div>
 
 > English translation of [`README.md`](README.md).
