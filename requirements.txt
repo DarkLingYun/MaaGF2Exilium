@@ -118,6 +118,8 @@ propcache==0.4.1
     #   yarl
 pscript==0.7.7
     # via vbuild
+psutil==7.2.2
+    # via maagf2exilium (pyproject.toml)
 pydantic==2.12.5
     # via fastapi
 pydantic-core==2.41.5

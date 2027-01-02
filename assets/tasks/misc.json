@@ -1,12 +1,6 @@
 {
   "task": [
     {
-      "name": "关闭游戏",
-      "label": "$关闭游戏",
-      "entry": "StopGame",
-      "default_check": false
-    },
-    {
       "name": "推图助手",
       "label": "$推图助手",
       "entry": "ClickAssistant",

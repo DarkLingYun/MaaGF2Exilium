@@ -13,6 +13,7 @@ dependencies = [
     "maafw",
     "requests",
     "tqdm",
+    "psutil; sys_platform == 'win32'"
 ]
 
 [dependency-groups]

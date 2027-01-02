@@ -1,0 +1,13 @@
+{
+  "CloseGamePC": {
+    "doc": "关闭游戏（PC）：结束 GF2_Exilium.exe 及其子进程并确认完全退出。attach：ApplyGameSetting（T/F, Server（cn/global）, Resolution（分辨率选项，如 fullscreen、1280x720）",
+    "action": "Custom",
+    "custom_action": "close_game_pc",
+    "attach": {
+      "ApplyGameSetting": false,
+      "Server": "cn",
+      "Resolution": "1280x720"
+    },
+    "next": []
+  }
+}
